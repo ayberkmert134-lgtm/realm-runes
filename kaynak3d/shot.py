@@ -1,0 +1,22 @@
+import asyncio,sys,json
+from playwright.async_api import async_playwright
+from PIL import Image
+# python3 shot.py out.png w h 'json opts' ...
+async def m():
+    out,w,h=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]); L=[json.loads(x) for x in sys.argv[4:]]
+    async with async_playwright() as pw:
+        b=await pw.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+        p=await b.new_page(viewport={'width':w,'height':h},device_scale_factor=1.5 if w<700 else 1); seen=set(); p.on('console',lambda m:(m.text[:60] in seen or 'ReadPixels' in m.text) or (seen.add(m.text[:60]),print('C',m.text[:900])) if m.type in('error','warning') else None); p.on('pageerror',lambda e:print('HATA',e,(e.stack or '')[:500]))
+        await p.set_content('<style>*{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas>'); await p.add_script_tag(path='out/koy3d.js')
+        await p.evaluate("o=>{window.LV=o.l??10;window.K=Koy3D.mount(document.getElementById('c'),{tr:o.tr||0,lv:()=>LV,shot:1})}",L[0]); I=[]
+        for o in L:
+            await p.evaluate("""o=>{if(o.l!=null)LV=o.l;K.set({tr:o.tr||0,lv:()=>LV,night:o.n||0,snow:o.s||0});if(o.f)K.focus(o.f,o.d);else Object.assign(K.C,{tx:o.x??1,tz:o.z??7,td:o.d||130});if(o.a!=null)K.C.ta=o.a;if(o.p)K.C.tp=o.p;K.lim();for(const q of ['x','z','d','a','p'])K.C[q]=K.C['t'+q];}""",o)
+            f=await p.evaluate('K.frames()')
+            for _ in range(200):
+                await p.wait_for_timeout(250)
+                if await p.evaluate('K.frames()')>=f+(14 if o.get('n') or o.get('s') else 5): break
+            await p.screenshot(path='_s.png',timeout=120000); I.append(Image.open('_s.png').convert('RGB'))
+        print(await p.evaluate("K.info()")); W=sum(i.width for i in I); o=Image.new('RGB',(W,I[0].height)); x=0
+        for i in I: o.paste(i,(x,0)); x+=i.width
+        o.save(out)
+asyncio.run(m())
