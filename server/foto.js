@@ -10,7 +10,7 @@ export function look(u) {
 const okId = s => /^[0-9a-f-]{36}$/.test(String(s || '')), okFt = s => /^[0-9a-f]{16}\.(webp|jpg)$/.test(String(s || ''));
 /* oyuncu kaydındaki ft alanını değiştirir, eskisini döndürür */
 const setFt = (tx, uid, ft, ban) => tx(async q => { await q('select pg_advisory_xact_lock(7411)', []); const r = (await q("select d->>'ft' ft, coalesce((d->>'fb')::numeric, 0) fb from rr.docs where col = 'players' and id = $1 and not del", [uid]))[0]; if (!r) return null; if (ft && +r.fb > Date.now()) return { ban: 1 }; const o = {}; if (ban) o.fb = ban;
-  await q("update rr.docs set d = (d - 'ft') || $2::text::jsonb, v = nextval('rr.ver'), at = now() where col = 'players' and id = $1", [uid, JSON.stringify(ft ? { ...o, ft } : o)]); return { old: r.ft }; });
+  await q("update rr.docs set d = (d - 'ft'" + (ft ? " - 'av'" : '') + ") || $2::text::jsonb, v = nextval('rr.ver'), at = now() where col = 'players' and id = $1", [uid, JSON.stringify(ft ? { ...o, ft } : o)]); return { old: r.ft }; });
 export async function photo(tx, store, uid, b) {
   if (b.op === 'foto') { let u; try { u = Uint8Array.from(atob(String(b.d || '')), c => c.charCodeAt(0)); } catch (e) { return { e: 'arg' }; } const f = look(u); if (!f || f.w > SIDE || f.h > SIDE || f.w < 64 || f.h < 64) return { e: 'arg' };
     const ft = rnd() + '.' + f.ext; if (!(await store.put(uid + '/' + ft, u, f.type))) return { e: 'hata' }; const r = await setFt(tx, uid, ft); if (!r || r.ban) { await store.del(uid + '/' + ft); return { e: r ? 'ban' : 'own' }; } if (okFt(r.old)) await store.del(uid + '/' + r.old); return { ok: 1, ft }; }

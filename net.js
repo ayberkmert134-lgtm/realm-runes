@@ -193,6 +193,7 @@ G.dmDel = i => { const m = G.DM[i]; if (!m || m.u !== G.uid) return false; S.del
 const say = (p, k) => ((p.gq || {}).ac || []).filter(x => x >= k).length, acik = i => p => (((p.gq || {}).op || [])[i] || 0) > 0;
 G.CER = [['Kuzgun Klanı', 'Kuzey Kuzgun Klanı ile 3. seviye', (p, l) => p.tr === 0 && l >= 3], ['Hilafet Altını', 'Kumtaşı Hilafeti ile 3. seviye', (p, l) => p.tr === 1 && l >= 3], ['Druid Doğası', 'Yayla Druidleri ile 3. seviye', (p, l) => p.tr === 2 && l >= 3], ['Volkanik Kor', 'Volkanik Kor Sandığı aç', acik(6)], ['Buz Savaşçısı', 'Buz Devi Sandığı aç', acik(5)], ['Bronz Sefer', 'Herkese açık', () => true], ['Gümüş Şövalye', 'Üç gümüş madalya kazan', p => say(p, 2) >= 3], ['Altın Kraliyet', 'Bir altın madalya kazan', p => say(p, 3) >= 1], ['Efsanevi Akın', 'Efsanevi Akın Sandığı aç', acik(14)], ['Mistik Rün', 'Mistik Rün Tılsımı aç', acik(18)]];
 G.lvOf = o => 1 + Math.floor(Math.sqrt(G.popOf(o) / 10)); G.cerOk = i => !!G.CER[i][2](G.P[G.uid] || {}, G.lvOf(G.uid));
+G.avt = i => { setMe({ av: i }); return true; };
 G.cer = i => { if (i > 0 && !G.cerOk(i - 1)) { note('Bu çerçeveyi henüz kazanmadın', 'bad'); return false; } setMe({ cer: i }); return true; };
 G.delReport = i => { if (G.srv && !G.R[i]) return; if (RM) { delete G.R[i]; changed('r'); } S.del('reports/' + i).catch(() => {}); };
 G.rename = (k, n) => { n = n.trim().slice(0, 20); if (n) G.act(k, v => { v.n = n; }); };

@@ -20,7 +20,7 @@ G.gdStart = () => G.setMe({ tu: { s: 0, r: 1, f: 1, g: 1 } });
 /* ---- komut listesi: ad → bağımsız değişken türleri. '!' ile başlayanın sonucunu sunucu verir ---- */
 const L = { build: 'slot', cancel: 'slot i', rush: 'slot i', train: 'u n', smith: 'u', research: 'u', exch: 'r4', send: 'mine key kind u9 so', recall: 'key key', leaveOasis: 'mine key', mkTrade: 'key r4', mkOffer: 'ri n ri n', unoffer: 'id', mkTake: 'id',
   'clan.found': 't24 t5 em', 'clan.join': 'id', 'clan.accept': 'id id', 'clan.refuse': 'id id', 'clan.kick': 'id id', 'clan.role': 'id id role', 'clan.leave': 'id', 'clan.info': 'id t280 b', 'clan.ann': 'id t200', 'clan.emblem': 'id em', 'clan.donate': 'id r4', 'clan.ask': 'id ri n', 'clan.unask': 'id', 'clan.give': 'id id n', 'clan.claim': 'id i3',
-  say: 't240 b sx', react: 'id b i', unsay: 'id b', 'fr.ask': 'id', 'fr.ok': 'id', 'fr.no': 'id', 'fr.blk': 'id b', dm: 'id t240 sx', dmDel: 'id', cer: 'i11', delReport: 'id', rename: 'mine t20', claim: 'i', daily: '', '!spawn': 't16 i3',
+  say: 't240 b sx', react: 'id b i', unsay: 'id b', 'fr.ask': 'id', 'fr.ok': 'id', 'fr.no': 'id', 'fr.blk': 'id b', dm: 'id t240 sx', dmDel: 'id', cer: 'i11', avt: 'i13', delReport: 'id', rename: 'mine t20', claim: 'i', daily: '', '!spawn': 't16 i3',
   heroNew: 'i2 t22', heroPt: 'i4 n', heroReset: '', heroEq: 'i', heroUn: 'i7', heroBest: '', heroForge: 'i li', heroSell: 'i', heroBuy: 'i4', heroMove: '', heroRevive: '', heroGo: 'i',
   techStart: 'i', techRush: '', '!bossClaim': 'i', '!warAsk': 'id', '!warAns': 'id b', '!warCancel': 'id', '!warClaim': 'id',
   'Q.take': 'i5', 'Q.day': 'i2', 'Q.week': 'i3', 'Q.ach': 'i', '!Q.open': 'i20', 'Q.tit': 'i', shipBuild: 'i3', seaGo: 'i10 s3', gdPut: 'tu', gdGift: '', gdRush: 'slot', gdEnd: '', gdStart: '' };

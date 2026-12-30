@@ -26,7 +26,7 @@ r as (
 o as (
   select r.col, r.id, r.v, case
     when r.del then null
-    when r.col = 'players' and r.id <> me then jsonb_strip_nulls(jsonb_build_object('n', d->'n', 'tr', d->'tr', 'born', d->'born', 'prot', d->'prot', 'seen', d->'seen', 'cer', d->'cer', 'ft', d->'ft',
+    when r.col = 'players' and r.id <> me then jsonb_strip_nulls(jsonb_build_object('n', d->'n', 'tr', d->'tr', 'born', d->'born', 'prot', d->'prot', 'seen', d->'seen', 'cer', d->'cer', 'av', d->'av', 'ft', d->'ft',
       'h', case when jsonb_typeof(d->'h') = 'object' then jsonb_build_object('g', d->'h'->'g', 'n', d->'h'->'n', 'xp', d->'h'->'xp', 'hp', d->'h'->'hp') end,
       'gq', case when d ? 'gq' then jsonb_build_object('ti', d->'gq'->'ti', 'ac', d->'gq'->'ac') end))
     when r.col = 'villages' and d->>'o' not in (me, 'npc') then jsonb_strip_nulls(jsonb_build_object('o', d->'o', 'kind', d->'kind', 'tr', d->'tr', 'n', d->'n', 'x', d->'x', 'y', d->'y', 'cap', d->'cap', 'loy', d->'loy', 'born', d->'born', 't', d->'t', 'ot', d->'ot', 'L', d->'L', 'home', d->'home', 'pp', d->'pp')) || jsonb_build_object('pm', 1,
