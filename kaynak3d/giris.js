@@ -1,1 +1,1 @@
-export { mount, SLOT } from './koy.js';
+export { mount, SLOT, yukle } from './koy.js';

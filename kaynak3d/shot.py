@@ -7,10 +7,10 @@ async def m():
     async with async_playwright() as pw:
         b=await pw.chromium.launch(args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         p=await b.new_page(viewport={'width':w,'height':h},device_scale_factor=1.5 if w<700 else 1); seen=set(); p.on('console',lambda m:(m.text[:60] in seen or 'ReadPixels' in m.text) or (seen.add(m.text[:60]),print('C',m.text[:900])) if m.type in('error','warning') else None); p.on('pageerror',lambda e:print('HATA',e,(e.stack or '')[:500]))
-        await p.set_content('<style>*{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas>'); await p.add_script_tag(path='out/koy3d.js')
+        await p.route('**/bos.html',lambda r:r.fulfill(content_type='text/html',body='<style>*{margin:0}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script src=koy3d.js></script>')); await p.goto('http://127.0.0.1:8140/bos.html'); await p.evaluate('Koy3D.yukle()')
         await p.evaluate("o=>{window.LV=o.l??10;window.K=Koy3D.mount(document.getElementById('c'),{tr:o.tr||0,lv:()=>LV,shot:1})}",L[0]); I=[]
         for o in L:
-            await p.evaluate("""o=>{if(o.l!=null)LV=o.l;K.set({tr:o.tr||0,lv:()=>LV,night:o.n||0,snow:o.s||0});if(o.f)K.focus(o.f,o.d);else Object.assign(K.C,{tx:o.x??1,tz:o.z??7,td:o.d||130});if(o.a!=null)K.C.ta=o.a;if(o.p)K.C.tp=o.p;K.lim();for(const q of ['x','z','d','a','p'])K.C[q]=K.C['t'+q];}""",o)
+            await p.evaluate("""o=>{if(o.l!=null)LV=o.l;K.set({tr:o.tr||0,lv:()=>LV,night:o.n||0,snow:o.s||0});if(o.i)for(const k in K.SLOT)K.insa(k,o.i>0);if(o.f)K.focus(o.f,o.d);else Object.assign(K.C,{tx:o.x??1,tz:o.z??7,td:o.d||130});if(o.a!=null)K.C.ta=o.a;if(o.p)K.C.tp=o.p;K.lim();for(const q of ['x','z','d','a','p'])K.C[q]=K.C['t'+q];}""",o)
             f=await p.evaluate('K.frames()')
             for _ in range(200):
                 await p.wait_for_timeout(250)

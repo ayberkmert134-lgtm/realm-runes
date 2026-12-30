@@ -1,11 +1,11 @@
 /* Realm & Runes 3B köy — köylüler, askerler, atlılar, koyunlar */
 import * as T from 'three';
-import { Geo, rnd, mix, col } from './geo.js';
+import { Geo, rnd, mix, col, K } from './geo.js';
 import { ST } from './yapi.js';
 const SKIN = ['#e8b48a', '#c98c5c', '#dfa87c'];
 /* parça kodu fx.y: 1-2 bacak, 3-4 kol, 5-8 at bacağı; kind 9 = kumaş (örnek rengiyle boyanır) */
 class Fig extends Geo { part(c, f) { const s = this.fxv; this.fxv = c; f(); this.fxv = s; } tri(a, b, d, c, na, nb, nd) { const v = this.fxv || 0; super.tri(a, b, d, c, na, nb, nd, [v, v, v]); } }
-export function figure(kind, tr) { const g = new Fig(3 + tr), S = ST[tr], cl = S.ban, sk = SKIN[tr], met = tr === 1 ? '#d9b04a' : '#b6bec6', dk = '#3a2a1e'; g.ao = 0;
+export function figure(kind, tr) { const g = new Fig(3 + tr), S = ST[tr], cl = S.ban, sk = SKIN[tr], met = tr === 1 ? '#d9b04a' : '#b6bec6', dk = '#3a2a1e'; g.ao = 0; g.mat = K.duz;
   const legs = (c, b) => { for (const [s, k] of [[-1, 1], [1, 2]]) g.part(k, () => { g.box(s * .11, .1, 0, .15, .44, .17, c, { j: 0 }); g.box(s * .11, 0, .03, .17, .13, .27, b, { j: 0 }); }); }, arms = (c, L, R) => { for (const [s, k, f] of [[-1, 3, L], [1, 4, R]]) g.part(k, () => { g.box(s * .3, .62, 0, .13, .38, .15, c, { j: 0 }); g.ball(s * .3, .58, .01, .08, sk, { d: 0, j: 0 }); f && f(s * .3); }); }, head = (y = 1.3) => { g.ball(0, y, 0, .2, sk, { d: 1, j: 0, smooth: 1 }); g.box(0, y - .03, .19, .05, .06, .05, mix(sk, '#a05a30', .3), { j: 0 }); };
   const torso = (c, belt = dk) => { g.box(0, .5, 0, .42, .56, .28, c, { tp: .9, j: 0 }); g.box(0, .54, 0, .45, .08, .31, belt, { j: 0 }); };
   const helm = (y = 1.36) => { if (tr === 0) { g.cyl(0, y, 0, .23, .05, .24, 9, met, { cap: 1 }); g.cyl(0, y - .03, 0, .245, .245, .07, 9, '#c99a3c'); g.box(0, y - .16, .2, .05, .18, .05, met, { j: 0 }); } else if (tr === 1) { g.lathe(0, y - .06, 0, [[.23, 0], [.27, .1], [.2, .24], [.05, .33], [0, .42]], 9, '#f0e6cc'); g.ball(0, y + .16, .19, .06, '#16a09a', { d: 0 }); } else { g.cyl(0, y, 0, .23, .1, .2, 9, met, { cap: 1 }); for (const s of [-1, 1]) { g.beam([s * .2, y + .06, 0], [s * .36, y + .16, 0], .08, '#efe6cf'); g.beam([s * .36, y + .16, 0], [s * .38, y + .34, 0], .06, '#efe6cf', { tp: .3 }); } } }, shield = x => { g.push(x - .1, .68, .12, -Math.PI / 2 + .25, 1, Math.PI / 2); g.cyl(0, 0, 0, .33, .33, .05, 12, cl, { cap: 1, bot: 1 }); g.cyl(0, .02, 0, .35, .35, .05, 12, S.trim); g.ball(0, .07, 0, .09, met, { d: 0 }); g.pop(); };
