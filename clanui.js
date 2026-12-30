@@ -58,7 +58,7 @@ window.ClanUI = { emb, of: (k, s, c) => { const x = emb(ClanUI.em(k), s, c); ret
   Object.assign(A, {
     csel(i) { sel = sel === i ? null : i; draw(); }, crx(i, n) { G.react(i, cl(), +n); sel = null; snd('ok'); draw(); }, cquo(i) { const m = box()[i]; if (m) quo = { n: G.pname(m.u), x: short(m).slice(0, 90) }; sel = null; draw(); $('ci').focus(); }, cq0() { quo = null; draw(); }, ca0() { att = null; draw(); }, async cbil(i) { const c = wh(); sel = null; const r = await window.Cloud.mbil(c, i); if (r) { giz = giz.concat(i).slice(-80); try { localStorage.setItem('rr-gizlimesaj', JSON.stringify(giz)); } catch (e) {} } draw(); }, ctray() { tray = tray ? 0 : 1; draw(); },
     catt(k) { const s = mk[k](); if (s) { att = s; tray = 0; draw(); } }, cstk(i) { say('', { k: 'stk', v: +i }); }, cqk(t, i) { say(QK[t][+i], null); }, share(k, v) { const s = mk[k](v); if (!s) return; att = s; tray = 0; open('chat', null, G.myAlly() ? 'c' : 'g'); toast('Eklendi. Gönder’e bas ya da sekmeyi değiştir.', 'ok'); } });
-  A.unsay = i => { sel = null; wh() === 'd' ? G.dmDel(i) : G.unsay(i, cl()); draw(); }; ClanUI.feed = feed; ClanUI.bar = bar; ClanUI.sym = i => SYM[i][1].replace(' id="q"', '');
+  A.unsay = i => { sel = null; wh() === 'd' ? G.dmDel(i) : G.unsay(i, cl()); draw(); }; ClanUI.feed = feed; ClanUI.bar = bar; ClanUI.sym = i => i === 8 ? '<path d="M31 9.500a15 15 0 1 0 6 21A12.500 12.500 0 0 1 31 9.500z"/>' : '<path d="M22 40V26h4v14z"/><circle cx="24" cy="17" r="8.500"/><circle cx="16" cy="24" r="6"/><circle cx="32" cy="24" r="6"/>';
   ClanUI.send = () => { if (say($('ci').value, att)) $('ci').value = ''; };
   ClanUI.line = m => `${m.x ? esc(m.x) : '<i>' + esc(short(m)) + '</i>'}`;
 
