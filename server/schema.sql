@@ -17,7 +17,7 @@ clan as (select id, d->'m' m from rr.docs where col = 'allies' and not del and d
 own as (select id, d from rr.docs where col = 'villages' and not del and d->>'o' = me),
 z as (select '[0,0,0,0,0,0,0,0,0]'::jsonb z9),
 r as (
-  select col, id, del, d, v from rr.docs where v > since and (since > 0 or not del) and col in ('world','players','villages','moves','allies','boss','wars','offers')
+  select col, id, del, d, v from rr.docs where v > since and (since > 0 or not del) and col in ('world','players','villages','moves','allies','boss','wars','offers','duyuru')
   union all select * from (select col, id, del, d, v from rr.docs where col = 'reports' and v > since and (del or d->>'to' = me) and (since > 0 or not del) order by v desc limit 60) a
   union all select * from (select col, id, del, d, v from rr.docs where col = 'chat' and v > since and (since > 0 or not del) order by v desc limit 80) b
   union all select * from (select col, id, del, d, v from rr.docs where col = 'achat' and v > since and (since > 0 or not del) and (del or d->>'a' = (select id from clan)) order by v desc limit 80) c

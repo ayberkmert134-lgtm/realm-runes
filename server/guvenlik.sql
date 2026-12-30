@@ -11,3 +11,14 @@ begin
   insert into rr.yedek (gun, n, d) values ((p->>'gun')::date, (p->>'n')::int, p->'docs') on conflict (gun) do update set n = excluded.n, d = excluded.d; return rr.geri_yukle((p->>'gun')::date);
 end $$;
 revoke all on function rr.dis_yukle(jsonb) from public, anon, authenticated;
+
+/* yönetim: bildirilen mesajlar ve yapılan işlemlerin kaydı */
+create table if not exists rr.msik (mid text not null, c text not null, u uuid not null references rr.acct(uid) on delete cascade, x text not null, uid uuid not null references rr.acct(uid) on delete cascade, at timestamptz not null default now(), primary key (mid, uid));
+create table if not exists rr.islem (id bigint generated always as identity primary key, yap uuid not null, a text not null, o text not null default '', d text not null default '', at timestamptz not null default now());
+alter table rr.msik enable row level security;
+alter table rr.islem enable row level security;
+revoke all on rr.msik, rr.islem from public, anon, authenticated;
+/* oyuncuların yazdığı sorun raporları */
+create table if not exists rr.rapor (id bigint generated always as identity primary key, uid uuid not null references rr.acct(uid) on delete cascade, x text not null, v text not null default '', ua text not null default '', at timestamptz not null default now(), bitti boolean not null default false, c text not null default '');
+alter table rr.rapor enable row level security;
+revoke all on rr.rapor from public, anon, authenticated;

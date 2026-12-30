@@ -5,6 +5,7 @@ import { due, erase, norm, okName, play, tick } from "./core.js";
 import { photo } from "./foto.js";
 import { codeAt, errs, giveCode, recover } from "./hesap.js";
 import { ship } from "./disyedek.js";
+import { admin, isOwner, report, ticket } from "./yonet.js";
 import { newKeys, okEp, okKeys, send } from "./push.js";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!, SRV = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
@@ -51,7 +52,8 @@ async function post(jobs: any[]) {
 }
 const later = (p: Promise<unknown>) => { const E = (globalThis as any).EdgeRuntime; p = p.catch((e) => console.error("bildirim", e?.message)); if (E?.waitUntil) E.waitUntil(p); };
 /* oyunun sahibine haber: saatte en çok bir */
-async function tell(t: string, b: string) { console.error("haber", t, b); if (!(await gate("haber", 1, 3600))) return; const r = await tx((q) => q("select ep, p, a from rr.push where uid::text = (select v from rr.conf where k = 'yonet')")); await post(r.map((s) => ({ ...s, hot: 0, ttl: 86400, m: { t, b: b.slice(0, 160), k: "h", i: "", x: 1 } }))); }
+async function tell(t: string, b: string, k = "haber") { console.error(k, t, b); if (!(await gate(k, 1, 3600))) return; const r = await tx((q) => q("select ep, p, a from rr.push where uid::text = (select v from rr.conf where k = 'yonet')")); await post(r.map((s) => ({ ...s, hot: 0, ttl: 86400, m: { t, b: b.slice(0, 160), k: "h", i: "", x: 1, g: "yon" } }))); }
+const give = (p: any) => tx((q) => q("select ep, p, a from rr.push where $1 = '*' or uid::text = $1", [p.o])).then((L) => post(L.map((s) => ({ ...s, hot: 1, ttl: 86400, m: p.m }))));
 const ipKey = async (req: Request) => (await hex(SRV.slice(-16) + (req.headers.get("x-forwarded-for") || "?").split(",")[0].trim())).slice(0, 24);
 /* şifre unutulunca: ad + kurtarma kodu → yeni şifre, bütün eski oturumlar kapanır, yeni kod verilir */
 async function rescue(req: Request, b: any) {
@@ -105,7 +107,10 @@ Deno.serve(async (req) => {
     if (["foto", "fotosil", "fotobildir"].includes(b.op)) { if (!(await gate("f:" + me.uid, 12, 3600))) return json({ e: "slow" }, 429); return json(await photo(tx, store, me.uid, b)); }
     if (raw.length > 40000) return json({ e: "big" }, 413);
     if (["vapid", "push", "pushoff", "pushtest"].includes(b.op)) return await pushOp(me, b);
-    if (b.op === "kodvar") return json({ t: await codeAt(tx, me.uid) });
+    if (b.op === "kodvar") return json({ t: await codeAt(tx, me.uid), y: (await isOwner(tx, me.uid)) ? 1 : 0 });
+    if (b.op === "mbildir") { if (!(await gate("m:" + me.uid, 10, 3600))) return json({ e: "slow" }, 429); const r: any = await report(tx, me.uid, b); if (r.yeni) later(tell("Yeni bir şikâyet var", "Bir oyuncu mesaj bildirdi.", "sikayet")); return json(r, r.e ? 400 : 200); }
+    if (b.op === "rapor") { if (!(await gate("r:" + me.uid, 5, 3600))) return json({ e: "slow" }, 429); const r: any = await ticket(tx, me.uid, b, req.headers.get("user-agent")); if (r.ok) later(tell(me.name + " sorun bildirdi", r.x, "rapor")); return json(r.ok ? { ok: 1 } : r, r.ok ? 200 : 400); }
+    if (b.op === "yonet") { const r: any = await admin(tx, store, me.uid, b); if (r.push) later(give(r.push)); delete r.push; return json(r, r.e === "yetki" ? 403 : 200); }
     if (b.op === "kod") { if (!(await gate("y:" + me.uid, 5, 3600))) return json({ e: "slow" }, 429); return json({ k: await giveCode(tx, me.uid) }); }
     if (b.op === "bye") {
       await photo(tx, store, me.uid, { op: "fotosil" });
