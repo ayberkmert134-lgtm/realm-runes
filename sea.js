@@ -31,7 +31,7 @@ X.build = (v, i, t) => { const s = SH[i]; if (lvP(v) < s.q) return `Liman ${s.q}
 /* sefer sonucu: başlarken atılan zarla belli olur */
 X.result = (y, tr) => { const I = IS[y.d], r = k => E.hash(y.x % 9973, k * 31 + 7, y.x % 7919), F = X.fleet(tr, y.s), D = I.p * (.85 + .3 * r(1)), ok = F.a >= D, q = (tr === 2 ? .7 : 1), lf = !I.p ? 0 : ok ? .4 * Math.pow(D / Math.max(1, F.a), 1.5) * q : .55 * q + .2 * r(2), l = y.s.map((n, i) => Math.min(n, Math.floor(n * lf + r(3 + i)))); const left = y.s.map((n, i) => n - l[i]), ca = X.fleet(tr, left).ca, o = { ok, l, left, r: [0, 0, 0, 0, 0], it: [], ch: -1, dg: Math.round(D), pw: Math.round(F.a) }; if (!E.sum(left)) { o.ok = false; return o; }
   if (I.tr) { o.r[4] = Math.max(1, Math.round(E.sum(y.g || []) / 110 * (.9 + .25 * r(9)))); } else { const T = Math.min(ca, I.v * (.8 + .45 * r(6))) * (ok ? 1 : .2), W = E.sum(I.w); I.w.forEach((w, i) => o.r[i] = Math.round(T * w / W / 10) * 10); o.r[4] = ok ? Math.round(I.g * (.7 + .6 * r(7)) * Math.min(1, .35 + ca / Math.max(1, I.v))) : 0; }
-  if (ok && r(10) < I.it[0]) o.it.push('kbyhastmc'[Math.floor(r(11) * 9)] + (r(12) < .3 ? Math.min(3, I.it[1] + 1) : I.it[1])); if (ok && r(13) < I.ch[1]) o.ch = I.ch[0]; return o; };
+  if (ok && r(10) < I.it[0]) o.it.push(E.hero.gear(r(11), r(14), r(12) < .3 ? Math.min(3, I.it[1] + 1) : I.it[1])); if (ok && r(13) < I.ch[1]) o.ch = I.ch[0]; return o; };
 /* ---- oyuncu eylemleri ---- */
 const me = () => G.P[G.uid] || {}, disc = () => { const d = ((me().se || {}).d || []).slice(); while (d.length < IS.length) d.push(0); return d; }; X.disc = disc;
 G.shipBuild = i => G.act(G.cur, (v, t) => X.build(v, i, t));

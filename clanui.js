@@ -21,10 +21,10 @@ window.ClanUI = { emb, of: (k, s, c) => { const x = emb(ClanUI.em(k), s, c); ret
   const rankOf = o => { const a = G.allyOf(o); return a ? G.rank(a, o) : 0; };
   /* ================= SOHBET ================= */
   let att = null, quo = null, tray = 0, sel = null, mark = {};
-  const okItem = v => /^(p|[kbyhastmc][123])$/.test(v), okLoc = v => /^-?\d{1,2}_-?\d{1,2}$/.test(v) && E.inW(...E.xy(v)), itImg = id => id === 'p' ? HeroUI.pot : im('it' + id[0]);
+  const okItem = v => E.hero.ok(v), okLoc = v => /^-?\d{1,2}_-?\d{1,2}$/.test(v) && E.inW(...E.xy(v)), itImg = id => im(H.item(id).img);
   const card = s => { if (!s || typeof s !== 'object') return '';
     if (s.k === 'loc' && okLoc(s.v)) { const v = G.at(s.v), t = E.tile(...E.xy(s.v), G.W.seed), pic = v ? v.kind === 'oasis' ? ['d_f1', 'j_clay', 'j_mine', 'j_wheat', 'j_ruin'][v.ot] : v.o === 'npc' ? (v.L > 6 ? 'j_fort' : v.L > 3 ? 'd_barr' : 'j_camp') : SG.vil(v) : t.k === 'wood' ? 'i_wood' : t.k === 'mount' ? 'i_rock' : t.k === 'hill' ? 'i_hill' : 'i_copse'; return `<div class="ccd">${im(pic)}<div><b>${esc(v ? v.n : 'Boş arazi')}</b><span>${co(s.v)} · ${f(E.dist(G.cur, s.v))} altıgen uzakta</span></div><button class="bt s" data-a="goto:${s.v}">Git</button></div>`; }
-    if (s.k === 'item' && okItem(s.v)) { const q = H.item(s.v); return `<div class="ccd"><span class="ic t${q.t} sm">${itImg(s.v)}</span><div><b>${q.n}</b><span>${H.TN[q.t]}${q.use ? ' · +30 can' : ' · ' + Object.entries(q.fx).map(([k, v]) => H.FX[k](v)).join(', ')}</span></div></div>`; }
+    if (s.k === 'item' && okItem(s.v)) { const q = H.item(s.v); return `<div class="ccd"><span class="ic t${q.t} sm">${itImg(s.v)}</span><div><b>${q.n}</b><span>${q.use ? 'İksir · ' + q.e : H.TN[q.t] + ' · ' + Object.entries(q.fx).map(([k, v]) => H.FX[k](v)).join(', ')}</span></div></div>`; }
     if (s.k === 'hero') return `<div class="ccd hl">${im(/^hf[012][01]$/.test(s.i) ? s.i : 'hf00', 'rnd')}<div><b>${esc(String(s.n).slice(0, 22))}</b><span>Seviye ${+s.lv || 0} · güç ${f(+s.pw || 0)}</span></div></div>`;
     if (s.k === 'rep') return `<div class="ccd rp ${s.w ? 'win' : 'los'}">${im('x_birlik')}<div><b>${esc(String(s.n).slice(0, 40))}</b><span>${s.w ? 'Zafer' : 'Yenilgi'} · ${esc(String(s.a).slice(0, 26))} → ${esc(String(s.d).slice(0, 26))}</span><span>Kayıp ${f(+s.al || 0)} · düşman kaybı ${f(+s.dl || 0)}${+s.lt ? ' · ganimet ' + f(+s.lt) : ''}</span></div></div>`;
     if (s.k === 'stk' && STK[+s.v]) { const q = STK[+s.v]; return `<div class="stk">${im(q[0])}<b>${q[1]}</b></div>`; }
