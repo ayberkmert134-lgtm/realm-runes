@@ -1,7 +1,8 @@
 /* Realm & Runes — çevrimiçi sunucu girişi: üyelik, komutlar, hesap silme */
 import pg from "npm:pg@8.13.1";
 import GAME from "./game.js";
-import { erase, norm, okName, play } from "./core.js";
+import { due, erase, norm, okName, play, tick } from "./core.js";
+import { newKeys, okEp, okKeys, send } from "./push.js";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!, SRV = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const pool = new pg.Pool({ connectionString: Deno.env.get("SUPABASE_DB_URL")!, max: 1, idleTimeoutMillis: 20000 });
@@ -33,6 +34,29 @@ async function who(req: Request) {
   const a = await tx((q) => q("select name from rr.acct where uid = $1", [u.id])); if (!a.length) return null;
   const o = { uid: u.id as string, name: a[0].name as string, till: Date.now() + 120e3 }; if (seen.size > 500) seen.clear(); seen.set(t, o); return o;
 }
+/* bildirim anahtarları ilk kullanımda sunucuda üretilir, dışarı yalnız açık anahtar çıkar */
+let conf: any = null; const SITE = "https://realm-runes.pages.dev";
+async function cfg() {
+  if (conf) return conf;
+  let r = await tx((q) => q("select k, v from rr.conf")); if (!r.some((x) => x.k === "vapid")) { const v = await newKeys(); await tx((q) => q("insert into rr.conf (k, v) values ('vapid', $1) on conflict (k) do nothing", [v])); r = await tx((q) => q("select k, v from rr.conf")); }
+  const m = Object.fromEntries(r.map((x) => [x.k, x.v])); return conf = { tick: m.tick || "", vapid: JSON.parse(m.vapid) };
+}
+async function post(jobs: any[]) {
+  if (!jobs.length) return 0; const c = await cfg(), dead: string[] = []; let n = 0;
+  for (let i = 0; i < jobs.length; i += 20) await Promise.all(jobs.slice(i, i + 20).map(async (j) => { const r = await send(j, c.vapid, SITE); if (r < 0) dead.push(j.ep); else n += r; }));
+  if (dead.length) await tx((q) => q("delete from rr.push where ep = any($1::text[])", [dead])); return n;
+}
+const later = (p: Promise<unknown>) => { const E = (globalThis as any).EdgeRuntime; p = p.catch((e) => console.error("bildirim", e?.message)); if (E?.waitUntil) E.waitUntil(p); };
+async function pushOp(me: { uid: string }, b: any) {
+  if (b.op === "vapid") return json({ k: (await cfg()).vapid.pub });
+  const ep = String(b.ep || ""); if (!okEp(ep)) return json({ e: "arg" }, 400);
+  if (b.op === "pushoff") { await tx((q) => q("delete from rr.push where ep = $1 and uid = $2::uuid", [ep, me.uid])); return json({ ok: 1 }); }
+  if (b.op === "push") { const p = String(b.p || ""), a = String(b.a || ""); if (!okKeys(p, a)) return json({ e: "arg" }, 400); const cats = [..."aido"].filter((c) => String(b.cats ?? "aido").includes(c)).join("");
+    await tx(async (q) => { await q("insert into rr.push (ep, uid, p, a, cats) values ($1, $2::uuid, $3, $4, $5) on conflict (ep) do update set uid = excluded.uid, p = excluded.p, a = excluded.a, cats = excluded.cats, at = now()", [ep, me.uid, p, a, cats]); await q("delete from rr.push where uid = $1::uuid and ep not in (select ep from rr.push where uid = $1::uuid order by at desc limit 5)", [me.uid]); }); return json({ ok: 1 }); }
+  if (!(await gate("t:" + me.uid, 5, 300))) return json({ e: "slow" }, 429);
+  const s = await tx((q) => q("select ep, p, a from rr.push where ep = $1 and uid = $2::uuid", [ep, me.uid])); if (!s.length) return json({ e: "yok" }, 404);
+  return json({ ok: await post([{ ...s[0], hot: 1, ttl: 120, m: { t: "Kuzgunlar hazır!", b: "Köyüne bir şey olursa haberin buradan gelecek.", k: "t", i: "b-savas", x: 1 } }]) });
+}
 async function signup(req: Request, b: any) {
   const name = String(b.name || "").normalize("NFC").trim().replace(/\s+/g, " "), pass = String(b.pass || ""), nm = norm(name);
   if (!okName(name) || nm.length < 2) return json({ e: "name" }, 400);
@@ -54,12 +78,14 @@ Deno.serve(async (req) => {
   try {
     const raw = await req.text(); if (raw.length > 40000) return json({ e: "big" }, 413);
     const b = JSON.parse(raw || "{}"); if (b.op === "signup") return await signup(req, b);
+    if (b.op === "tick") { const c = await cfg(); if (!c.tick || req.headers.get("x-tick") !== c.tick) return json({ e: "login" }, 401); const J = await tx((q) => tick(GAME, q)); return json({ ok: 1, n: J.length, g: await post(J) }); }
     const me = await who(req); if (!me) return json({ e: "login" }, 401);
     const n = Date.now(), h = (hits.get(me.uid) || []).filter((t) => n - t < 10e3); if (h.length > 45) return json({ e: "slow" }, 429); h.push(n); hits.set(me.uid, h); if (hits.size > 1000) hits.clear();
+    if (["vapid", "push", "pushoff", "pushtest"].includes(b.op)) return await pushOp(me, b);
     if (b.op === "bye") {
       await tx((q) => erase(GAME, q, me.uid, me.name)); seen.clear();
       const r = await fetch(URL_ + "/auth/v1/admin/users/" + me.uid, { method: "DELETE", headers: { apikey: SRV, authorization: "Bearer " + SRV } }); return json({ ok: r.ok ? 1 : 0 }, r.ok ? 200 : 500);
     }
-    return json(await tx((q) => play(GAME, q, me.uid, me.name, b)));
+    const r: any = await tx((q) => play(GAME, q, me.uid, me.name, b)); if (r.hot) later(tx((q) => due(q)).then(post)); delete r.hot; return json(r);
   } catch (e) { console.error("sunucu", (e as Error)?.stack || e); return json({ e: "hata" }, 500); }
 });

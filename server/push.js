@@ -1,0 +1,18 @@
+/* Realm & Runes — web bildirimi: VAPID imzası ve RFC 8291 şifrelemesi (yalnız WebCrypto) */
+const C = globalThis.crypto, S = C.subtle, te = new TextEncoder();
+export const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+export const un64 = s => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const cat = (...a) => { const o = new Uint8Array(a.reduce((s, x) => s + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length; } return o; };
+const hkdf = async (salt, ikm, info, n) => new Uint8Array(await S.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, await S.importKey('raw', ikm, 'HKDF', false, ['deriveBits']), n * 8));
+/* yalnız tarayıcıların kendi bildirim sunucularına gönderilir */
+export const okEp = u => { try { const x = new URL(u); return x.protocol === 'https:' && !x.port && !x.username && u.length < 1000 && /^(fcm\.googleapis\.com|android\.googleapis\.com|web\.push\.apple\.com|[\w.-]+\.push\.apple\.com|updates\.push\.services\.mozilla\.com|[\w.-]+\.push\.services\.mozilla\.com|[\w.-]+\.notify\.windows\.com)$/.test(x.hostname); } catch (e) { return false; } };
+export const okKeys = (p, a) => { try { return un64(p).length === 65 && un64(p)[0] === 4 && un64(a).length === 16; } catch (e) { return false; } };
+export async function newKeys() { const k = await S.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']); return JSON.stringify({ jwk: await S.exportKey('jwk', k.privateKey), pub: b64(await S.exportKey('raw', k.publicKey)) }); }
+export async function seal(text, p, a) {
+  const ua = un64(p), sec = un64(a), kp = await S.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']), me = new Uint8Array(await S.exportKey('raw', kp.publicKey)), sh = new Uint8Array(await S.deriveBits({ name: 'ECDH', public: await S.importKey('raw', ua, { name: 'ECDH', namedCurve: 'P-256' }, false, []) }, kp.privateKey, 256));
+  const ikm = await hkdf(sec, sh, cat(te.encode('WebPush: info\0'), ua, me), 32), salt = C.getRandomValues(new Uint8Array(16)), key = await hkdf(salt, ikm, te.encode('Content-Encoding: aes128gcm\0'), 16), iv = await hkdf(salt, ikm, te.encode('Content-Encoding: nonce\0'), 12);
+  const ct = new Uint8Array(await S.encrypt({ name: 'AES-GCM', iv }, await S.importKey('raw', key, 'AES-GCM', false, ['encrypt']), cat(te.encode(text), Uint8Array.of(2)))); return cat(salt, Uint8Array.of(0, 0, 16, 0, 65), me, ct);
+}
+export async function vapid(ep, keys, sub) { const h = b64(te.encode(JSON.stringify({ typ: 'JWT', alg: 'ES256' }))) + '.' + b64(te.encode(JSON.stringify({ aud: new URL(ep).origin, exp: Math.floor(Date.now() / 1000) + 43200, sub }))), k = await S.importKey('jwk', keys.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']); return `vapid t=${h}.${b64(await S.sign({ name: 'ECDSA', hash: 'SHA-256' }, k, te.encode(h)))}, k=${keys.pub}`; }
+/* 1: gitti, 0: geçici hata, -1: abonelik artık yok */
+export async function send(job, keys, sub, f = fetch) { try { const r = await f(job.ep, { method: 'POST', redirect: 'manual', headers: { authorization: await vapid(job.ep, keys, sub), 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: String(job.ttl || 3600), urgency: job.hot ? 'high' : 'normal' }, body: await seal(JSON.stringify(job.m), job.p, job.a) }); if (r.status === 404 || r.status === 410) return -1; if (r.status >= 300) console.error('bildirim', r.status, (await r.text()).slice(0, 160)); return r.status < 300 ? 1 : 0; } catch (e) { console.error('bildirim', e && e.message); return 0; } }

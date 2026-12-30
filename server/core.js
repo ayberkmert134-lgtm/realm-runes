@@ -23,10 +23,49 @@ async function pulse(X) {
   for (let k = 0; k < 2; k++) { for (const [f, ms] of X.ticks) if (ms < 5000) f(); await X.settle(); X.w.Quest.flush(); await X.settle(); }
   G.bandits(); await X.settle();
 }
+/* ---- bildirim planı: oyuncunun yaklaşan işleri; oyun kapalıyken sunucu zamanı gelince haber verir ---- */
+const f = n => Math.floor(n).toLocaleString('tr-TR'), left = ms => { const m = Math.max(1, Math.round(ms / 6e4)); return m < 60 ? m + ' dakika' : Math.floor(m / 60) + ' saat' + (m % 60 ? ' ' + m % 60 + ' dakika' : ''); };
+function plan({ G, E }, uid) {
+  const L = [], t = Date.now(), p = G.P[uid], add = (k, at, c, h, b, go = '') => { if (at > t + 5e3 && at < t + 7 * 864e5) L.push({ k, at, c, t: h, b, go }); }; let full = null; if (!p) return L;
+  for (const k of G.mine()) { const v = E.advance(clone(G.V[k]), t), q = (v.q || []).slice().sort((a, b) => a.e - b.e), z = q[q.length - 1]; if (z) add('b' + k, z.e, 'i', 'İnşaat bitti', `${v.n}: ${E.slotName(z.s, v.tr)} ${z.l}. seviye oldu. Sıra boş, yenisini başlat.`);
+    if (v.sq) add('s' + k, v.sq.e, 'i', 'Demirhane hazır', `${v.n}: ${E.U[v.tr][v.sq.i].n} ${v.sq.l}. seviyeye yükseldi.`); if (v.aq) add('a' + k, v.aq.e, 'i', 'Akademi hazır', `${v.n}: ${E.U[v.tr][v.aq.i].n} araştırıldı.`);
+    for (const y of v.vy || []) add('y' + y.i, y.e, 'd', 'Gemilerin döndü', `${E.sea.IS[y.d].n} seferi bitti, ambarları boşalt.`, 'port');
+    const c = E.caps(v), g = E.rates(v); let at = Infinity; for (let i = 0; i < 4; i++) if (g[i] > 0 && v.r[i] < c[i]) at = Math.min(at, t + (c[i] - v.r[i]) / g[i] * E.H); if (at > t + 30 * 6e4 && at < Infinity && (!full || at < full[0])) full = [at, v.n]; }
+  if (full) add('full', full[0], 'i', 'Depon doldu', `${full[1]}: hammadde taşıyor. Harcama zamanı!`);
+  const h = p.h; if (h && h.av) add('hav', h.av.e, 'd', `${h.n} maceradan döndü`, 'Bakalım neler buldu?', 'hero'); if (h && h.rv) add('hrv', h.rv, 'd', `${h.n} yeniden ayakta`, 'Kahramanın yeni maceraya hazır.', 'hero');
+  if (p.tt && p.tt.q) { const T = E.tech.T[p.tt.q.i]; add('tt', p.tt.q.e, 'i', 'Araştırma tamamlandı', `${T.n} hazır. Sıradaki buluşu seç.`, 'tech'); }
+  for (const m of G.moves()) if (m.o === uid && m.k === 'ret') { const n = E.sum(m.u || []), l = E.sum((m.r || []).slice(0, 4)); if (n) add('m' + m.id, m.arr, 'd', 'Ordun döndü', `${G.vname(m.to)}: ${f(n)} asker vardı${l ? `, ${f(l)} hammadde getirdi` : ''}.`); }
+  return L;
+}
+/* bu istekte başkasını ilgilendiren olaylar: yola çıkan saldırı, sonuçlanan savaş */
+function alerts({ G, D, J, E: X9 }, me, has) {
+  const L = [], t = Date.now(), seen = new Set(); for (const [p] of J) { if (seen.has(p)) continue; seen.add(p); const d = D.get(p); if (!d || has(p)) continue; const id = p.slice(p.indexOf('/') + 1);
+    if (p.startsWith('moves/') && (d.k === 'atk' || d.k === 'raid') && d.arr > t) { const v = G.V[d.to]; if (v && v.o !== 'npc' && v.o !== d.o && v.o !== me) L.push({ uid: v.o, k: 'x' + id, c: 'a', t: d.o === 'npc' ? 'Haydutlar yolda!' : 'Saldırı geliyor!', b: `${d.o === 'npc' ? 'Haydut akını' : G.pname(d.o)}, hedef ${v.n}. Varış ${left(d.arr - t)} sonra.`, go: '' }); else if (v && v.o === me && v.o !== d.o) L.push({ uid: v.o, k: 'x' + id, c: 'a', t: 'Haydutlar yolda!', b: `Hedef ${v.n}. Varış ${left(d.arr - t)} sonra.`, go: '' }); }
+    if (p.startsWith('moves/') && d.k === 'ret' && d.o !== 'npc' && d.o !== me && d.arr > t) { const n = E9(d.u) + (d.u || []).slice(4).reduce((a, b) => a + b, 0), l = E9(d.r); if (n) L.push({ uid: d.o, k: 'm' + id, at: d.arr, plan: true, c: 'd', t: 'Ordun döndü', b: `${G.vname(d.to)}: ${f(n)} asker vardı${l ? `, ${f(l)} hammadde getirdi` : ''}.`, go: '' }); }
+    if (p.startsWith('boss/') && d.mx && !d.dead) { const N = X9.boss.N[d.ty]; L.push({ uid: '*', k: p, c: 'o', t: `${N.n} indi!`, b: `${N.s} haritada (${d.k.replace('_', '|')}). Bütün oyuncular birlikte saldırabilir.`, go: 'boss' + d.ty }); }
+    if (p.startsWith('reports/') && (d.k === 'atk' || d.k === 'raid') && d.d === d.to && d.a !== d.to && d.to !== me && d.R) { const R = d.R, l = E9(R.loot); L.push({ uid: d.to, k: 'r' + id, c: 'a', t: R.conq ? 'Köyün düştü!' : R.win ? 'Köyün yağmalandı' : 'Savunma başarılı!', b: R.conq ? `${d.vn} artık ${d.an} yönetiminde.` : R.win ? `${d.vn}: ${d.an} ${l ? f(l) + ' hammadde götürdü' : 'savunmanı kırdı ama eli boş döndü'}.` : `${d.vn}: ${d.an} geri püskürtüldü.`, go: 'rep' }); } }
+  return L;
+}
+const E9 = l => (l || []).slice(0, 4).reduce((a, b) => a + b, 0);
+async function queue(q, X, uid, has) {
+  const A = alerts(X, uid, has), P = uid ? plan(X, uid) : []; if (uid) await q('delete from rr.due where uid = $1::uuid and plan', [uid]);
+  const L = P.map(x => ({ ...x, uid, plan: true })).concat(A.map(x => ({ at: Date.now(), plan: false, ...x }))); if (!L.length) return 0;
+  await q("insert into rr.due (uid, k, at, plan, c, t, b, go) select p.uid, x.k, to_timestamp(x.at / 1000), x.plan, x.c, x.t, x.b, x.go from jsonb_to_recordset($1::text::jsonb) x(uid text, k text, at double precision, plan boolean, c text, t text, b text, go text) join (select distinct uid from rr.push) p on x.uid = '*' or p.uid::text = x.uid on conflict (uid, k) do nothing", [JSON.stringify(L)]); return A.filter(x => !x.plan).length;
+}
+/* zamanı gelenleri kuyruktan alır, gönderilecek paketleri verir. Oyun açıkken yalnız saldırılar gider */
+export async function due(q) {
+  const R = await q("with x as (delete from rr.due where at <= clock_timestamp() returning *) select x.uid::text uid, x.c, x.t, x.b, x.go, extract(epoch from now() - x.at) age, coalesce((d.d->>'seen')::numeric, 0) seen from x left join rr.docs d on d.col = 'players' and d.id = x.uid::text and not d.del order by x.at", []); if (!R.length) return [];
+  const S = await q('select ep, uid::text uid, p, a, cats from rr.push where uid::text = any($1::text[])', [[...new Set(R.map(r => r.uid))]]), out = [];
+  for (const s of S) for (const c of 'aido') { if (!s.cats.includes(c)) continue; const L = R.filter(r => r.uid === s.uid && r.c === c && +r.age < 7200 && (c === 'a' || Date.now() - +r.seen > 150e3)); if (!L.length) continue; const z = L[L.length - 1], n = L.length;
+    out.push({ ep: s.ep, p: s.p, a: s.a, hot: c === 'a', ttl: c === 'a' ? 1800 : 14400, m: { t: n > 1 && c !== 'a' ? (c === 'd' ? 'Birliklerin döndü' : 'Köyünde işler bitti') : z.t, b: n > 1 ? L.slice(-3).map(x => c === 'a' ? x.b : x.t).join(c === 'a' ? '\n' : ', ') + (n > 3 ? ` ve ${n - 3} haber daha` : '') : z.b, g: z.go.replace(/\d$/, ''), k: c, i: c === 'a' ? 'b-savas' : c === 'o' ? 'b-canavar' + ['', 'b', 'c', 'd', 'e'][+z.go.slice(4) || 0] : c === 'd' ? (L.some(x => x.go === 'hero') && n < 2 ? 'b-ganimet' : 'b-liman') : L.some(x => /^Depon/.test(x.t)) ? 'b-ganimet' : '' } }); }
+  return out;
+}
+/* dakikalık iş: kimse çevrimiçi değilken de varan seferleri sonuçlandırır */
+export async function tick(GAME, q) { const n = (await q("select count(*)::int n from rr.docs where col = 'moves' and not del and (d->>'arr')::numeric <= extract(epoch from now()) * 1000", []))[0].n; if (n) await play(GAME, q, null, '', {}); return due(q); }
 const COLS = "('world','players','villages','moves','allies','boss','wars','offers')";
 /* q(sql, değerler) → satırlar; tek bir işlem (transaction) içinde çağrılır */
 export async function play(GAME, q, uid, acct, body) {
-  await q('select pg_advisory_xact_lock(7411)', []); const cmds = Array.isArray(body.cmds) ? body.cmds.slice(0, 12) : [], chat = cmds.some(c => c && ['say', 'react', 'unsay'].includes(c.c));
+  await q('select pg_advisory_xact_lock(7411)', []); const none = !uid; if (none) uid = '-'; const cmds = Array.isArray(body.cmds) ? body.cmds.slice(0, 12) : [], chat = cmds.some(c => c && ['say', 'react', 'unsay'].includes(c.c));
   const rows = await q(`select col, id, d from rr.docs where not del and (col in ${COLS} or (col = 'reports' and d->>'to' = $1) ${chat ? "or col in ('chat','achat')" : ''})`, [uid]);
   const X = world(GAME, uid, rows.map(r => [r.col, r.id, typeof r.d === 'string' ? JSON.parse(r.d) : r.d])), { G, D, J, notes } = X, t0 = Date.now();
   if (!G.W || !G.W.epoch) await X.S.set('world/main', { seed: 1 + Math.floor(Math.random() * 9e5), epoch: t0 }); if (!G.W) G.W = D.get('world/main');
@@ -51,7 +90,8 @@ export async function play(GAME, q, uid, acct, body) {
     if (W.length) { const v = (await q("select nextval('rr.ver')::text v", []))[0].v; await q("insert into rr.docs (col, id, d, v, del, at) select x.col, x.id, case when x.del then null else x.d end, $2::text::bigint, x.del, now() from jsonb_to_recordset($1::text::jsonb) x(col text, id text, d jsonb, del boolean) on conflict (col, id) do update set d = excluded.d, v = excluded.v, del = excluded.del, at = now()", [JSON.stringify(W), String(v)]); }
   }
   if (Math.random() < .01) await q("delete from rr.docs where del and at < now() - interval '2 days'", []);
-  const s = (await q('select rr.view($1, $2::text::bigint) s', [uid, String(Math.max(0, Math.floor(+body.since || 0)))]))[0].s; return { out, all: notes.slice(0, out.length ? 0 : 20), sync: typeof s === 'string' ? JSON.parse(s) : s };
+  const hot = await queue(q, X, none ? null : uid, p => base.has(p)); if (none) return { hot };
+  const s = (await q('select rr.view($1, $2::text::bigint) s', [uid, String(Math.max(0, Math.floor(+body.since || 0)))]))[0].s; return { hot, out, all: notes.slice(0, out.length ? 0 : 20), sync: typeof s === 'string' ? JSON.parse(s) : s };
 }
 /* hesabı ve ona ait her şeyi siler */
 export async function erase(GAME, q, uid, acct) {
