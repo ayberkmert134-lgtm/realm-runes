@@ -64,7 +64,20 @@ export async function due(q) {
   return out;
 }
 /* dakikalık iş: kimse çevrimiçi değilken de varan seferleri sonuçlandırır */
-export async function tick(GAME, q) { const n = (await q("select count(*)::int n from rr.docs where col = 'moves' and not del and (d->>'arr')::numeric <= extract(epoch from now()) * 1000", []))[0].n; if (n) await play(GAME, q, null, '', {}); return due(q); }
+/* değişen kayıtlar kimi ilgilendiriyor: yalnız son on dakikada oyunda görünenlere "yenile" işareti gider, içerik gitmez */
+function wakes({ G, D, J }, me, v) {
+  const u = new Set(), was = new Map(), t = Date.now(); let d = 0; for (const [p, x] of J) if (!was.has(p)) was.set(p, x);
+  for (const [p, x] of was) { const c = p.slice(0, p.indexOf('/')), i = p.slice(c.length + 1), L = [D.get(p), x].filter(Boolean), own = k => (G.V[k] || {}).o; if (c === 'chat' || c === 'boss') { d = 1; continue; }
+    for (const z of L) { if (c === 'mesaj') u.add(z.u).add(z.o); else if (c === 'dost') u.add(z.a).add(z.b); else if (c === 'reports') u.add(z.to); else if (c === 'villages') u.add(z.o); else if (c === 'players') u.add(i); else if (c === 'moves') u.add(z.o).add(own(z.to)).add(own(z.from)); else if (c === 'achat') Object.keys((G.A[z.a] || {}).m || {}).forEach(o => u.add(o)); else if (c === 'allies') Object.keys(z.m || {}).forEach(o => u.add(o)); else if (c === 'wars') (z.p || []).forEach(a => Object.keys((G.A[a] || {}).m || {}).forEach(o => u.add(o))); } }
+  return { d, v, u: [...u].filter(o => o && o !== me && o !== 'npc' && G.P[o] && G.P[o].seen > t - 6e5).slice(0, 90) };
+}
+/* oyuncular arası kaynak akışı: yönetim panelindeki şüpheli listesi için */
+function flows({ G, D, J }) {
+  const L = [], seen = new Set(); for (const [p, x] of J) { if (seen.has(p)) continue; seen.add(p); if (x) continue; const d = D.get(p); if (!d) continue;
+    if (p.startsWith('moves/') && d.k === 'trd') { const o = (G.V[d.to] || {}).o, n = Math.round((d.r || []).reduce((a, b) => a + b, 0)); if (o && o !== d.o && o !== 'npc' && n > 0) L.push({ a: d.o, b: o, n, k: 't' }); }
+    if (p.startsWith('reports/') && d.R && d.to === d.a && d.d && d.d !== 'npc' && d.d !== d.a) { const n = Math.round((d.R.loot || []).reduce((a, b) => a + b, 0)); if (n > 0) L.push({ a: d.d, b: d.a, n, k: 'y' }); } } return L.filter(x => /^[0-9a-f-]{36}$/.test(x.a) && /^[0-9a-f-]{36}$/.test(x.b));
+}
+export async function tick(GAME, q) { const n = (await q("select count(*)::int n from rr.docs where col = 'moves' and not del and (d->>'arr')::numeric <= extract(epoch from now()) * 1000", []))[0].n, r = n ? await play(GAME, q, null, '', {}) : {}, L = await due(q); L.wake = r.wake; return L; }
 const COLS = "('world','players','villages','moves','allies','boss','wars','offers')";
 /* q(sql, değerler) → satırlar; tek bir işlem (transaction) içinde çağrılır */
 export async function play(GAME, q, uid, acct, body) {
@@ -88,13 +101,13 @@ export async function play(GAME, q, uid, acct, body) {
   if (G.P[uid]) { const p = D.get('players/' + uid); if (p && t0 - (p.seen || 0) > 100e3) await X.S.update('players/' + uid, { seen: t0 }); }
   const L = Object.entries(G.R).sort((a, b) => b[1].t - a[1].t); for (const [i] of L.slice(60)) await X.S.del('reports/' + i);
   if (chat) for (const c of ['C', 'AC']) for (const [i] of Object.entries(G[c]).sort((a, b) => b[1].t - a[1].t).slice(300)) await X.S.del((c === 'C' ? 'chat/' : 'achat/') + i);
-  const ch = [...new Set(J.map(j => j[0]))]; if (ch.length) {
+  const ch = [...new Set(J.map(j => j[0]))]; let wake = null; if (ch.length) {
     const W = ch.map(p => { const i = p.indexOf('/'), d = D.get(p) || null; return { col: p.slice(0, i), id: p.slice(i + 1), d, del: !d }; }).filter(x => x.d || base.has(x.col + '/' + x.id));
-    if (W.length) { const v = (await q("select nextval('rr.ver')::text v", []))[0].v; await q("insert into rr.docs (col, id, d, v, del, at) select x.col, x.id, case when x.del then null else x.d end, $2::text::bigint, x.del, now() from jsonb_to_recordset($1::text::jsonb) x(col text, id text, d jsonb, del boolean) on conflict (col, id) do update set d = excluded.d, v = excluded.v, del = excluded.del, at = now()", [JSON.stringify(W), String(v)]); }
+    if (W.length) { const v = (await q("select nextval('rr.ver')::text v", []))[0].v; wake = wakes(X, uid, +v); const F = flows(X); if (F.length) await q('insert into rr.akis (a, b, n, k) select x.a, x.b, x.n, x.k from jsonb_to_recordset($1::text::jsonb) x(a uuid, b uuid, n int, k text) where exists (select 1 from rr.acct where uid = x.a) and exists (select 1 from rr.acct where uid = x.b)', [JSON.stringify(F)]); await q("insert into rr.docs (col, id, d, v, del, at) select x.col, x.id, case when x.del then null else x.d end, $2::text::bigint, x.del, now() from jsonb_to_recordset($1::text::jsonb) x(col text, id text, d jsonb, del boolean) on conflict (col, id) do update set d = excluded.d, v = excluded.v, del = excluded.del, at = now()", [JSON.stringify(W), String(v)]); }
   }
   if (Math.random() < .01) await q("delete from rr.docs where del and at < now() - interval '2 days'", []);
-  const hot = await queue(q, X, none ? null : uid, p => base.has(p)); if (none) return { hot };
-  const s = (await q('select rr.view($1, $2::text::bigint) s', [uid, String(Math.max(0, Math.floor(+body.since || 0)))]))[0].s; return { hot, out, all: notes.slice(0, out.length ? 0 : 20), sync: typeof s === 'string' ? JSON.parse(s) : s };
+  const hot = await queue(q, X, none ? null : uid, p => base.has(p)); if (none) return { hot, wake };
+  const s = (await q('select rr.view($1, $2::text::bigint) s', [uid, String(Math.max(0, Math.floor(+body.since || 0)))]))[0].s; return { hot, wake, out, all: notes.slice(0, out.length ? 0 : 20), sync: typeof s === 'string' ? JSON.parse(s) : s };
 }
 /* hesabı ve ona ait her şeyi siler */
 export async function erase(GAME, q, uid, acct) {

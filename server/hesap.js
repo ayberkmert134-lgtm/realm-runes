@@ -15,6 +15,8 @@ export async function recover(tx, setPass, nm, b) {
   const s = await setPass(a.uid, p); if (s !== 'ok') return { e: s };
   await tx(q => q('delete from auth.sessions where user_id = $1::uuid', [a.uid])); return { ok: 1, uid: a.uid, k: await giveCode(tx, a.uid) };
 }
+/* hesabın açıldığı telefon ve bağlantı: yalnız tek yönlü özet, 14 gün */
+export const trace = (tx, uid, L) => tx(async q => { for (const [k, h] of L) if (h) await q('insert into rr.iz (uid, k, h) values ($1::uuid, $2, $3) on conflict (uid, k, h) do update set son = now()', [uid, k, h]); if (Math.random() < .03) { await q("delete from rr.iz where son < now() - interval '14 days'", []); await q("delete from rr.akis where at < now() - interval '14 days'", []); } });
 /* ---- hata kayıtları: aynı hata tek satırda sayılır, oyuncu kimliği yazılmaz ---- */
 const cut = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ').replace(/([?#])[^\s:)]*/g, '$1').replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f-]{20,}/gi, '#').replace(/eyJ[\w.-]{20,}/g, '#').slice(0, n);
 export async function errs(tx, b, ua) {

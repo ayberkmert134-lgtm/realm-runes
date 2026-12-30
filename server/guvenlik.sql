@@ -22,3 +22,13 @@ revoke all on rr.msik, rr.islem from public, anon, authenticated;
 create table if not exists rr.rapor (id bigint generated always as identity primary key, uid uuid not null references rr.acct(uid) on delete cascade, x text not null, v text not null default '', ua text not null default '', at timestamptz not null default now(), bitti boolean not null default false, c text not null default '');
 alter table rr.rapor enable row level security;
 revoke all on rr.rapor from public, anon, authenticated;
+/* hile takibi: hesapların açıldığı telefon ve bağlantı (yalnız özet), oyuncular arası kaynak akışı; 14 gün */
+create table if not exists rr.iz (uid uuid not null references rr.acct(uid) on delete cascade, k text not null, h text not null, son timestamptz not null default now(), primary key (uid, k, h));
+create index if not exists iz_h on rr.iz (k, h);
+create table if not exists rr.akis (id bigint generated always as identity primary key, at timestamptz not null default now(), a uuid not null references rr.acct(uid) on delete cascade, b uuid not null references rr.acct(uid) on delete cascade, n int not null, k text not null);
+create index if not exists akis_at on rr.akis (at);
+create table if not exists rr.temiz (a uuid not null references rr.acct(uid) on delete cascade, b uuid not null references rr.acct(uid) on delete cascade, at timestamptz not null default now(), primary key (a, b));
+alter table rr.iz enable row level security;
+alter table rr.akis enable row level security;
+alter table rr.temiz enable row level security;
+revoke all on rr.iz, rr.akis, rr.temiz from public, anon, authenticated;
