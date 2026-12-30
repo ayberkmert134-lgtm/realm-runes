@@ -20,11 +20,13 @@ r as (
   select col, id, del, d, v from rr.docs where v > since and (since > 0 or not del) and col in ('world','players','villages','moves','allies','boss','wars','offers')
   union all select * from (select col, id, del, d, v from rr.docs where col = 'reports' and v > since and (del or d->>'to' = me) and (since > 0 or not del) order by v desc limit 60) a
   union all select * from (select col, id, del, d, v from rr.docs where col = 'chat' and v > since and (since > 0 or not del) order by v desc limit 80) b
-  union all select * from (select col, id, del, d, v from rr.docs where col = 'achat' and v > since and (since > 0 or not del) and (del or d->>'a' = (select id from clan)) order by v desc limit 80) c),
+  union all select * from (select col, id, del, d, v from rr.docs where col = 'achat' and v > since and (since > 0 or not del) and (del or d->>'a' = (select id from clan)) order by v desc limit 80) c
+  union all select col, id, del, d, v from rr.docs where col = 'dost' and v > since and position(me in id) > 0 and (since > 0 or not del)
+  union all select * from (select col, id, del, d, v from rr.docs where col = 'mesaj' and v > since and (del or me in (d->>'u', d->>'o')) and (since > 0 or not del) order by v desc limit 400) e),
 o as (
   select r.col, r.id, r.v, case
     when r.del then null
-    when r.col = 'players' and r.id <> me then jsonb_strip_nulls(jsonb_build_object('n', d->'n', 'tr', d->'tr', 'born', d->'born', 'prot', d->'prot', 'seen', d->'seen',
+    when r.col = 'players' and r.id <> me then jsonb_strip_nulls(jsonb_build_object('n', d->'n', 'tr', d->'tr', 'born', d->'born', 'prot', d->'prot', 'seen', d->'seen', 'cer', d->'cer', 'ft', d->'ft',
       'h', case when jsonb_typeof(d->'h') = 'object' then jsonb_build_object('g', d->'h'->'g', 'n', d->'h'->'n', 'xp', d->'h'->'xp', 'hp', d->'h'->'hp') end,
       'gq', case when d ? 'gq' then jsonb_build_object('ti', d->'gq'->'ti', 'ac', d->'gq'->'ac') end))
     when r.col = 'villages' and d->>'o' not in (me, 'npc') then jsonb_strip_nulls(jsonb_build_object('o', d->'o', 'kind', d->'kind', 'tr', d->'tr', 'n', d->'n', 'x', d->'x', 'y', d->'y', 'cap', d->'cap', 'loy', d->'loy', 'born', d->'born', 't', d->'t', 'ot', d->'ot', 'L', d->'L', 'home', d->'home', 'pp', d->'pp')) || jsonb_build_object('pm', 1,
@@ -39,6 +41,7 @@ o as (
               coalesce((select m from clan) ? (d->>'o'), false) mate, (select coalesce(sum(e::numeric), 0) from jsonb_array_elements_text(case when jsonb_typeof(d->'u') = 'array' then d->'u' else '[]'::jsonb end) e) n
             from (select 1) x left join (select t.d->>'o' o, coalesce((t.d->'l'->>'tower')::int, 0) tw from rr.docs t where t.col = 'villages' and t.id = r.d->>'to' and not t.del) h on true) k)
     when r.col = 'allies' and not coalesce(d->'m' ? me, false) then d - array['lg','aid','an','gv','wk','rq'] || case when coalesce(d->'rq' ? me, false) then jsonb_build_object('rq', jsonb_build_object(me, d->'rq'->me)) else '{}'::jsonb end
+    when r.col = 'dost' then case when d ? 'no' or (d ? 'bl' and not d->'bl' ? me) then null when d ? 'bl' then (d - 'bl') || jsonb_build_object('bl', jsonb_build_object(me, 1)) else d end
     else d end d
   from r, z)
 select jsonb_build_object('v', (select v from cv), 't', floor(extract(epoch from clock_timestamp()) * 1000), 'c', (select id from clan), 'd', coalesce((select jsonb_agg(jsonb_build_array(col, id, d) order by v) from o), '[]'::jsonb)) $$;

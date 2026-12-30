@@ -170,6 +170,30 @@ let lastMsg = 0; G.say = (txt, clan, ex) => { txt = txt.trim().slice(0, 240); if
 /* tepki: kişi başına bir tane, aynı tepki geri alır */
 G.react = (i, clan, n) => enq(async () => { const p = (clan ? 'achat/' : 'chat/') + i; let ok; for (let i = 0; i < 9 && !(ok = await S.lock(p, 2000)); i++) await new Promise(r => setTimeout(r, 400)); if (!ok) return; const m = await S.get(p); if (!m || !m.u) return S.del(p); m.r = m.r || {}; if (m.r[G.uid] === n) delete m.r[G.uid]; else m.r[G.uid] = n; await S.set(p, m); }).catch(() => {});
 G.unsay = (i, clan) => { const m = (clan ? G.AC : G.C)[i]; if (G.srv && (!m || m.u !== G.uid && !(clan && rank(m.a, G.uid) >= 2 && m.a === G.myAlly()))) return; S.del((clan ? 'achat/' : 'chat/') + i).catch(() => {}); };
+/* --- arkadaşlık: iki oyuncuya tek kayıt. by isteyen, ok kabul, no geri çevrilme anı, bl engelleyenler --- */
+const pid = (a, b) => a < b ? a + '_' + b : b + '_' + a, DAY = 864e5; G.FR = {}; G.DM = {};
+const frd = o => G.FR[pid(G.uid, o)], kes = o => { for (const i in G.DM) { const m = G.DM[i]; if (m.u === o || m.o === o) S.del('mesaj/' + i).catch(() => {}); } };
+const yaz = (o, d) => { S.set('dost/' + pid(G.uid, o), d).catch(() => note('Kaydedilemedi, tekrar dene', 'bad')); return true; };
+G.fr = {
+  st(o) { const d = frd(o); if (!d) return ''; if (d.bl && d.bl[G.uid]) return 'blk'; if (d.bl) return 'bli'; return d.no ? '' : d.ok ? 'ok' : d.by === G.uid ? 'out' : 'in'; },
+  all(k) { const L = []; for (const i in G.FR) { const d = G.FR[i], o = d.a === G.uid ? d.b : d.a; if (Object.hasOwn(G.P, o) && G.fr.st(o) === k) L.push(o); } return L; },
+  ask(o) { if (o === G.uid || !Object.hasOwn(G.P, o)) return false; const s = G.fr.st(o), d = frd(o); if (s === 'in') return G.fr.ok(o); if (s === 'ok') { note('Zaten arkadaşsınız'); return false; } if (s === 'out') { note('İsteğin zaten gitti'); return false; } if (s === 'blk') { note('Önce engeli kaldır', 'bad'); return false; }
+    if (G.fr.all('ok').length >= 100) { note('Arkadaş listen dolu', 'bad'); return false; } if (G.fr.all('out').length >= 30) { note('Yanıt bekleyen çok isteğin var', 'bad'); return false; } if (d && d.no && d.by === G.uid && now() - d.no < DAY) { note('Bu oyuncuya yarın yeniden istek gönderebilirsin', 'bad'); return false; }
+    note('Arkadaşlık isteği gönderildi', 'ok'); if (s === 'bli') return true; const [a, b] = [G.uid, o].sort(); return yaz(o, { a, b, by: G.uid, t: now(), ok: 0 }); },
+  ok(o) { if (G.fr.st(o) !== 'in') return false; if (G.fr.all('ok').length >= 100) { note('Arkadaş listen dolu', 'bad'); return false; } const d = frd(o); note(G.pname(o) + ' artık arkadaşın', 'ok'); return yaz(o, { a: d.a, b: d.b, by: d.by, t: now(), ok: 1 }); },
+  /* geri çevirme, vazgeçme ve arkadaşlıktan çıkarma */
+  no(o) { const s = G.fr.st(o), d = frd(o); if (!'in out ok'.split(' ').includes(s)) return false; if (s === 'ok') { kes(o); S.del('dost/' + pid(G.uid, o)).catch(() => {}); return true; } return yaz(o, { a: d.a, b: d.b, by: d.by, t: d.t, no: s === 'out' ? now() - DAY + 6e5 : now() }); },
+  blk(o, on) { if (o === G.uid || !Object.hasOwn(G.P, o)) return false; const d = frd(o), bl = { ...((d && d.bl) || {}) }; if (on) bl[G.uid] = 1; else delete bl[G.uid]; if (on) kes(o); note(on ? G.pname(o) + ' engellendi' : 'Engel kaldırıldı', on ? '' : 'ok'); if (!Object.keys(bl).length) { S.del('dost/' + pid(G.uid, o)).catch(() => {}); return true; } const [a, b] = [G.uid, o].sort(); return yaz(o, { a, b, by: G.uid, t: now(), ok: 0, bl }); }
+};
+/* özel mesaj: yalnız arkadaşlar yazışır, iki kişi arasında son 60 mesaj kalır */
+let lastDm = 0; G.dm = (o, txt, ex) => { txt = txt.trim().slice(0, 240); if (!txt && !(ex && ex.s)) return false; if (G.fr.st(o) !== 'ok') { note('Yalnız arkadaşlarına mesaj yazabilirsin', 'bad'); return false; } if (now() - lastDm < 700) { note('Biraz yavaş', 'bad'); return false; } lastDm = now(); S.set('mesaj/' + rid(), { t: now(), u: G.uid, o, x: txt, ...(ex || {}) }).catch(() => note('Mesaj gönderilemedi', 'bad'));
+  if (!RM) { const L = Object.entries(G.DM).filter(([, m]) => m.u === o || m.o === o).sort((p, q) => q[1].t - p[1].t); for (const [i] of L.slice(60)) S.del('mesaj/' + i).catch(() => {}); } return true; };
+G.dmDel = i => { const m = G.DM[i]; if (!m || m.u !== G.uid) return false; S.del('mesaj/' + i).catch(() => {}); return true; };
+/* profil çerçeveleri: ad, nasıl kazanılır, şart(oyuncu kaydı, seviye) */
+const say = (p, k) => ((p.gq || {}).ac || []).filter(x => x >= k).length, acik = i => p => (((p.gq || {}).op || [])[i] || 0) > 0;
+G.CER = [['Kuzgun Klanı', 'Kuzey Kuzgun Klanı ile 3. seviye', (p, l) => p.tr === 0 && l >= 3], ['Hilafet Altını', 'Kumtaşı Hilafeti ile 3. seviye', (p, l) => p.tr === 1 && l >= 3], ['Druid Doğası', 'Yayla Druidleri ile 3. seviye', (p, l) => p.tr === 2 && l >= 3], ['Volkanik Kor', 'Volkanik Kor Sandığı aç', acik(6)], ['Buz Savaşçısı', 'Buz Devi Sandığı aç', acik(5)], ['Bronz Sefer', 'Herkese açık', () => true], ['Gümüş Şövalye', 'Üç gümüş madalya kazan', p => say(p, 2) >= 3], ['Altın Kraliyet', 'Bir altın madalya kazan', p => say(p, 3) >= 1], ['Efsanevi Akın', 'Efsanevi Akın Sandığı aç', acik(14)], ['Mistik Rün', 'Mistik Rün Tılsımı aç', acik(18)]];
+G.lvOf = o => 1 + Math.floor(Math.sqrt(G.popOf(o) / 10)); G.cerOk = i => !!G.CER[i][2](G.P[G.uid] || {}, G.lvOf(G.uid));
+G.cer = i => { if (i > 0 && !G.cerOk(i - 1)) { note('Bu çerçeveyi henüz kazanmadın', 'bad'); return false; } setMe({ cer: i }); return true; };
 G.delReport = i => { if (G.srv && !G.R[i]) return; if (RM) { delete G.R[i]; changed('r'); } S.del('reports/' + i).catch(() => {}); };
 G.rename = (k, n) => { n = n.trim().slice(0, 20); if (n) G.act(k, v => { v.n = n; }); };
 G.claim = i => { const p = G.P[G.uid], q = E.QUESTS[i]; if (!q || (p.q || []).includes(i)) return; if (!q.c(E.advance(clone(G.V[G.cur]), now()), { raids: p.raids, ally: G.myAlly(), villages: G.mine().length })) return; setMe({ q: (p.q || []).concat(i) }); G.act(G.cur, v => { q.r.forEach((x, j) => v.r[j] += x); }); };
@@ -197,6 +221,7 @@ G.start = async function ({ db, uid, owner, on, toast }) {
   S.sub('boss', {}, m => { const o = {}; for (const k in m) if (m[k].mx) o[k] = m[k]; G.BS = o; changed('b'); });
   S.sub('wars', {}, m => { const o = {}; for (const k in m) if (m[k].st && m[k].p) o[k] = m[k]; G.WR = o; changed('w'); });
   S.sub('chat', { order: ['t', 'desc'], limit: 70 }, m => { G.C = m; changed('c'); });
+  if (RM) { S.sub('dost', {}, m => { G.FR = m; changed('c'); }); S.sub('mesaj', { order: ['t', 'desc'], limit: 400 }, m => { G.DM = m; changed('c'); }); }
   S.sub('offers', {}, m => { const o = {}; for (const k in m) if (m[k].o) o[k] = m[k]; G.O = o; changed('o'); });
   function ally() { const a = G.myAlly(); if (a === unAid) return; if (unA) unA(); unA = null; unAid = a; G.AC = {}; if (a) unA = S.sub('achat', { where: [['a', '==', a]], order: ['t', 'desc'], limit: 70 }, m => { G.AC = m; changed('c'); }); }
   ally(); G.ready = true; const mine = G.mine(); if (mine.length) G.cur = mine[0];
@@ -208,7 +233,7 @@ G.start = async function ({ db, uid, owner, on, toast }) {
 G.remote = o => { RM = o; G.rm = 1; }; G.op = x => OP = x === null ? null : { k: [], p: [] };
 G.release = op => { if (!op) return; for (const k of op.k) { if (--pend[k] <= 0) { pend[k] = 0; if (raw[k]) G.V[k] = clone(raw[k]); } } for (const [k, v] of op.p) if (ov[k] === v) { delete ov[k]; if (RM.me && k in RM.me()) G.P[G.uid] = { ...G.P[G.uid], [k]: RM.me()[k] }; } changed('v'); };
 G.serve = (store, uid, nt) => { S = store; G.S = S; G.uid = uid; note = nt; G.srv = 1; G.ready = true; G.BS = {}; G.WR = {}; };
-G.mirror = (c, i, d) => { if (c === 'villages') { if (d && d.o) { raw[i] = d; if (!pend[i]) G.V[i] = clone(d); } else { delete raw[i]; delete G.V[i]; } return; } if (c === 'world') { if (d) G.W = d; return; } const m = { players: 'P', moves: 'M', allies: 'A', offers: 'O', boss: 'BS', wars: 'WR', chat: 'C', achat: 'AC', reports: 'R' }[c]; if (!m || c === 'reports' && d && d.to !== G.uid) return; if (d) G[m][i] = c === 'players' && i === G.uid ? { ...clone(d), ...ov } : clone(d); else delete G[m][i]; };
+G.mirror = (c, i, d) => { if (c === 'villages') { if (d && d.o) { raw[i] = d; if (!pend[i]) G.V[i] = clone(d); } else { delete raw[i]; delete G.V[i]; } return; } if (c === 'world') { if (d) G.W = d; return; } const m = { players: 'P', moves: 'M', allies: 'A', offers: 'O', boss: 'BS', wars: 'WR', chat: 'C', achat: 'AC', reports: 'R', dost: 'FR', mesaj: 'DM' }[c]; if (!m || c === 'reports' && d && d.to !== G.uid) return; if (d) G[m][i] = c === 'players' && i === G.uid ? { ...clone(d), ...ov } : clone(d); else delete G[m][i]; };
 G.drain = async () => { let a, b; do { a = Q; b = QC; await a; await b; } while (a !== Q || b !== QC); };
 G.landOne = land; G.bandits = banditTick;
 G.wipe = async () => { if (S.solo) { S.wipe(); return; } for (const [c, m] of [['moves', G.M], ['offers', G.O], ['chat', G.C], ['villages', G.V], ['allies', G.A], ['players', G.P], ['reports', G.R], ['boss', G.BS || {}], ['wars', G.WR || {}]]) for (const k in m) await S.del(c + '/' + k); await S.del('world/main'); };
