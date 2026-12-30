@@ -68,7 +68,7 @@ export async function due(q) {
 function wakes({ G, D, J }, me, v) {
   const u = new Set(), was = new Map(), t = Date.now(); let d = 0; for (const [p, x] of J) if (!was.has(p)) was.set(p, x);
   for (const [p, x] of was) { const c = p.slice(0, p.indexOf('/')), i = p.slice(c.length + 1), L = [D.get(p), x].filter(Boolean), own = k => (G.V[k] || {}).o; if (c === 'chat' || c === 'boss') { d = 1; continue; }
-    for (const z of L) { if (c === 'mesaj') u.add(z.u).add(z.o); else if (c === 'dost') u.add(z.a).add(z.b); else if (c === 'reports') u.add(z.to); else if (c === 'villages') u.add(z.o); else if (c === 'players') u.add(i); else if (c === 'moves') u.add(z.o).add(own(z.to)).add(own(z.from)); else if (c === 'achat') Object.keys((G.A[z.a] || {}).m || {}).forEach(o => u.add(o)); else if (c === 'allies') Object.keys(z.m || {}).forEach(o => u.add(o)); else if (c === 'wars') (z.p || []).forEach(a => Object.keys((G.A[a] || {}).m || {}).forEach(o => u.add(o))); } }
+    for (const z of L) { if (c === 'mesaj') u.add(z.u).add(z.o); else if (c === 'dost') u.add(z.a).add(z.b); else if (c === 'reports') u.add(z.to); else if (c === 'villages') u.add(z.o); else if (c === 'players') u.add(i); else if (c === 'moves') u.add(z.o).add(own(z.to)).add(own(z.from)); else if (c === 'achat') Object.keys((G.A[z.a] || {}).m || {}).forEach(o => u.add(o)); else if (c === 'allies') Object.keys(z.m || {}).forEach(o => u.add(o)); else if (c === 'wars') [z.a, z.b].forEach(a => Object.keys((G.A[a] || {}).m || {}).forEach(o => u.add(o))); } }
   return { d, v, u: [...u].filter(o => o && o !== me && o !== 'npc' && G.P[o] && G.P[o].seen > t - 6e5).slice(0, 90) };
 }
 /* oyuncular arası kaynak akışı: yönetim panelindeki şüpheli listesi için */
