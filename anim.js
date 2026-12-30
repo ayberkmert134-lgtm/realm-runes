@@ -2,9 +2,15 @@
 (function () {
 const E = window.E, art = n => 'art/' + n + '.webp', AN = window.Anim = { on: true, ok: false };
 try { AN.on = localStorage.getItem('rr-anim') !== '0'; } catch (e) {}
-const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; AN.q = 0; AN.live = () => AN.on && !calm && AN.q < 2;
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches; 
+/* grafik ayarı: oto telefonu izler ve gerekirse düşürür; y yüksek, o orta, d düşük sabittir */
+const GR = 'rr-grafik', GO = 'rr-grafik-oto'; AN.gs = 'oto'; try { const s = localStorage.getItem(GR); if ('yod'.includes(s) && s) AN.gs = s; } catch (e) {}
+AN.base = () => { if (AN.gs === 'y') return 0; if (AN.gs !== 'oto') return 1; try { const [q, t] = (localStorage.getItem(GO) || '').split(','); return +q === 1 && Date.now() - t < 7 * 864e5 ? 1 : 0; } catch (e) { return 0; } };
+AN.set = s => { AN.gs = 'yod'.includes(s) && s ? s : 'oto'; try { AN.gs === 'oto' ? localStorage.removeItem(GR) : localStorage.setItem(GR, AN.gs); localStorage.removeItem(GO); } catch (e) {} AN.q = AN.base(); document.body.classList.toggle('az', AN.gs === 'd'); };
+AN.dpr = m => Math.min(m, AN.gs === 'd' ? 1.1 : AN.gs === 'o' ? 1.5 : AN.gs === 'y' ? 9 : AN.q ? 1.6 : 9, window.devicePixelRatio || 1); AN.gap = () => AN.gs === 'd' ? 46 : 30;
+AN.q = AN.base(); AN.live = () => AN.on && !calm && AN.q < 2;
 /* telefon zorlanırsa kaliteyi kendiliğinden düşür: önce çözünürlük, sonra hareket */
-let ema = 33, cnt = 0, lt = 0; AN.pace = (ts, cb) => { const dt = ts - lt; lt = ts; if (dt > 400 || dt <= 0 || !AN.on || AN.q > 1 || AN.lock) return; ema += (dt - ema) * .05; if (++cnt > 90 && ema > 62) { AN.q++; cnt = 0; ema = 33; cb && cb(AN.q); } };
+let ema = 33, cnt = 0, lt = 0; AN.pace = (ts, cb) => { const dt = ts - lt; lt = ts; if (dt > 400 || dt <= 0 || !AN.on || AN.q > 1 || AN.lock || AN.gs !== 'oto') return; ema += (dt - ema) * .05; if (++cnt > 90 && ema > 62) { AN.q++; cnt = 0; ema = 33; try { localStorage.setItem(GO, '1,' + Date.now()); } catch (e) {} cb && cb(AN.q); } };
 const GS = 640, NX = 22, NY = 28, PAD = .22; let gl, cv, pr, U = {}, vb, ib, fb, T = {}, NI;
 /* resim: blob üzerinden, tuvale güvenle aktarılsın diye */
 /* yürüyen kolun komutanları ve arabaları tek resimde durur, yüklenince ayrılır */
@@ -175,7 +181,7 @@ const glow = (g, x, y, r, t, k) => { const f = .75 + .25 * Math.sin(t * 11 + x) 
 AN.dom = function (ts) {
   const L = document.querySelectorAll('canvas.an'); if (!L.length) return; const t = ts / 1000, vh = innerHeight;
   L.forEach((c, i) => { const r = c.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > vh) return; let s = st.get(c); if (!s) { s = { a: -1e9, ph: i * 1.37, yaw: 0, ty: null }; st.set(c, s); bind(c, s); } const live = AN.live(); if (!live && s.done) return;
-    const d = Math.min(2.5, devicePixelRatio || 1), w = Math.round(r.width * d), h = Math.round(r.height * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d'), n = c.dataset.an, big = c.dataset.big, m = c.dataset.m || 'idle'; const as = AN.asp(n) || 1, H = Math.min(h * (big ? .93 : .95), w * (big ? .86 : .97) / as), X = w / 2, Y = h * (big ? .97 : .985);
+    const d = AN.dpr(2.5), w = Math.round(r.width * d), h = Math.round(r.height * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d'), n = c.dataset.an, big = c.dataset.big, m = c.dataset.m || 'idle'; const as = AN.asp(n) || 1, H = Math.min(h * (big ? .93 : .95), w * (big ? .86 : .97) / as), X = w / 2, Y = h * (big ? .97 : .985);
     if (s.ty == null) s.yaw += ((big ? .3 : .16) * Math.sin(t * .8 + s.ph) - s.yaw) * .06; else s.yaw += (s.ty - s.yaw) * .3;
     g.clearRect(0, 0, w, h); const S3 = window.Scene3, k3 = S3 && n.startsWith('d_') && S3.key(n); if (k3) { const rr = Math.min(w / 2.12, h / (S3.top(n, +c.dataset.st || 3) + .68)), cy = h - .64 * rr; if (s.ty == null) { s.yaw += ((big ? .42 : .2) * Math.sin(t * .55 + s.ph) - s.yaw) * .05; s.k = (s.k || .4) + (.4 - (s.k || .4)) * .05; } else s.k = (s.k || .4) + ((s.tk || .4) - (s.k || .4)) * .3; if (big) { g.fillStyle = 'rgba(50,32,14,.2)'; g.beginPath(); g.ellipse(X, cy + rr * .12, rr * 1.03, rr * (s.k || .4) * 1.03, 0, 0, 7); g.fill(); } if (live && S3.draw(g, n, X, cy, rr, rr, t, { yaw: s.yaw, k: s.k, st: +c.dataset.st || 3, tr: +c.dataset.tr || 0 })) s.done = 0; else if (S3.still(g, n, X, cy, rr, 0, +c.dataset.st || 3, +c.dataset.tr || 0)) s.done = 1; return; }
     if (big && UN[n]) { const pa = (ts - s.a) / 900, au = (t + s.ph) % 7 < .95 ? ((t + s.ph) % 7) / .95 : -1; s.k = (s.k || .4) + ((s.ty == null ? .4 : s.tk || .4) - (s.k || .4)) * .15; s.done = AN.stage(g, n, w, h, t, { live, mode: m, ph: s.ph, yaw: s.yaw, pit: (s.k - .4) * 1.6 + .12, act: pa < 1 ? pa : au, name: c.dataset.name }) ? 0 : pic('ped' + PD(n)) && pic(n) ? 1 : 0; return; }

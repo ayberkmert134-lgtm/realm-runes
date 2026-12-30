@@ -27,7 +27,7 @@ function Cam(c, o) { const cam = { x: 0, y: 0, z: 1, ...o }, pt = new Map(); let
   cam.zoom = (f, px, py) => { const w = c.clientWidth / 2, h = c.clientHeight / 2, wx = cam.x + (px - w) / cam.z, wy = cam.y + (py - h) / cam.z; cam.z = Math.max(cam.min(), Math.min(cam.max, cam.z * f)); cam.x = wx - (px - w) / cam.z; cam.y = wy - (py - h) / cam.z; };
   cam.glide = () => { if (!pt.size && (Math.abs(vx) > .3 || Math.abs(vy) > .3)) { cam.x -= vx / cam.z; cam.y -= vy / cam.z; vx *= .9; vy *= .9; cam.fix(); } };
   return cam; }
-function fit(c) { const d = Math.min([2.5, 1.5, 2][window.Anim.q], devicePixelRatio || 1), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } return [w, h, d]; }
+function fit(c) { const d = window.Anim.dpr([2.5, 1.5, 2][window.Anim.q]), w = c.clientWidth, h = c.clientHeight; if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } return [w, h, d]; }
 const ring = (g, x, y, r, a, b) => { g.beginPath(); g.arc(x, y, r, a, b); };
 /* ---- surlar: üç halk için 3B sahneden çıkarılmış katmanlar, üstünde canlı ateş, flama ve nöbetçiler ---- */
 const WB = { a: [0, 640, 1500, 1690], d: [100, 200, 1400, 900] }, wx = x => OX + x / 3, wy = y => OY + y / 3, WC = [['#2f6fb0', '#e9eef4'], ['#0f8f92', '#f3d48a'], ['#3f8a3c', '#e8dba0']];

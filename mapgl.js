@@ -63,7 +63,7 @@ function setup() { pr = window.Anim.prog(gl, VS, FS); gl.useProgram(pr); 'CFRTGA
 MG.init = c => { cv = c; try { gl = c.getContext('webgl2', { alpha: false, antialias: false, depth: false, powerPreference: 'low-power' }); if (!gl) return; setup(); c.addEventListener('webglcontextlost', e => { e.preventDefault(); MG.ok = false; }); c.addEventListener('webglcontextrestored', () => { try { setup(); } catch (e) {} }); } catch (e) { console.warn('harita', e.message); MG.ok = false; } };
 let last = ''; MG.draw = (cam, w, h, d, t, sd, live) => {
   if (!MG.ok) return false; if (seed !== sd) { seed = sd; const t0 = performance.now(); FD = fields(sd); MG.ms = performance.now() - t0; tex(0, 0, FD.a, FD.W, FD.H); tex(1, 0, FD.b, FD.W, FD.H); last = ''; }
-  const q = window.Anim.q, k = Math.min(d, [1.6, 1.15, .9][q] || 1), W = Math.round(w * k), H = Math.round(h * k); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; last = ''; }
+  const q = window.Anim.q, k = Math.min(d, window.Anim.gs === 'd' ? .75 : [1.6, 1.15, .9][q] || 1), W = Math.round(w * k), H = Math.round(h * k); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; last = ''; }
   const id = live ? '' : [cam.x, cam.y, cam.z].join(); if (id && id === last) return true; last = id;
   gl.viewport(0, 0, W, H); gl.uniform4f(U.C, cam.x, cam.y, cam.z * k, 0); gl.uniform4f(U.F, FD.sx, FD.sy, HW * (E.RAD + .8), RY * (E.RAD + .8)); gl.uniform2f(U.R, W, H); gl.uniform1f(U.T, live ? t % 4000 : 8); gl.uniform1f(U.G, Math.max(0, Math.min(1, (cam.z - .42) / .4))); gl.drawArrays(gl.TRIANGLES, 0, 3); return true;
 };
