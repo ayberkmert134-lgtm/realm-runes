@@ -2,11 +2,12 @@
 import * as T from 'three';
 import { U, TEX, clamp, img, arr } from './koy.js';
 import { CT } from './canli.js';
+import { hd, hdVar } from './hd.js';
 import { AM } from './arazid.js';
 import { erozyonIsci } from './erozyon.js';
 export const SUY = -.42;
 const TA = { tA: { value: null }, mA2: { value: AM.map(v => new T.Vector3(...v)) } }; let tv = null;
-export const araziDoku = (base, v, q) => tv ||= img(base + 'arazi.webp?v=' + v).then(i => { TA.tA.value = arr(i, 2, q ? 1024 : 512, AM.length); });
+export const araziDoku = (base, v, q) => tv ||= (hdVar(q) ? hd(base, 'arazi', v) : Promise.reject()).then(t => { TA.tA.value = t; }).catch(() => img(base + 'arazi.webp?v=' + v).then(i => { TA.tA.value = arr(i, 2, q ? 1024 : 512, AM.length); }));
 /* alan: F (8 kanal), iklim dokusu, yol dokusu */
 export async function arazi({ F, FW, FH, RX, RZ, TX, q, yolT, Yb }) {
   const Y = 480, N = q ? 1024 : 768, C = 2 * Y / N, { H, R } = await erozyonIsci({ F, FW, FH, RX, RZ, TX, N, Y, tur: 7 });

@@ -1,6 +1,7 @@
 /* Realm & Runes — menülerdeki 3 boyutlu sahneler: kahraman, asker, bina, canavar, eşya. Aynı çizici, küçük tuvale kopyalanır */
 import * as T from 'three';
 import { build, ST } from './yapi.js';
+import { hazirla } from './hazir.js';
 import { Geo } from './geo.js';
 import { U, TEX, AGU, patch, clamp, SLOT } from './koy.js';
 import { CT, Kalabalik, BOSS, yukleModel, dokuC } from './canli.js';
@@ -16,6 +17,7 @@ const GMY = [[-3.9, 9.6, 1.45], [5.1, -.9, 1.62], [-4.1, -1.2, -.05]];
 /* eşya modelleri: Quaternius (CC0) ve kendi yontularımız; boyalı yerler takımın rengini alır */
 const EK = { k: [0, 0, 2, 3], b: [0, 1, 1, 3], y: [0, 0, 2, 2], a: [0, 1, 2, 3], m: [0, 1, 2, 2], s: [0, 1, 2, 3], h: [0, 1, 2, 3], t: [0, 1, 2, 3], c: [2, 0, 0, 0] }, TKM = ['#3c4a70', '#25a9a0', '#4f9a3a', '#e0501c', '#7fc8ee', '#d8a12e', '#a8362c', '#7a68e0', '#8fd02e', '#7a3aa8'].map(R), SAD = R('#9a8a70');
 export async function vitrin(KY, { q = 1, v = '0', S3 }) {
+  { const t = U.tr.value; await Promise.race([hazirla([...['embassy_4', 'tower_3', 'barr_3', 'ware_3', 'market_3', 'work_3', 'main_3', 'gemi_0', 'gemi_1', 'gemi_2'].map(a => a.replace('_', '_' + t + '_')), 'iskele_' + t, 'arac_cat', 'arac_ram', 'arac_yuk', 'arac_set']), new Promise(r => setTimeout(r, 5000))]); }
   await dokuC('canli.webp?v=' + v); const { re, ic } = KY, sc = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, .1, 200), sun = new T.DirectionalLight('#fff0d8', 3.3), hemi = new T.HemisphereLight('#dfeaff', '#8a7355', 1.5), arka = new T.DirectionalLight('#9fc6ff', 1.5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0008; sun.shadow.normalBias = .03; sc.add(sun, sun.target, hemi, arka); sc.environment = ortam(re); sc.environmentIntensity = .55; const KH = {}, kahr = ad => KH[ad] ||= new Kahra(sc, v, ad);
   const fon = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { a: { value: new T.Color() }, b: { value: new T.Color() }, t: U.time }, vertexShader: 'varying vec2 v; void main(){v=uv;gl_Position=vec4(position.xy,1.,1.);}', fragmentShader: 'varying vec2 v; uniform vec3 a,b; uniform float t; void main(){ vec2 p=v-vec2(.5,.56); float r=length(p*vec2(1.1,1.)); float an=atan(p.y,p.x); float is=.5+.5*sin(an*9.+t*.25); is*=.5+.5*sin(an*5.-t*.18); vec3 c=mix(a*1.15,b,smoothstep(.0,.72,r)); c+=a*is*.22*smoothstep(.62,.05,r); gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}' })); fon.renderOrder = -10; fon.frustumCulled = false; sc.add(fon);
   const mat = patch(new T.MeshLambertMaterial({ vertexColors: true, shadowSide: T.DoubleSide }), 'std', { value: 0 }), toz = new Toz(sc, ic.smat, 160);

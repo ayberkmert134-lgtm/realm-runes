@@ -13,7 +13,7 @@ async def main():
             except Exception as e: r='! '+str(e)[:300]
             if r not in(1,None): print(js[:60],'→',str(r)[:600])
             await W(p,int(ms))
-            if int(ms)>=2000: await p.screenshot(path=f'/tmp/_m{len(I)}.png',timeout=60000); I.append(len(I))
+            if int(ms)>=2000: await p.screenshot(path=f'/tmp/_m{len(I)}.png',timeout=110000); I.append(len(I))
         print(errs[:6]); from PIL import Image
         L=[Image.open(f'/tmp/_m{i}.png').convert('RGB') for i in I]; w,h=L[0].size; o=Image.new('RGB',(w*len(L),h)); [o.paste(x,(w*i,0)) for i,x in enumerate(L)]; o.save(sys.argv[1])
 asyncio.run(main())

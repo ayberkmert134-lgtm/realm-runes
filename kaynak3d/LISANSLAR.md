@@ -15,3 +15,5 @@
 - Savaş efektleri (efk/): Effekseer 1.70e oynatıcısı (MIT, efk/LICENSE) ve paketle gelen örnek efektler (NextSoft01, AndrewFM01; Effekseer readme: örnekler Effekseer ile kullanıldığı sürece oyunlarda serbestçe kullanılabilir). Efektler efekt/derle ile çevrildi
 - Yıkılan sur taşları (jolt/): Jolt Physics, jolt-physics 1.1.2 (MIT, jolt/LICENSE)
 - Üç boyutlu çizici: three.js (MIT)
+- Yapılar (y/*.y), gemiler, kuşatma makineleri, kaya/ekin/süs parçaları: kendi modellerimiz, Blender 5.3 ile üretildi (bl/kit2.py, kit3.py, gemi.py, pis.py); ev duvarı ve çatı parçalarının bir bölümü Quaternius Medieval Village MegaKit (CC0)
+- HD dokular (*.ktx2): aynı kaynaklar (Poly Haven, ambientCG, Quaternius; CC0) ve kendi boyadıklarımız; çözücü basis/: Basis Universal (Apache-2.0, Binomial LLC), three.js ile gelir

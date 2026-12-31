@@ -1,5 +1,5 @@
 /* Realm & Runes — canlı oyunun 3 boyutlu görünümü: kurallar, sunucu ve menüler aynı; köy ve harita buradan çizilir */
-import { mount, yukle, VER, SLOT, U } from './koy.js';
+import { mount, yukle, onYukle, VER, SLOT, U } from './koy.js';
 import { dunya, hx, hz, W, HH } from './dunya.js';
 import { savas } from './savas.js';
 import { vitrin } from './vitrin.js';
@@ -16,12 +16,12 @@ if (olur) {
   const fit = c => { const d = AN.dpr([2.5, 1.5, 2][AN.q] || 2), w = c.clientWidth, h = c.clientHeight, a = Math.round(w * d), b = Math.round(h * d); if (c.width !== a || c.height !== b) { c.width = a; c.height = b; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [w, h, g]; };
   const v = () => G.V[G.cur], lv = k => { const w = v(); return w ? E.lv(w, k) || 0 : 0; }, gece = () => { const n = window.Day.now().n; return n; };
   /* cihaz yavaşsa çözünürlük kendiliğinden iner, menüler etkilenmez */
-  let ema = 30, say = 0, son0 = 0, kad = 1; AN.pace = () => {}; const hiz = () => { const n = performance.now(), d = n - son0; son0 = n; if (d > 300 || d < 5) return; ema += (d - ema) * .06; if (++say > 70 && ema > 48 && kad > .5) { kad = kad > .8 ? .75 : .5; say = 0; ema = 34; const r = X.K.re; r.setPixelRatio(Math.max(.75, r.getPixelRatio() * .75)); X.K.size(); if (kad <= .5) r.shadowMap.enabled = false; } };
+  let ema = 30, say = 0, son0 = 0, kad = 1; AN.pace = () => {}; const hiz = () => { const n = performance.now(), d = n - son0; son0 = n; if (d > 300 || d < 5) return; ema += (d - ema) * .06; if (++say > 70 && ema > 48 && kad > .5) { kad = kad > .8 ? .75 : .5; say = 0; ema = 34; const r = X.K.re; r.setPixelRatio(Math.max(1, r.getPixelRatio() * .8)); X.K.size(); if (kad <= .5) r.shadowMap.enabled = false; } };
   /* ---- köy ---- */
   let ov = null, onS = null, hit = null, hitT = 0, trS = -1, kur = -1, insS = {}, son = 0;
   Object.assign(VV, { burst: {}, ub: {}, bq: {}, hs: {} }); MV.gl = {}; MV.bst = {};
   VV.init = function (c, onSlot) { ov = c; onS = onSlot; app.append(kap); let R0; VV.cam = { get z() { return X.K ? 95 / X.K.C.td : 1; }, set z(z) { if (X.K) { X.K.C.td = 95 / z; X.K.lim(); } }, x: 0, y: 0, min: () => 1, fix() {}, glide() {} };
-    yk.then(() => { X.K = mount(g3, { q, tr: v() ? v().tr : 0, lv, elle: 1, tap: k => { if (!k) return; hit = k; hitT = performance.now(); onS(k); } }); kur = G.cur; trS = v() ? v().tr : 0; X.K.C.d = 150; for (const f of X.ek) f(X.K); requestAnimationFrame(() => requestAnimationFrame(kapat)); }).catch(e => { X.hata = e; kapat(); console.error(e); geri(); }); };
+    yk.then(() => onYukle(v() ? v().tr : 0, lv)).then(() => { X.K = mount(g3, { q, tr: v() ? v().tr : 0, lv, elle: 1, tap: k => { if (!k) return; hit = k; hitT = performance.now(); onS(k); } }); kur = G.cur; trS = v() ? v().tr : 0; X.K.C.d = 150; for (const f of X.ek) f(X.K); requestAnimationFrame(() => requestAnimationFrame(kapat)); }).catch(e => { X.hata = e; kapat(); console.error(e); geri(); }); };
   const geri = () => { /* 3D açılamazsa eski görünüm */ st.remove(); g3.remove(); VV.init = O.vi; MV.init = O.mi; GL.init = O.gi; VV.draw = MV.draw = () => {}; O.vi($('cv'), onS); O.mi($('cm'), onT); GL.init($('cmg')); };
   VV.focus = k => { if (X.K && SLOT[k]) { X.K.focus(k, k === 'main' ? 60 : 48); hit = k; hitT = performance.now(); } }; VV.reset = () => { if (X.K) { const C = X.K.C; C.tx = 1; C.tz = 7; C.td = 95; X.K.lim(); } };
   const yan = k => { const [x, z, R] = SLOT[k], C = X.K.C; return [x + Math.sin(C.a) * R * .82, .3, z + Math.cos(C.a) * R * .82]; };

@@ -15,7 +15,7 @@ async def main():
                 except Exception as e: print('js!',str(e)[:400])
             elif k=='w': await W(p,int(v))
             elif k=='cek': await p.screenshot(path=f'/tmp/{v}.png',timeout=90000)
-            elif k=='tik': await p.click(v,timeout=8000)
+            elif k=='tik': await p.evaluate('s=>document.querySelector(s).click()',v)
             elif k=='dok': x,y=v.split(','); await p.mouse.click(float(x),float(y))
         print(errs[:8])
 asyncio.run(main())

@@ -1,6 +1,6 @@
 # canlı oyunun 3D sayfası: oyun3d.html + oyun3d.js (canlı index.html'den türetilir)
-V=$(cat *.js out/*.webp out/*.bin out/*.mp3 /home/claude/on/out/index.html | md5sum | cut -c1-7)
-npx esbuild oyun.js --bundle --minify --format=iife --global-name=Oyun3D --loader:.webp=dataurl --define:SURUM="\"$V\"" --outfile=out/oyun3d.js --log-level=error || exit 1
+V=$(cat *.js out/*.ktx2 out/y/*.y out/*.webp out/*.bin out/*.mp3 /home/claude/on/out/index.html | md5sum | cut -c1-7)
+npx esbuild oyun.js --bundle --minify --format=iife --global-name=Oyun3D --loader:.webp=dataurl --define:import.meta.url=location.href --define:SURUM="\"$V\"" --outfile=out/oyun3d.js --log-level=error || exit 1
 python3 - "$V" <<'P'
 import sys,os
 os.makedirs('out/en',exist_ok=True)
@@ -23,4 +23,4 @@ P
 echo "oyun3d $V"
 
 Y=/home/claude/k3/yayin; mkdir -p $Y; rsync -a --delete /home/claude/on/out/ $Y/ 2>/dev/null || { rm -rf $Y; cp -r /home/claude/on/out $Y; }
-cp out/en/savas3.js $Y/en/ 2>/dev/null; cp out/savas3.js out/oyun3d.* out/*.webp out/*.bin out/*.mp3 $Y/; cp -r out/efk out/jolt $Y/; ls $Y | wc -l
+cp out/en/savas3.js $Y/en/ 2>/dev/null; cp out/savas3.js out/oyun3d.* out/*.ktx2 out/*.webp out/*.bin out/*.mp3 $Y/; cp -r out/efk out/jolt out/y out/basis $Y/; ls $Y | wc -l

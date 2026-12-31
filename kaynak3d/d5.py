@@ -14,7 +14,7 @@ async def main():
         # kare kare ilerlet (yazılımla çizim yavaş)
         for i,t in enumerate(T):
             n=max(1,int((t-cur)/.055)); cur=t
-            await p.evaluate("([n,t])=>{const B=Battle.state();for(let i=0;i<n;i++){window._ts=(window._ts||performance.now())+55;_f(_ts)}return B.T}",[n,t]); await p.screenshot(path=f'/tmp/_b{i}.png')
+            await p.evaluate("([n,t])=>{const B=Battle.state();for(let i=0;i<n;i++){window._ts=(window._ts||performance.now())+55;_f(_ts)}return B.T}",[n,t]); await p.screenshot(path=f'/tmp/_b{i}.png',timeout=90000)
         print('T',await p.evaluate("[Battle.state().T,R3.K.re.info.render.triangles,R3.K.re.info.render.calls]")); print(errs[:5])
         from PIL import Image
         I=[Image.open(f'/tmp/_b{i}.png').convert('RGB') for i in range(len(T))]; w,h=I[0].size; o=Image.new('RGB',(w*len(I),h)); [o.paste(x,(w*i,0)) for i,x in enumerate(I)]; o.save(sys.argv[3])

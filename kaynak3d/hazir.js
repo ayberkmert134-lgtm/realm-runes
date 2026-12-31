@@ -1,0 +1,16 @@
+/* Blender'da pişmiş yapılar: <id>.y dosyaları (bl/dok.mjs → bl/pis.py) */
+import * as T from 'three';
+const H = {}, B = {}; let taban = '', sur = '';
+export const hazirAyar = (b, v) => { taban = b; sur = v; };
+class Hazir { constructor(h, G) { Object.assign(this, structuredClone(h.meta)); this.G = G; this.subs = (h.meta.subs || []).map((s, i) => ({ g: { done: () => kopya(G[i + 1]) }, p: new T.Vector3(...s.p), ax: s.ax, sp: s.sp, m: new T.Matrix4().fromArray(s.m) })); if (!this.oak) delete this.oak; } done() { return kopya(this.G[0]); } }
+const kopya = q => { const g = new T.BufferGeometry(); for (const k in q.a) g.setAttribute(k, new T.BufferAttribute(q.a[k][0], q.a[k][1], q.a[k][2])); g.setIndex(new T.BufferAttribute(q.i, 1)); g.boundingSphere = q.bs.clone(); return g; };
+export function coz(b) { const hl = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, hl))); let o = 4 + hl;
+  const u8 = new Uint8Array(b);
+  const G = h.P.map(p => { const n = p.v, f16 = K => { const r = []; for (let k = 0; k < K; k++) { const a = new Int16Array(n); let t = 0; for (let i = 0; i < n; i++) a[i] = t = (t + u8[o + i] + (u8[o + n + i] << 8)) << 16 >> 16; o += 2 * n; r.push(a); } return r; }, f8 = K => { const r = []; for (let k = 0; k < K; k++) { const a = new Uint8Array(n); let t = 0; for (let i = 0; i < n; i++) a[i] = t = (t + u8[o + i]) & 255; o += n; r.push(a); } return r; };
+    const Q = f16(3), N = f8(3), C = f8(3), L = u8.subarray(o, o += n), X = f8(3), W = f16(2), m = p.i, i0 = n > 65535 ? new Uint32Array(m) : new Uint16Array(m); for (let i = 0, e = -1; i < m; i++) { const g = u8[o + i] | u8[o + m + i] << 8 | u8[o + 2 * m + i] << 16, v = e + 1 - (g > 8388607 ? g - 16777216 : g); i0[i] = v; if (v > e) e = v; } o += 3 * m;
+    const pos = new Float32Array(n * 3), nr = new Int8Array(n * 4), cl = new Float32Array(n * 3), F = new Float32Array(n * 3), U = new Float32Array(n * 3); for (let i = 0; i < n; i++) { for (let k = 0; k < 3; k++) { const a = i * 3 + k; pos[a] = Q[k][i] * p.s; nr[i * 4 + k] = N[k][i]; const w = C[k][i] / 255; cl[a] = w * w * 1.6; F[a] = k < 2 ? X[k][i] / 100 : X[k][i]; } U[i * 3] = W[0][i] * p.us; U[i * 3 + 1] = W[1][i] * p.us; U[i * 3 + 2] = L[i]; }
+    const g = { a: { position: [pos, 3], normal: [nr, 4, true], color: [cl, 3], fx: [F, 3], uvm: [U, 3] }, i: i0 }; const t = new T.BufferGeometry(); t.setAttribute('position', new T.BufferAttribute(pos, 3)); t.computeBoundingSphere(); g.bs = t.boundingSphere; return g; }); return { h, G }; }
+export const hazir = id => { if (globalThis.HAM) return null; const e = H[id]; if (e) return new Hazir(e.h, e.G); return null; };
+export const varMi = id => !!H[id];
+/* yükle: hepsi gelince çözülür; gelmeyen sessizce eski çizimle kalır */
+export const hazirla = ids => Promise.all([...new Set(ids)].map(id => H[id] || (B[id] ||= (async () => { try { const r = await fetch(taban + 'y/' + id + '.y?v=' + sur); if (!r.ok) throw new Error(r.status); let b = await r.arrayBuffer(); if (new Uint8Array(b, 0, 2)[0] === 31) b = await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); H[id] = coz(b); } catch (e) { console.warn('yapı gelmedi', id, e.message || e); setTimeout(() => delete B[id], 15000); } })())));

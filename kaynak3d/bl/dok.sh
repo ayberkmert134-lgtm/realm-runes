@@ -1,0 +1,2 @@
+cd /home/claude/k3 && npx esbuild bl/dok.mjs --bundle --platform=node --format=esm --outfile=bl/dok.out.mjs --log-level=error --define:SURUM='"x"' && node -e "
+globalThis.document={createElement:()=>({getContext:()=>new Proxy({},{get:()=>()=>({data:[]})})})};globalThis.window=globalThis;globalThis.self=globalThis;globalThis.addEventListener=()=>{};globalThis.Image=class{};globalThis.localStorage={getItem:()=>null};import('./bl/dok.out.mjs')" 2>&1 | cut -c1-600 | head -30
