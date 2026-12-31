@@ -7,3 +7,6 @@ yap(){ $B/bin/ktx create --format $1 $2 --layers $(ls /tmp/hd/$3 | wc -l) $S --q
 [ -z "$1" -o "$1" = a ] && yap R8G8B8_SRGB "--assign-tf srgb" arazi arazi 235
 [ -z "$1" -o "$1" = k ] && yap R8G8B8A8_UNORM "--assign-tf linear" kab kabart 130
 [ -z "$1" -o "$1" = c ] && yap R8G8B8_UNORM "--assign-tf linear" canli canli 200
+# kahramanlar: renk (saydamlıklı) + kabartma
+if [ "$1" = g ]; then for f in ${2:-0m 0f 1m 1f 2m 2f}; do $B/bin/ktx create --format R8G8B8A8_UNORM --assign-tf linear --generate-mipmap --encode basis-lz --clevel 2 --threads 2 --qlevel 190 /tmp/hd/kahr/g$f.png out/g$f.ktx2; $B/bin/ktx create --format R8G8B8_UNORM --assign-tf linear --generate-mipmap --encode basis-lz --clevel 2 --threads 2 --qlevel 150 /tmp/hd/kahr/g${f}n.png out/g${f}n.ktx2; ls -la out/g$f*.ktx2 | awk '{print $5,$9}'; done; fi
+[ "$1" = y ] && yap R8G8B8A8_SRGB "--assign-tf srgb" doga doga 170

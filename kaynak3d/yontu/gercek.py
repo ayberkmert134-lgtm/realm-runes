@@ -65,24 +65,44 @@ def boya(a,rgb,g=1.,kon=1.):
 def dt(n):
     for e in('.jpg','.webp','.png'):
         if os.path.exists(TXD+n+e): return TXD+n+e
-def sayfa(z):
-    ad=z.ad; R=RNK[ad]; ks,cs=z.J['deri'].split('|'); it=z.J['R']['items']; X=np.zeros((1024,2048,4)); X[...,3]=1; Y={}
-    def koy(id_,a,x,y,n): X[y:y+n,x:x+n]=a; Y[id_]=(x/2048,y/1024,n/2048,n/1024)
-    # deri
-    Kf=['caucasian','caucasian'] if ad[0]!='1' else ['caucasian','african']; s=ac(dt(f'skin_{ks}_{Kf[0]}_{cs}'),1024)
-    if ad[0]=='1': s=s*.72+ac(dt(f'skin_{ks}_{Kf[1]}_{cs}'),1024)*.28; s[...,:3]*=[1.,.93,.86]
-    s[...,:3]=np.clip(s[...,:3]*(1.0 if ad[0]!='0' else .97),0,1); koy('govde',s,0,0,1024)
-    g=ac(dt('rehmanpolanski_viking_tunic'),512); l=g[...,:3]@np.array([.3,.55,.15]); w=(l>.93); c=np.array(R['kum'])/255.; H,_=np.mgrid[0:512,0:512]; alt=(H>232)|(H<62); ku=np.clip(l/.19,.35,2.2)[...,None]*c; zc=g[...,:3]*np.array([1.55,1.5,1.48]); g[...,:3]=np.where((alt&~w)[...,None],np.clip(ku,0,1),np.clip(zc*.8+zc*c*.7,0,1)); kem=(H>400); g[...,:3]=np.where((kem&~w)[...,None],np.clip(zc*.95,0,1),g[...,:3]); g[...,:3][w]=c*.7; koy('rehmanpolanski_viking_tunic',g,1024,0,512)
-    pn=[i for i in it if 'pants' in i][0]; koy(pn,boya(ac(dt(pn),512),R['pan'],1.,1.1),1536,0,512)
-    sc=[i for i in it if i in('long01','braid01','short04','ponytail01','cortu_shaggy_green_hair','short01','bob01','faydaen_hair_1','cortu_strawberry_cloud_hair')][0]; h=ac(dt(sc),512); koy(sc,boya(h,R['sac'],1.,.95),1024,512,512); z.sac=sc
-    bt=[i for i in it if 'boots' in i][0]; b=ac(dt(bt),256); b[...,:3]=np.clip(b[...,:3]*R['ciz'],0,1); koy(bt,b,1536,512,256)
-    for i,k in enumerate([k for k in it if 'beard' in k or 'moustache' in k][:2]): koy(k,boya(ac(dt(k),256),np.array(R['sac'])*.7,1.,.55),1792,512+256*i,256)
-    kas=[k for k in it if 'eyebrow' in k][0]; e=ac(dt(kas),128); koy(kas,boya(e,np.array(R['sac'])*.62,1.,.6),1536,768,128); koy('eyelashes01',ac(dt('eyelashes01'),128),1664,768,128); go=ac(dt('eye_'+{'0m':'blue','0f':'lightblue','1m':'brown','1f':'brownlight','2m':'green','2f':'green'}[ad]),128); koy('low-poly',go,1536,896,128)
-    if 'culturalibre_faun_horns' in it: koy('culturalibre_faun_horns',ac(dt('culturalibre_faun_horns'),128),1664,896,128)
-    # saydam yerlerin rengini yay (kenar beyazlaması olmasın)
-    a=X[...,3:4]; c=X[...,:3].copy(); m=np.dstack([c*a,a]); im=[Image.fromarray(m[...,i].astype('f4')) for i in range(4)]; yb=np.stack([np.asarray(q.filter(ImageFilter.GaussianBlur(6))) if 0 else np.asarray(q) for q in im],-1)
+HD=2 # atlas kat sayısı (4096x2048)
+def dgr(n,s,f): # döşenebilir gürültü 0..1
+    from scipy.ndimage import map_coordinates as mc
+    g=np.random.default_rng(s).random((f,f)); y,x=np.mgrid[0:n,0:n]/n*f; return mc(g,[y,x],order=3,mode='grid-wrap')
+def kes(l,sg): # yüksek geçiren
     from scipy.ndimage import gaussian_filter as gf
-    yb=np.stack([gf(m[...,i],5) for i in range(4)],-1); dol=yb[...,:3]/(yb[...,3:]+1e-3); X[...,:3]=np.where(a>.02,c,np.clip(dol,0,1)); Image.fromarray((np.clip(X,0,1)*255+.5).astype('u1'),'RGBA').save(CKT+f'g{ad}.webp',quality=82,method=6); print(ad,'doku',os.path.getsize(CKT+f'g{ad}.webp')//1024,'KB'); z.Y=Y; return Y
+    return l-gf(l,sg)
+def keskin(a,k=.6,sg=1.6): # yerel karşıtlık
+    from scipy.ndimage import gaussian_filter as gf
+    o=a.copy(); l=a[...,:3]@np.array([.3,.55,.15]); d=(l-gf(l,sg))*k+(l-gf(l,sg*8))*k*.35; o[...,:3]=np.clip(a[...,:3]+d[...,None],0,1); return o
+def orgu(n,f): # kumaş dokuması yüksekliği
+    y,x=np.mgrid[0:n,0:n]/n*f; c=(np.floor(x)+np.floor(y))%2; return np.where(c>0,np.cos((x%1-.5)*np.pi),np.cos((y%1-.5)*np.pi))
+def sayfa(z):
+    q=HD; ad=z.ad; R=RNK[ad]; ks,cs=z.J['deri'].split('|'); it=z.J['R']['items']; X=np.zeros((1024*q,2048*q,4)); X[...,3]=1; YK=np.zeros((1024*q,2048*q)); Y={}
+    def koy(id_,a,x,y,n,h=None):
+        X[y*q:(y+n)*q,x*q:(x+n)*q]=a; Y[id_]=(x/2048,y/1024,n/2048,n/1024)
+        if h is not None: YK[y*q:(y+n)*q,x*q:(x+n)*q]=h
+    lu=lambda a:a[...,:3]@np.array([.3,.55,.15]); ip=lambda n,ik,a: 1+(ik-.5)*a
+    # deri: gözenek, ince renk oynaması
+    n=1024*q; Kf=['caucasian','caucasian'] if ad[0]!='1' else ['caucasian','african']; s=ac(dt(f'skin_{ks}_{Kf[0]}_{cs}'),n)
+    if ad[0]=='1': s=s*.72+ac(dt(f'skin_{ks}_{Kf[1]}_{cs}'),n)*.28; s[...,:3]*=[1.,.93,.86]
+    gz=dgr(n,1,n//5)*.6+dgr(n,2,n//3)*.4; lek=dgr(n,3,90)*.5+dgr(n,4,220)*.5; s=keskin(s,.55 if ad[1]=='m' else .3); s[...,:3]=np.clip(s[...,:3]*(1.0 if ad[0]!='0' else .97)*(1+(gz-.5)*.07)[...,None]*(1+(lek-.5)[...,None]*np.array([.05,.10,.10])),0,1); koy('govde',s,0,0,1024,kes(lu(s),3)*1.6+gz*(.055 if ad[1]=='m' else .035))
+    # gömlek: zırh dokusu + dokuma + sökük iplik
+    n=512*q; g=ac(dt('rehmanpolanski_viking_tunic'),n); l=lu(g); w=(l>.93); c=np.array(R['kum'])/255.; H=np.mgrid[0:n,0:n][0]/q; alt=(H>232)|(H<62); ku=np.clip(l/.19,.35,2.2)[...,None]*c; zc=g[...,:3]*np.array([1.55,1.5,1.48]); g[...,:3]=np.where((alt&~w)[...,None],np.clip(ku,0,1),np.clip(zc*.8+zc*c*.7,0,1)); kem=(H>400); g[...,:3]=np.where((kem&~w)[...,None],np.clip(zc*.95,0,1),g[...,:3]); g[...,:3][w]=c*.7
+    ig=orgu(n,n//5); ip1=dgr(n,5,n//4); g=keskin(g,.55); km=(alt&~w&~kem)|w; g[...,:3]*=np.where(km,1+(ig-.6)*.16+(ip1-.5)*.12,1+(ip1-.5)*.06)[...,None]; g=np.clip(g,0,1); koy('rehmanpolanski_viking_tunic',g,1024,0,512,np.where(km,kes(l,5)*2.+ig*.07,kes(l,4)*3.2))
+    pn=[i for i in it if 'pants' in i][0]; p0=ac(dt(pn),n); l=lu(p0); p1=keskin(boya(p0,R['pan'],1.,1.1),.5); ig=orgu(n,n//6); p1[...,:3]=np.clip(p1[...,:3]*(1+(ig-.6)*.15+(dgr(n,6,n//4)-.5)*.12+(dgr(n,7,14)-.5)*.16)[...,None],0,1); koy(pn,p1,1536,0,512,kes(l/max(l.mean(),.05)*.3,5)*2.+ig*.06)
+    sc=[i for i in it if i in('long01','braid01','short04','ponytail01','cortu_shaggy_green_hair','short01','bob01','faydaen_hair_1','cortu_strawberry_cloud_hair')][0]; h=ac(dt(sc),n); kn={'0f':.42,'2m':.5}.get(ad,.95); hb=keskin(boya(h,R['sac'],1.,kn),.5 if kn>.9 else .2,1.2); koy(sc,hb,1024,512,512,kes(lu(h)/max(lu(h)[h[...,3]>.3].mean(),.05)*.3,4)*1.8); z.sac=sc
+    n=256*q; bt=[i for i in it if 'boots' in i][0]; b=ac(dt(bt),n); l=lu(b); tn=dgr(n,8,n//5)*.5+dgr(n,9,n//3)*.5; b[...,:3]=b[...,:3]*R['ciz']; b=keskin(b,.55); b[...,:3]=np.clip(b[...,:3]*(1+(tn-.5)*.2+(dgr(n,10,9)-.5)*.2)[...,None],0,1); koy(bt,b,1536,512,256,kes(l,4)*3.+tn*.06)
+    for i,k in enumerate([k for k in it if 'beard' in k or 'moustache' in k][:2]): a=ac(dt(k),n); koy(k,boya(a,np.array(R['sac'])*.7,1.,.55),1792,512+256*i,256,kes(lu(a),2)*2.)
+    n=128*q; kas=[k for k in it if 'eyebrow' in k][0]; e=ac(dt(kas),n); koy(kas,boya(e,np.array(R['sac'])*.62,1.,.6),1536,768,128); koy('eyelashes01',ac(dt('eyelashes01'),n),1664,768,128); go=ac(dt('eye_'+{'0m':'blue','0f':'lightblue','1m':'brown','1f':'brownlight','2m':'green','2f':'green'}[ad]),n); koy('low-poly',keskin(go,.4),1536,896,128)
+    if 'culturalibre_faun_horns' in it: a=ac(dt('culturalibre_faun_horns'),n); koy('culturalibre_faun_horns',keskin(a,.6),1664,896,128,kes(lu(a),3)*2.5)
+    # saydam yerlerin rengini yay (kenar beyazlaması olmasın)
+    from scipy.ndimage import gaussian_filter as gf
+    a=X[...,3:4]; c=X[...,:3].copy(); m=np.dstack([c*(a>.35),(a>.35)*1.]); dol=None
+    for sg in(3*q,9*q,26*q):
+        yb=np.stack([gf(m[...,i],sg) for i in range(4)],-1); d=yb[...,:3]/(yb[...,3:]+1e-6); g_=np.clip(yb[...,3:]*30,0,1); dol=d*g_ if dol is None else dol+(1-kap)*g_*d; kap=g_ if sg==3*q else kap+(1-kap)*g_
+    X[...,:3]=np.where(a>.35,c,np.clip(dol/np.maximum(kap,1e-3),0,1)); os.makedirs('/tmp/hd/kahr',exist_ok=True); im=Image.fromarray((np.clip(X,0,1)*255+.5).astype('u1'),'RGBA'); im.save(f'/tmp/hd/kahr/g{ad}.png',compress_level=1); im.resize((2048,1024),Image.BOX).save(CKT+f'g{ad}.webp',quality=82,method=6)
+    YK=gf(YK,.6); gx=(np.roll(YK,-1,1)-np.roll(YK,1,1))*.5; gy=(np.roll(YK,-1,0)-np.roll(YK,1,0))*.5; k=7.; nx,ny=-gx*k,-gy*k; u=np.sqrt(nx*nx+ny*ny+1); nx,ny,nz=nx/u,ny/u,1/u; Image.fromarray((np.stack([nx,ny,nz],-1)*127.5+127.5).clip(0,255).astype('u1')).save(f'/tmp/hd/kahr/g{ad}n.png',compress_level=1); print(ad,'doku tamam',float(np.abs(nx).mean()),flush=True); z.Y=Y; return Y
 def uv(z,id_,T): x,y,w,h=z.Y[id_]; T=np.where((T<-.001)|(T>1.001),T%1.,T); T=np.clip(T,.002,.998); return np.stack([x+T[:,0]*w,y+T[:,1]*h],1)
 def duz(z,P,I,w=None): # kaynaşık, dışa bakan yumuşak normal
     from scipy.spatial import cKDTree
@@ -99,7 +119,7 @@ def kahra(ad):
         K.ekle(g,P,N,uv(z,id_,T),I,kemik3(p['W']),M=mt)
         if g=='sac' and 'horns' not in id_: # miğfer altında kalacak saç
             from esya3 import bas_sar; c,rf,kn=bas_sar(z); d=P-c; r=np.linalg.norm(d,axis=1); th=np.arctan2(d[:,0],d[:,2]); el=np.arcsin(np.clip(d[:,1]/(r+1e-9),-1,1)); R=rf(th,el)+.007; ic=np.clip((el-kn(th)+.06)/.16,0,1); r2=np.where(r>R,R*ic+r*(1-ic),r); K.ekle('sacm',c+d*(r2/(r+1e-9))[:,None],N,uv(z,id_,T),I,kemik3(p['W']),M=mt)
-    K.yaz(CKT+f'g{ad}.bin'); return z,K
+    K.yaz(os.environ.get('CIKTI',CKT[:-1])+f'/g{ad}.bin'); return z,K
 T_CEVIR=1
 if __name__=='__main__':
     for a in sys.argv[1:] or RNK: kahra(a)

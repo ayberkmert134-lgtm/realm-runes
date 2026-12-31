@@ -1,3 +1,4 @@
+import os
 # takılan eşyalar: her kahramanın gövdesine göre sarılan zırh, miğfer, çizme, tılsım + silah ve kalkanlar
 import sys
 from gercek import *
@@ -272,14 +273,25 @@ def kalkan(t):
     if t<2: tah=(X/.075)%1; ar=np.minimum(tah,1-tah)<.045; tn=hash_=np.modf(np.abs(np.sin(np.floor(X/.075)*12.9)*437.5))[0]; C=hx('#8a6238')*(.75+.45*tn)[...,None]; C=np.where(ar[...,None],hx('#1d140d'),C); Zz=Zz-.003*ar; M=np.full(A2.shape,6.); E=np.zeros(A2.shape)
     if t==1: q=((np.floor(B2/(TAU/8))%2)==0); E=np.where(q&~ar,BOY,0); C=np.where((q&~ar)[...,None],hx('#8a8a8a')*(.75+.4*tn)[...,None],C)
     if t==3: q=np.cos(B2*8)*.06+.62; C=np.where((A2<q)[...,None],hx('#8f8f8f'),ALT); E=np.where(A2<q,BOY,0); M=np.where(A2<q,11,9).astype(float); Zz=Zz+.006*(A2>q)
-    G=np.stack([X,Y,Zz],-1); W=np.zeros(G.shape[:2]+(len(KM),)); W[...,IX['kal']]=1; s.yon=lambda q_:np.tile(V(0,0,1),(len(q_),1)); s.yuzey(G,None,W,C,M,E,kap=1,kal=.012); mt=[KCEL,CEL,0,ALT][t]
+    if t<2: # tahta tahta: her kalas ayrı, pahlı kenar, damar tonu
+        rg=np.random.default_rng(5+t); s.yon=lambda q_:np.tile(V(0,0,1),(len(q_),1)); g_=.0745
+        for kk in range(-5,6):
+            x0,x1=kk*g_-g_/2+.0014,kk*g_+g_/2-.0014; x0,x1=max(x0,-R*.997),min(x1,R*.997)
+            if x1-x0<.012: continue
+            u=np.linspace(0,1,10); xs=x0+(x1-x0)*u; vv=np.linspace(-1,1,34); UU,VV=np.meshgrid(u,vv); XX=x0+(x1-x0)*UU; YY=VV*np.sqrt(np.maximum(R*R-XX*XX,1e-6)); r2=np.minimum((XX*XX+YY*YY)/R/R,1); da=np.sin(XX*310+np.sin(YY*9+kk)*1.6+kk*2.1)*.5+np.sin(XX*760+YY*7+kk)*.3; ZZ=.055*(1-r2)-.0045*np.abs(2*UU-1)**7+.0012*da+(rg.random()-.5)*.004+(UU-.5)*(rg.random()-.5)*.006
+            tn=.78+.34*rg.random(); C1=hx('#8a6238')*(tn*(1+.13*da)*(1-.55*np.abs(2*UU-1)**9)*(1-.28*np.clip((r2-.75)/.25,0,1)))[...,None]; E1=np.zeros(XX.shape)
+            if t==1: an=(np.arctan2(XX,YY)%TAU)/(TAU/8); q=(np.floor(an)%2)==0; E1=np.where(q,BOY,0); C1=np.where(q[...,None],hx('#8a8a8a')*((.80+.3*tn-.2)*(1+.10*da)*(1-.55*np.abs(2*UU-1)**9))[...,None],C1)
+            W1=np.zeros(XX.shape+(len(KM),)); W1[...,IX['kal']]=1; s.yuzey(np.stack([XX,YY,ZZ],-1),None,W1,C1,6.,E1,kal=.012)
+    else: G=np.stack([X,Y,Zz],-1); W=np.zeros(G.shape[:2]+(len(KM),)); W[...,IX['kal']]=1; s.yon=lambda q_:np.tile(V(0,0,1),(len(q_),1)); s.yuzey(G,None,W,C,M,E,kap=1,kal=.012)
+    mt=[KCEL,CEL,0,ALT][t]
     s.boru('kal',[V(sin(a)*R,cos(a)*R,-.004) for a in np.linspace(0,TAU,65)],.0125 if t else .010,mt if t else KDERI*1.2,9 if t else 10,n=8,uc=0); s.torna('kal',V(0,0,.045),(0,0,1),[(.105,.0),(.103,.008),(.078,.010),(.072,.030),(.052,.052),(.026,.064),(0,.068)],mt,9,n=32); [s.torna('kal',V(sin(a)*.091,cos(a)*.091,.053),(0,0,1),[(.007,0),(.005,.005),(0,.007)],[CEL,ALT,0,CEL][t],9,n=8) for a in np.arange(8)/8*TAU]
     if t==1: [s.boru('kal',[V(sin(a)*r*R,cos(a)*r*R,.055*(1-r*r)+.004) for r in np.linspace(.27,1,9)],.011,KCEL,9,n=8,kes=lambda q_:(cos(q_),sin(q_)*.4)) for a in np.arange(4)/4*TAU+.0]; [s.torna('kal',V(sin(a)*R*.985,cos(a)*R*.985,.006),(0,0,1),[(.009,0),(.006,.006),(0,.008)],ALT,9,n=8) for a in np.arange(16)/16*TAU]
     if t==3: s.torna('kal',V(0,0,.108),(0,0,1),[(.034,0),(.028,.010),(.014,.020),(0,.023)],hx('#ffffff'),9,1.,n=20); [s.boru('kal',[V(sin(a)*r*R,cos(a)*r*R,.055*(1-r*r)+.007) for r in np.linspace(.28,.93,9)],np.linspace(.013,.005,9),CEL,9,n=8) for a in np.arange(8)/8*TAU]
     return s
-def kaydet(s,ad): s.yaz(CKT+ad+'.bin',{'tx':s.tx} if hasattr(s,'tx') else {})
+def kaydet(s,ad): s.yaz(os.environ.get('CIKTI',CKT[:-1])+'/'+ad+'.bin',{'tx':s.tx} if hasattr(s,'tx') else {})
 if __name__=='__main__':
     a=sys.argv[1:]
+    if a==['kalkan']: [kaydet(kalkan(t),f'gs{t}') for t in(0,1)]; a=['-']
     if not a or 'ortak' in a:
         for t in range(4): kaydet(kilic(t),f'gk{t}'); kaydet(balta(t),f'gb{t}'); kaydet(yay(t),f'gy{t}'); kaydet(kalkan(t),f'gs{t}')
     for ad in [x for x in (a or RNK) if x in RNK]:
