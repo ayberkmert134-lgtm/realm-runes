@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { Geo, rnd, K, KIT } from './geo.js';
 import { build, ST, P, b3 } from './yapi.js';
-import { hazir, hazirla } from './hazir.js';
+import { hazir, hazirla, hamda } from './hazir.js';
 import { agaclar, acil, DEK, kayaGeo, dogaKM, dogaYM, dogaD } from './doga.js';
 import { U, TEX, AGU, levha, TREE, patch, clamp, sm, hash, noise, fbm } from './koy.js';
 import { arazi, araziDoku, SUY } from './arazi.js';
@@ -21,7 +21,7 @@ export function aracG(k) { const kt = k === 'cat' ? 'mancinik' : k === 'ram' ? '
   else { P.cart(g, 0, 0, 0, k === 'yuk' ? 'g' : undefined); P.sack(g, .2, .2, .3, .62); P.sack(g, -.25, -.2, .32, .62); P.crate(g, 0, -.45, .42, .2, .62); }
   return g; }
 export function harabeG() { const hz = hazir('harabe'); if (hz) return hz; const g = new Geo(77), S = ST[2]; g.workers = []; g.subs = []; for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; if (i === 3) continue; P.rune(g, S, Math.sin(a) * 4, Math.cos(a) * 4, 2.4 + (i % 3) * .5, a); } g.with('kaya', () => { g.cyl(0, 0, 0, 2.3, 2.1, .4, 12, '#a7a99c', { cap: 1, j: .06 }); g.cyl(0, .4, 0, 1.3, 1.1, .5, 9, '#b9bbae', { cap: 1, j: .06 }); }); g.em = 1.6; g.cyl(0, .92, 0, .8, .8, .05, 12, '#5ff0d0', { cap: 1 }); g.em = 0; return g; }
-export function burcG(tr) { const hz = hazir('burc_' + tr); if (hz) return hz; const g = kampG(tr), S = ST[tr]; g.with('kalas', () => { for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; if (i > 24 || i < 1) continue; const x = Math.sin(a) * 6.6, z = Math.cos(a) * 6.6; g.cyl(x, -.3, z, .34, .3, 2.7 + (i % 3) * .2, 6, S.wood); g.cyl(x, 2.4 + (i % 3) * .2, z, .3, 0, .5, 6, S.wood2); } }); for (const s of [-1, 1]) { g.push(s * 1.9, 0, 6.4); for (const a of [-1, 1]) for (const b of [-1, 1]) g.beam([a * .7, 0, b * .7], [a * .55, 4, b * .55], .2, S.wood2); g.box(0, 3.6, 0, 1.7, .16, 1.7, S.wood); g.croof(0, 4.8, 0, 1.5, 1.1, 4, '#7a3a26', { n: 4, rot: Math.PI / 4 }); g.pop(); } return g; }
+export function burcG(tr) { const hz = hazir('burc_' + tr); if (hz) return hz; const g = hamda(() => kampG(tr)), S = ST[tr]; g.with('kalas', () => { for (let i = 0; i < 26; i++) { const a = i / 26 * TAU; if (i > 24 || i < 1) continue; const x = Math.sin(a) * 6.6, z = Math.cos(a) * 6.6; g.cyl(x, -.3, z, .34, .3, 2.7 + (i % 3) * .2, 6, S.wood); g.cyl(x, 2.4 + (i % 3) * .2, z, .3, 0, .5, 6, S.wood2); } }); for (const s of [-1, 1]) { g.push(s * 1.9, 0, 6.4); for (const a of [-1, 1]) for (const b of [-1, 1]) g.beam([a * .7, 0, b * .7], [a * .55, 4, b * .55], .2, S.wood2); g.box(0, 3.6, 0, 1.7, .16, 1.7, S.wood); g.croof(0, 4.8, 0, 1.5, 1.1, 4, '#7a3a26', { n: 4, rot: Math.PI / 4 }); g.pop(); } return g; }
 export async function dunya(KY, { E, G, bio, q = 1, v = '0', sec, isaret, gun }) {
   const { re, ic } = KY, cv = re.domElement, sc = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 3, 5200), seed = G.W.seed, RD = E.RAD, OUT = 6; sc.fog = new T.Fog('#c5dfeb', 150, 400); sc.background = new T.Color('#a9d3ee'); await Promise.all([dokuC('canli.webp?v=' + v), araziDoku('', v, q)]);
   const sun = new T.DirectionalLight('#fff0d0', 3.1), hemi = new T.HemisphereLight('#cfe6ff', '#a08c5c', 1.75), fill = new T.DirectionalLight('#ffe0b8', .45), SMz = q ? 2048 : 1024; sun.castShadow = true; sun.shadow.mapSize.set(SMz, SMz); sun.shadow.bias = -.0007; sun.shadow.normalBias = .08; sun.shadow.radius = 2; fill.position.set(60, 40, 10); sc.add(sun, sun.target, hemi, fill);
