@@ -42,6 +42,18 @@ def boru(notes): # savaş borusu
 S['boru']=boru([(146.8,.34),(220,1.0)]); S['zafer']=kat((boru([(196,.2),(261.6,.2),(329.6,.2),(392,.95)]),0,1),(a('item_coins_04'),.75,.5)); S['yenilgi']=boru([(196,.42),(174.6,.42),(130.8,1.1)])
 S['tik']=kat((kz('kenney_interface-sounds','click_002'),0,1),(bant(a('wood_02'),200),0,.5)); S['ac']=kat((bant(kz('kenney_interface-sounds','open_001'),None,6000),0,.6),(a('book_01')[int(.3*R):],0,.7)); S['para']=a('item_coins_03'); S['cekic']=kz('kenney_impact-sounds','impactMetal_medium_003')
 S['uluma']=yanki(hiz(a('howl'),.8),1.5,.5)
+# sandık: düşüş, kulp, kilit, gıcırtı, kapağın açılması, sikkeler
+iw=lambda n:kz('kenney_impact-sounds',n)
+S['sandikvur']=yanki(kat((hiz(iw('impactWood_heavy_000'),.62),0,1),(hiz(iw('impactPlank_medium_002'),.7),.01,.8),(gum(82,36,.6,.2),0,.9),(a('chain_01'),.05,.35)),.7,.2)
+S['kulp']=kat((a('chain_03'),0,.8),(a('metal_02'),.03,.4)); S['kilit']=kat((a('lock_02'),0,1),(a('metal_03'),.10,.7),(hiz(iw('impactPlank_medium_000'),1.2),.12,.4))
+def gicir(s=1.0): # tahta-demir menteşe: yapış-kay sürtünmesi
+    n=int(s*R); t=np.arange(n)/R; f=38+70*t/s+22*np.sin(t*9)+9*np.sin(t*31); d=np.diff(np.floor(np.cumsum(f)/R),prepend=0)*(.5+.5*q.random(n)); o=np.zeros(n)
+    for fr,g,b in((610,1,26),(1130,.8,34),(1840,.55,50),(2900,.3,80)): m=int(.05*R); tt=np.arange(m)/R; o+=g*fftconvolve(d,np.sin(2*np.pi*fr*tt)*np.exp(-tt*b*4))[:n]
+    return o*np.sin(np.pi*np.minimum(1,t/s))**.5
+S['gicir']=yanki(gicir(1.0),.5,.18); S['sandikac']=yanki(kat((hiz(iw('impactPlank_medium_003'),.75),0,.9),(hiz(iw('impactWood_heavy_002'),.7),.22,.9),(nefes(.9,500,6500,.09,.35),0,.5),(a('spell_01'),.05,.35),(a('chain_02'),.2,.3)),.9,.24)
+for i in range(3): S[f'sikke{i}']=bant(hiz(a(f'item_coins_0{i+1}'),1.25)[:int(.22*R)],900)
+S['sikkeler']=kat((a('item_coins_04'),0,1),(hiz(a('item_coins_02'),1.1),.12,.8),(hiz(a('item_coins_03'),.95),.28,.7))
+S['gok']=yanki(kat((gum(52,24,2.4,1.4),0,1),(bant(q.standard_normal(int(2.2*R)),40,420)*zarf(int(2.2*R),.05,.7),.1,1.6),(bant(q.standard_normal(int(.3*R)),900,5000)*zarf(int(.3*R),.002,.05),0,.7)),2.2,.35)
 # döngüler
 def dongu(x,f=.5): n=int(f*R); w=np.linspace(0,1,n); y=x[:-n].copy(); y[:n]=y[:n]*np.sqrt(w)+x[-n:]*np.sqrt(1-w); return y
 def ruz(s): n=int(s*R); t=np.arange(n)/R; x=bant(q.standard_normal(n),90,520)*(.6+.4*np.sin(2*np.pi*t/s*2))+.35*bant(q.standard_normal(n),500,1300)*(.5+.5*np.sin(2*np.pi*t/s*3+1)); return x/np.abs(x).max()
@@ -59,8 +71,13 @@ def adim(s): # koşan ordu: nal + ayak
         for k in range(5): j=int((b+q.uniform(0,.39))*R); x=hiz(F[q.integers(5)],q.uniform(.9,1.2)); o[j:j+len(x)]+=x[:n-j]*q.uniform(.12,.3)
     m=int(s*R); o[:n-m]+=o[m:]; return o[:m]
 L['d_ordu']=adim(3.2)
+def yagmur(s): # sürekli hışırtı + tek tek damlalar
+    n=int(s*R); o=bant(q.standard_normal(n),700,7000)*.22+bant(q.standard_normal(n),200,900)*.10
+    for _ in range(int(s*190)): j=q.integers(0,n-400); m=int(q.uniform(60,320)); f=q.uniform(1400,5200); tt=np.arange(m)/R; o[j:j+m]+=np.sin(2*np.pi*f*tt)*np.exp(-tt*q.uniform(300,900))*q.uniform(.05,.4)
+    return o
+L['d_yagmur']=dongu(yagmur(5.0),.5)
 D={}; o=[np.zeros(int(.1*R))]; T=.1
-SUR={'kuk0':3,'kuk1':7,'kuk2':4,'kuk4':5,'sal1':6,'sal2':5,'sal4':2,'olum':7} # telefon hoparlörü kalını vermez: üst tınılar üret
+SUR={'kuk0':3,'kuk1':7,'kuk2':4,'kuk4':5,'sal1':6,'sal2':5,'sal4':2,'olum':7,'gok':6,'sandikvur':2} # telefon hoparlörü kalını vermez: üst tınılar üret
 for k,x in S.items():
   if k in SUR: x=bant(x,60); x=x/np.abs(x).max(); y=np.tanh(x*SUR[k]); x=.45*x+.75*bant(y,170,5200)
   x=son(x); D[k]=[round(T,4),round(len(x)/R,4)]; o+=[x,np.zeros(int(.12*R))]; T+=(len(x)+int(.12*R))/R

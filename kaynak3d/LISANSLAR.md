@@ -18,3 +18,4 @@
 - Yapılar (y/*.y), gemiler, kuşatma makineleri, kaya/ekin/süs parçaları: kendi modellerimiz, Blender 5.3 ile üretildi (bl/kit2.py, kit3.py, gemi.py, pis.py); ev duvarı ve çatı parçalarının bir bölümü Quaternius Medieval Village MegaKit (CC0)
 - HD dokular (*.ktx2): aynı kaynaklar (Poly Haven, ambientCG, Quaternius; CC0) ve kendi boyadıklarımız; çözücü basis/: Basis Universal (Apache-2.0, Binomial LLC), three.js ile gelir
 - Sefer okları: Kenney "Factory Kit" (arrow-basic-rounded, arrow-rounded) — CC0 1.0 — https://github.com/shorepine/kenney · bl/ok.py ile yeniden işlendi.
+- Hazine sandığı (sandik.bin, sandik*.ktx2): Poly Haven "Treasure Chest", Rico Cilliers — CC0 — https://polyhaven.com/a/treasure_chest ; süsler, sikke, taş ve kadehler kendi modellerimiz (bl/sandik.py).
