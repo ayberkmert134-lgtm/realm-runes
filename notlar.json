@@ -1,5 +1,28 @@
 [
  {
+  "no": 8,
+  "t": "2027-01-01",
+  "uc": 1,
+  "ad": "Hareket ve ışık",
+  "ad_en": "Motion and light",
+  "y": [
+   "Silah savrulurken ve koşarken hareket bulanıklığı",
+   "Kahraman, onu izleyene başını çevirir",
+   "Deride ve karda ışık içeriden dağılır; kar güneşe karşı parıldar"
+  ],
+  "y_en": [
+   "Motion blur on weapon swings and running",
+   "Your hero turns to look at you",
+   "Light scatters through skin and snow; snow glitters in the sun"
+  ],
+  "d": [
+   "Karla çimenin birleştiği yerdeki kareli görüntü"
+  ],
+  "d_en": [
+   "Blocky edges where snow meets grass"
+  ]
+ },
+ {
   "no": 7,
   "t": "2027-01-01",
   "uc": 1,
