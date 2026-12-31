@@ -1,5 +1,30 @@
 [
  {
+  "no": 6,
+  "t": "2027-01-01",
+  "uc": 1,
+  "ad": "Yaşayan doğa",
+  "ad_en": "Living wilderness",
+  "y": [
+   "Haritada geyik, kurt, yaban domuzu, dağ keçisi, tavşan ve kuzgunlar dolaşıyor",
+   "Sürüler otlar, ulur, ordu yaklaşınca kaçar",
+   "Orman derinlerinde goblinler, geceleri kurt adam",
+   "Vahaların çevresinde bekçi hayvanlar; vaha savaşlarında yeni domuz ve kurt modelleri"
+  ],
+  "y_en": [
+   "Deer, wolves, boars, mountain goats, rabbits and ravens roam the map",
+   "Herds graze, howl and flee from approaching armies",
+   "Goblins deep in the woods and a werewolf at night",
+   "Guard beasts around oases; new boar and wolf models in oasis battles"
+  ],
+  "d": [
+   "Yamaçta yürüyen askerlerin ayakları artık yere basıyor"
+  ],
+  "d_en": [
+   "Soldiers marching on slopes now keep their feet on the ground"
+  ]
+ },
+ {
   "no": 5,
   "t": "2027-01-01",
   "uc": 1,
