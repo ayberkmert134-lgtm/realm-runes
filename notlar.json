@@ -1,5 +1,26 @@
 [
  {
+  "no": 7,
+  "t": "2027-01-01",
+  "uc": 1,
+  "ad": "Yeni askerler ve halk",
+  "ad_en": "New soldiers and villagers",
+  "y": [
+   "Bütün piyade, okçu, seçkin ve atlı birlikler gerçekçi insan modelleriyle yenilendi",
+   "Her halkın kendi zırhı, miğferi, kalkanı ve silahı var",
+   "Köylüler, kadınlar ve işçiler de yenilendi; giysileri kişiye göre değişir",
+   "Metal zırhlar ışığı gerçek gibi yansıtır"
+  ],
+  "y_en": [
+   "All infantry, archers, elites and cavalry rebuilt with realistic human models",
+   "Each tribe has its own armour, helmets, shields and weapons",
+   "Villagers, women and workers renewed, with varied clothing",
+   "Metal armour reflects light realistically"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 6,
   "t": "2027-01-01",
   "uc": 1,

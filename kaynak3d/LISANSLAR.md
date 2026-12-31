@@ -23,3 +23,4 @@
 - Gökyüzü ışığı (gok.bin): Poly Haven HDRI — CC0 1.0 — kloofendal_48d_partly_cloudy_puresky, belfast_sunset_puresky, qwantani_night_puresky, kloofendal_overcast_puresky (zuujis-cc0/polyhaven-hdris-pure-skies).
 - ACES tonlama eğrisi: Stephen Hill uyarlaması (MIT), three.js ile gelir.
 - Haritadaki hayvan ve yaratıklar (v*.bin, hayvan*.ktx2): OpenGameArt — CC0 1.0 (GitHub aynası zuujis-cc0/opengameart-3d-art*): Old Deer Male, Deer Female, Goblin, Forest Monster, Evil Giant Rat, Rabbit, Chicken (animated), Mudeater (CDmir); 3d wolf (NewDLC); 3D wolf/goat animation for game (tomek); Raven, Boar (Teh_Bucket); WarWolf (TripleSnail). dunya3d/canli_al.py ile çevrildi; bazı hareketler bir iskeletten ötekine aktarıldı.
+- Gerçekçi askerler ve halk (w*.bin, asker*.ktx2): gövde, deri, saç ve giysi MakeHuman topluluğundan (CC0, yukarıdaki kahramanlarla aynı); zırh ve silahlar bu oyun için üretildi (yontu/asker3.py).

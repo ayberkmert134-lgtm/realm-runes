@@ -3,7 +3,7 @@ import * as T from 'three';
 import { Kahra, ortam, kusam, ONAYAR } from './kahra.js';
 import { U, TEX, AGU, levha, TREE, patch, clamp, sm, hash, noise, fbm } from './koy.js';
 import { agaclar, acil, dogaKM, dogaYM } from './doga.js';
-import { CT, Kalabalik, BOSS, yukleModel, dokuC } from './canli.js';
+import { CT, Kalabalik, BOSS, yukleModel, dokuC, birlik } from './canli.js';
 import { sehir, kampG, Toz, zeminMat, REN, OTS, R } from './harita.js';
 import { arac, TRK } from './dunya.js';
 import { rnd } from './geo.js';
@@ -30,7 +30,7 @@ export async function savas(KY, { E, q = 1, v = '0' }) {
   const MLZ = new Moloz(sc, 90), KHB = []; sc.environment = ortam(re); sc.environmentIntensity = .5;
   const KG = {}; let kale = null; const kaleKur = (tr, l, kar, kamp) => { if (kale) { sc.remove(kale); kale = null; } if (!l && !kamp) return; const id = kamp ? 'k' + tr : tr + '_' + l, G0 = KG[id] ||= (() => { const g = kamp ? kampG(tr === 1 ? 1 : 0) : sehir(tr, l, 1), d = g.done(); return { d, s: (g.subs || []).map(u => [u.g.done(), u.m]) }; })(); const g = new T.Group(), m = new T.Mesh(G0.d, kar ? matK : mat); m.castShadow = m.receiveShadow = true; g.add(m); for (const [d, M] of G0.s) { const o = new T.Mesh(d, kar ? matK : mat); o.applyMatrix4(M); o.castShadow = true; g.add(o); } const s = kamp ? 1.9 : 1.75; g.scale.setScalar(s); g.position.set(0, 0, kamp ? -26 : -37.5); sc.add(g); kale = g; };
   /* birlik modelleri */
-  const KL = {}, yk = {}, SURE = {}, kal = (id, o) => { if (KL[id]) return KL[id]; if (!yk[id]) yk[id] = yukleModel(id + '.bin?v=' + v).then(M => { const k = KL[id] = new Kalabalik(M, { max: 90, boya: 1, kb: .012, ts: OTS, ...o }); sc.add(k.mesh); }).catch(e => { console.error(e); setTimeout(() => delete yk[id], 4000); }); return null; };
+  const KL = {}, yk = {}, SURE = {}, kal = (id, o) => { if (KL[id]) return KL[id]; if (!yk[id]) yk[id] = birlik(id, v).then(({ M, g }) => { const k = KL[id] = new Kalabalik(M, { max: 90, boya: 1, kb: .012, ts: OTS, ...g, ...o }); sc.add(k.mesh); }).catch(e => { console.error(e); setTimeout(() => delete yk[id], 4000); }); return null; };
   const halM = ic.smat('varying vec2 vU; void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', 'varying vec2 vU; uniform float uT; void main(){ float r=length(vU); float a=smoothstep(.98,.9,r)*smoothstep(.66,.88,r); float b=smoothstep(.95,.2,r)*.25; float k=.7+.3*sin(atan(vU.y,vU.x)*8.+uT*2.); gl_FragColor=vec4(1.,.82,.36,a*k*.95+b);\n#include <colorspace_fragment>\n}', { uT: U.time }, { depthWrite: false }), hal = [0, 1].map(() => { const m = new T.Mesh(new T.PlaneGeometry(3.4, 3.4).rotateX(-Math.PI / 2), halM); m.renderOrder = 3; m.visible = false; sc.add(m); return m; });
   const FX = new SavasFx(sc, ic.smat, q); const tasI = new T.InstancedMesh(new T.IcosahedronGeometry(.42, 1), new T.MeshLambertMaterial({ color: '#7a7670' }), 12); tasI.castShadow = true; tasI.frustumCulled = false; tasI.count = 0; sc.add(tasI); const TS = [], D = new T.Object3D(), MA = {}, arM = k => MA[k] ||= (() => { const m = new T.InstancedMesh(arac(k), patch(new T.MeshLambertMaterial({ vertexColors: true }), 'inst', { value: 0 }), 6); m.castShadow = true; m.frustumCulled = false; m.count = 0; sc.add(m); return m; })();
   const UK = ['inf', 'arc', 'cav', 'eli', 'cav', 'ram', 'cat', 'eli', 'koy'], HYV = ['hyaban', 'hkurt', 'hayi', 'bos1'], YHY = ['vdomuz', 'vkurt']; let yhz = 0; hayvanDoku(v).then(() => yhz = 1).catch(() => {});

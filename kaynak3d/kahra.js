@@ -1,12 +1,11 @@
 /* Realm & Runes — gerçekçi kahraman: gövde + takılı eşyalar (silah, miğfer, zırh, kalkan, çizme, tılsım, at) aynı iskelette */
 import * as T from 'three';
 import { hd, hdVar } from './hd.js';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { Kalabalik, yukleModel } from './canli.js';
+import { Kalabalik, yukleModel, ortam } from './canli.js';
 import { OTS } from './harita.js';
 const C = {}, al = (id, v) => C[id] ||= yukleModel(id + '.bin?v=' + v).catch(e => { delete C[id]; throw e; }), DK = {}, dokuE = (id, v) => new Promise((a, b) => { const i = new Image(); i.onload = () => { const t = new T.Texture(i); t.colorSpace = T.NoColorSpace; t.flipY = false; t.anisotropy = 4; t.premultiplyAlpha = false; t.needsUpdate = true; a(t); }; i.onerror = () => { b(new Error('doku ' + id)); }; i.src = id + '.webp?v=' + v; }), doku = (id, v) => DK[id] ||= dokuE(id, v).catch(e => { delete DK[id]; throw e; }),
   /* gövde: HD renk + kabartma; açılmazsa eski doku */ govD = (id, v) => DK[id] ||= (hdVar(1) ? Promise.all([hd('', id, v, false), hd('', id + 'n', v, false)]) : Promise.reject()).catch(async e => { e && console.warn('HD kahraman dokusu açılamadı', e); return [await dokuE(id, v), null]; }).catch(e => { delete DK[id]; throw e; });
-let env = null; export const ortam = re => env ||= new T.PMREMGenerator(re).fromScene(new RoomEnvironment(), .03).texture;
+export { ortam };
 /* takım renkleri: Kuzgun, Hilal, Orman, Volkan, Buzul, Aslan, Akıncı, Fırtına, Engerek, Gece */
 export const TKR3 = ['#33456f', '#1f8f88', '#3f7f34', '#b5371a', '#4f9cc4', '#b8892a', '#8c2a20', '#5c49b8', '#6a9f22', '#5c2a86'].map(h => new T.Color(h)), PRL = ['#7fb4ff', '#58ffe6', '#8dff6a', '#ff7a2a', '#9fe6ff', '#ffd257', '#ff5a3a', '#b79cff', '#c8ff4a', '#d07aff'];
 /* eq: h.eq dizisi [silah, miğfer, zırh, kalkan, çizme, tılsım, at, yadigâr] */
