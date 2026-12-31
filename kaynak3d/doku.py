@@ -123,43 +123,28 @@ def small():
         P=r.random((cnt,2))*N; D=np.array([np.hypot((X+wx-p[0]+N/2)%N-N/2,(Y+wy-p[1]+N/2)%N-N/2) for p in P]); i=np.argsort(D,0)[:2]; d1=np.take_along_axis(D,i[:1],0)[0]; d2=np.take_along_axis(D,i[1:2],0)[0]; H+=np.clip((d2-d1)/40,0,1)**.7*15*k; T+=r.uniform(-.12,.12,cnt)[i[0]]*k
     H+=nz(N,30,1.2)*1.6; put('kaya',ramp(.5+T+.05*nz(N,5,1.5)+.07*nz(N,36,1.),('#5d6166','#82868a','#9fa2a2','#bdbeb9')),H,k=.16)
     C=strokes(N,9000,('#23422a','#35603a','#4f8048','#7ba45e'),(16,40),(1.4,2.8),12,ang=(1.1,2.05),bg=ramp(.3+.1*nz(N,8,1.4),('#152a1a','#1f3b24','#2c4f2e')),curve=.3); put('igne',C,C.mean(2)*24+nz(N,10,1.5)*4,k=.08,hl=.08)
-def groundT():
-    M=1024
-    bg=ramp(.45+.13*nz(N,5,1.5),('#3e5a22','#56752c','#6d8c37')); C=strokes(N,26000,('#46682a','#638634','#83a046','#a7b960'),(9,24),(1.,2.3),15,bg=bg,ang=(3.6,5.8),curve=.6,tone=.13); put('cim',C,C.mean(2)*14+nz(N,7,1.5)*3,k=.07,n=M,hl=.06)
-    peb=nz(N,46,1.4); H=nz(N,9,1.4)*3+nz(N,60,1.)*1.2+sm(1.3,2.,peb)*7; put('toprak',ramp(.5+.13*nz(N,6,1.5)+.07*nz(N,70,.9)+.16*sm(1.3,2.,peb),('#5a432d','#7c6144','#97795a','#b59a78')),H,k=.16,n=M)
-    # kesme döşeme
-    r=np.random.default_rng(44); LL=[]
-    def sp(x,y,w,h):
-        if (w>300 or h>300) or ((w>210 or h>210) and r.random()<.55):
-            if w>h: c=int(w*r.uniform(.38,.62)); sp(x,y,c,h); sp(x+c,y,w-c,h)
-            else: c=int(h*r.uniform(.38,.62)); sp(x,y,w,c); sp(x,y+c,w,h-c)
-        else: LL.append((x,y,w,h))
-    sp(-60,-40,N,N); C,H=blocks(LL,('#8f8878','#aca592','#c3bca9','#d8d2c0'),'#5b4c36',gap=5,rad=16,seed=45,wob=7,relief=10,tv=.14); gm=sm(.2,1.3,nz(N,10,1.4))*(H<3); C=C*(1-.75*gm)[...,None]+hx('#5f7a34')*(gm*.75)[...,None]; put('doseme',C,H,k=.13,n=M)
-    # yuvarlak yassı taşlar: voronoi
-    r=np.random.default_rng(51); g=9; P=np.array([((i+.5+r.uniform(-.36,.36))*N/g,(j+.5+r.uniform(-.36,.36))*N/g) for i in range(g) for j in range(g)]); wx,wy=nz(N,9,1.4)*9,nz(N,9,1.4)*9; D=[]
-    for px,py in P: dx=np.abs(X+wx-px); dy=np.abs(Y+wy-py); D.append(np.hypot(np.minimum(dx%N,N-dx%N),np.minimum(dy%N,N-dy%N)))
-    D=np.array(D); ix=np.argsort(D,0)[:2]; d1=np.take_along_axis(D,ix[:1],0)[0]; d2=np.take_along_axis(D,ix[1:2],0)[0]; e=(d2-d1)/2-6; ton=r.uniform(-.17,.17,len(P))[ix[0]]; keep=(r.random(len(P))>.1)[ix[0]]; m=np.clip(e/2+.5,0,1)*keep; det=nz(N,40,1.); st=ramp(.52+ton+.09*det+.06*nz(N,120,.8),('#77736a','#969184','#b0ab9c','#c9c4b3'))*(.72+.28*np.clip(e/11,0,1))[...,None]; dr=ramp(.45+.13*nz(N,12,1.3)+.07*nz(N,80,.9),('#4f3d29','#6b5438','#857050')); gm=sm(.3,1.2,nz(N,9,1.4)); dr=dr*(1-.8*gm)[...,None]+hx('#5d7932')*(.8*gm)[...,None]
-    put('arnavut',st*m[...,None]+dr*(1-m)[...,None],m*(11*np.clip(e/13,0,1)**.6+det*1.3)+nz(N,60,1.)*.9,k=.14,n=M)
-    rp=np.sin(Y/N*2*np.pi*14+nz(N,3,1.6)*2.4+nz(N,9,1.4)*.5); put('kum',ramp(.52+.1*nz(N,5,1.5)+.05*nz(N,110,.8)+.05*rp,('#b48a55','#cda56c','#dfbd86','#eed5a5')),rp*3.2+nz(N,50,1.1)*1.3+nz(N,7,1.5)*3,k=.12,n=M)
-    put('uzakkaya',L['kaya'].repeat(2,0).repeat(2,1),np.zeros((N,N)),n=M)
 def lin(c): return np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
 def save(names,cols,n,f):
     rows=-(-len(names)//cols); A=np.zeros((rows*n,cols*n,3))
     for i,k in enumerate(names): A[(i//cols)*n:(i//cols+1)*n,(i%cols)*n:(i%cols+1)*n]=L[k][::-1] # v yukarı
     im=Image.fromarray((A*255+.5).astype('u1')); im.save(f+'.webp',quality=80,method=6); im.save('/tmp/'+f.split('/')[-1]+'.png'); return [[round(float(v),4) for v in lin(L[k]).mean((0,1))] for k in names]
-# binaların zeminleri: kullanıcının görselindeki eşkenar yüzler kareye açılır
-def zemin(src):
-    im=Image.open(src).convert('RGB'); A=np.asarray(im).astype(float)/255; k=im.width/2576; cx=[297,793,1288,1783,2279]; ty=[128,578,1032]; ad={(0,0):'z0a',(0,1):'z0b',(0,2):'z0c',(0,3):'z0d',(1,0):'z1a',(1,1):'z1b',(1,3):'z1d',(2,0):'z2a',(2,1):'z2b',(2,3):'z2d'}
-    n=512; v,u=np.mgrid[0:n,0:n]/(n-1.); i=.018; u=i+u*(1-2*i); v=i+v*(1-2*i); o=[]
-    for (r,c),nm in ad.items():
-        x=cx[c]+227*(u-v); y=ty[r]+140*(u+v)+(4*u*v); C=np.stack([nd.map_coordinates(A[...,q],[y*k,x*k],order=3) for q in range(3)],-1); C=np.clip(C+(C-nd.gaussian_filter(C,(2.2,2.2,0)))*.7,0,1); L[nm]=np.clip(C**.86*1.12,0,1); o.append(nm)
-    return o
-small(); S=['duz','ahsap','kalas','arduvaz','padavra','saz','yosun','tas','kumtasi','siva','turkuaz','toprakis','altin','demir','kumas','kabuk','yaprak','kaya','igne','duz']+zemin('kaynak/zeminler.jpg')
+# binaların zeminleri: Poly Haven (CC0)
+def zemin():
+    import pis as Z
+    def k(ad,t,renk=.5,kab=1.,sat=.8,yosun=0,seed=1,toprak=0,**q):
+        C,h=Z.pis(ad,kab,1.,q.get('duz',.45),sat); C=Z.ton(C,t,renk)
+        if toprak: e,_=Z.pis('forrest_ground_03',1.3,.9,.6,.8); C=Z.karis(C,Z.ton(e,toprak),Z.sm(.0,.7,Z.nz(5,seed)-(h-h.mean())/h.std()*.35))
+        if yosun: y,_=Z.pis('Grass004',1.1,.8,.6,.8); C=Z.karis(C,Z.ton(y,(88,112,48)),yosun*Z.sm(-.1,.9,Z.nz(6,seed+7)-(h-h.mean())/h.std()*.9))
+        C=Z.keskin(C,.35); return np.asarray(Image.fromarray((np.clip(C,0,1)*255).astype('u1')).resize((512,512),Image.LANCZOS)).astype(float)/255
+    t=k('patterned_terracotta_tiling',(196,132,100),.5,.9,.9); g=t.mean(2); kk=np.asarray(Image.open(Z.D+'patterned_terracotta_tiling_diff_1k.jpg').convert('RGB').resize((512,512),Image.LANCZOS)).astype(float)/255; m=nd.gaussian_filter(((kk[...,0]-kk[...,2]<.10)&(kk.mean(2)<.33)).astype(float),1.); m=np.clip((m-.35)*3,0,1)[...,None]; t=t*(1-m)+np.array([.16,.56,.54])*(.75+.7*nd.gaussian_filter(np.random.default_rng(1).random((512,512)),3)-.35)[...,None]*m
+    Q={'z0a':k('rock_tile_floor',(126,136,150),.6),'z0b':k('forrest_ground_03',(122,104,82),.6,1.3),'z0c':k('cobblestone_floor_08',(146,152,152),.5,1.,.7,.5),'z0d':k('grey_stone_path',(96,94,94),.5,1.1),'z1a':t,'z1b':k('patio_tiles',(212,176,122),.6,1.,.8,0,3,(200,160,108)),'z1d':k('brown_floor_tiles',(190,120,88),.6),'z2a':k('monastery_stone_floor',(142,144,122),.75,1.1,.6,.95,4),'z2b':k('grassy_cobblestone',(138,130,104),.6,1.1,.7,.7,5),'z2d':k('stone_pathway',(140,142,118),.75,1.1,.5,.9,6)}
+    for a in Q: L[a]=np.clip(Q[a],0,1)
+    return list(Q)
+small(); S=['duz','ahsap','kalas','arduvaz','padavra','saz','yosun','tas','kumtasi','siva','turkuaz','toprakis','altin','demir','kumas','kabuk','yaprak','kaya','igne','duz']+zemin()
 KT={'kahsap':'T_WoodTrim_BaseColor','kkiremit':'T_RoundTiles_BaseColor','kmoloz':'T_UnevenBrick_BaseColor','ksiva':'T_Plaster_BaseColor','ktugla':'T_Brick_BaseColor','kpervaz':'T_RockTrim_BaseColor'}
 for k,f in KT.items(): # Quaternius MegaKit (CC0); küçültülüp hafif keskinleştirilir
     A=np.asarray(Image.open('/home/claude/dis/koykit/glTF/'+f+'.png').convert('RGB').resize((512,512),Image.LANCZOS)).astype(float)/255; L[k]=np.clip(A+(A-nd.gaussian_filter(A,(1.2,1.2,0),mode='wrap'))*.8,0,1); S.append(k)
     g_=(L[k]@np.array([.45,.4,.15]))[...,None]
     if k=='kkiremit': L[k]=np.clip(np.clip(g_*1.25,0,1)*[1.02,1,.97],0,1)
     if k=='kahsap': L[k]=np.clip((L[k]*.72+g_*.28)*.96,0,1)
-groundT(); Q=['cim','toprak','doseme','arnavut','kum','uzakkaya']
-a=save(S,5,512,'out/doku'); b=save(Q,2,1024,'out/zemin'); open('dokular.js','w').write('/* doku.py üretir */\nexport const SN=%s,SM=%s,GM=%s;\n'%(json.dumps(S),json.dumps(a),json.dumps(b)))
+a=save(S,5,512,'out/doku'); open('dokular.js','w').write('/* doku.py üretir */\nexport const SN=%s,SM=%s;\n'%(json.dumps(S),json.dumps(a)))

@@ -1,5 +1,6 @@
 - İnsan iskeleti ve hareketleri: Quaternius, Universal Animation Library (Standard) — CC0 1.0
-- Taş modeli: Sereda (@delete5020), Sketchfab — Free Standard; ham dosyası bu depoda yoktur, yalnız oyunun içinde kullanılır
 - Asker, at, deve, canavar modelleri ve dokuları: bu oyun için üretildi (yontu/)
 - Kuzey yapı parçaları (kit.bin) ve dokuları: Quaternius, Medieval Village MegaKit (Standard) — CC0 1.0
 - Sesler (ses.mp3): rubberduck "80 CC0 RPG SFX", "80 CC0 creature SFX"; Kenney Impact/Interface Sounds; plinkfx kuş sesi — CC0 1.0. Boru, rüzgâr, cırcır, nal ve patlama ses.py ile üretildi
+- Ağaç, çalı, çiçek, ot, kaya (doga.bin, doga.webp, agac.webp): Quaternius, Stylized Nature MegaKit (Standard) ve Ultimate Stylized Nature Pack — CC0 1.0
+- Zemin ve bina altı döşemeleri (zemin.webp, doku.webp): Poly Haven (leafy_grass, forrest_ground_01/03, rocky_trail, cobblestone_color, cobblestone_floor_04/08, brown_mud_leaves_01, rock_boulder_dry, rock_tile_floor, grey_stone_path, patterned_terracotta_tiling, patio_tiles, brown_floor_tiles, monastery_stone_floor, grassy_cobblestone, stone_pathway) ve ambientCG (Grass004, Ground080, Ground097, Rock051, Snow008A, Snow010A) — CC0 1.0
