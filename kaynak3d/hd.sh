@@ -6,3 +6,4 @@ yap(){ $B/bin/ktx create --format $1 $2 --layers $(ls /tmp/hd/$3 | wc -l) $S --q
 [ -z "$1" -o "$1" = z ] && yap R8G8B8_SRGB "--assign-tf srgb" zemin zemin 235
 [ -z "$1" -o "$1" = a ] && yap R8G8B8_SRGB "--assign-tf srgb" arazi arazi 235
 [ -z "$1" -o "$1" = k ] && yap R8G8B8A8_UNORM "--assign-tf linear" kab kabart 130
+[ -z "$1" -o "$1" = c ] && yap R8G8B8_UNORM "--assign-tf linear" canli canli 200

@@ -51,4 +51,5 @@ def isle(i):
     H2['s']=s2; H2['lo']=[float(x) for x in lo2]
     O=dict(p=np.c_[np.round((pos-lo2)/s2*65535),z].astype('<u2').ravel(),nm=np.c_[np.round(no*127),K[:,5]].astype('i1').ravel(),c=np.round(np.clip(K[:,:4],0,1)*255).astype('u1').ravel(),bi=np.c_[t3,np.round(np.clip(K[:,4],0,1)*255)].astype('u1').ravel(),bw=np.c_[np.round(tw*255),z].astype('u1').ravel(),ix=I.astype('<u4' if n2>65535 else '<u2'),an=D['an'])
     yaz(f'/home/claude/k3/out/bos{i}.bin',bas,H2,O,gz); print(i,H['t'],'→',len(I)//3,n2,os.path.getsize(f'/home/claude/k3/out/bos{i}.bin')//1024,'KB','malz',np.unique(K[:,5]))
-for a in sys.argv[1:]: isle(int(a))
+if __name__=="__main__":
+    for a in sys.argv[1:]: isle(int(a))

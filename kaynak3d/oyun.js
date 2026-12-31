@@ -16,7 +16,7 @@ if (olur) {
   const fit = c => { const d = AN.dpr([2.5, 1.5, 2][AN.q] || 2), w = c.clientWidth, h = c.clientHeight, a = Math.round(w * d), b = Math.round(h * d); if (c.width !== a || c.height !== b) { c.width = a; c.height = b; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [w, h, g]; };
   const v = () => G.V[G.cur], lv = k => { const w = v(); return w ? E.lv(w, k) || 0 : 0; }, gece = () => { const n = window.Day.now().n; return n; };
   /* cihaz yavaşsa çözünürlük kendiliğinden iner, menüler etkilenmez */
-  let ema = 30, say = 0, son0 = 0, kad = 1; AN.pace = () => {}; const hiz = () => { const n = performance.now(), d = n - son0; son0 = n; if (d > 300 || d < 5) return; ema += (d - ema) * .06; if (++say > 70 && ema > 48 && kad > .5) { kad = kad > .8 ? .75 : .5; say = 0; ema = 34; const r = X.K.re; r.setPixelRatio(Math.max(1, r.getPixelRatio() * .8)); X.K.size(); if (kad <= .5) r.shadowMap.enabled = false; } };
+  let ema = 30, say = 0, son0 = 0, kad = 1; AN.pace = () => {}; const hiz = () => { const n = performance.now(), d = n - son0; son0 = n; if (d > 300 || d < 5) return; ema += (d - ema) * .06; if (++say > 45 && ema > 24 && kad < 5) { kad++; say = 0; ema = 18; const r = X.K.re, z = [0, 0, 1.7, 1.45, 1.25, 1][kad]; r.setPixelRatio(Math.min(r.getPixelRatio(), z)); X.K.size(); if (kad > 4 && d > 40) r.shadowMap.enabled = false; } };
   /* ---- köy ---- */
   let ov = null, onS = null, hit = null, hitT = 0, trS = -1, kur = -1, insS = {}, son = 0;
   Object.assign(VV, { burst: {}, ub: {}, bq: {}, hs: {} }); MV.gl = {}; MV.bst = {};

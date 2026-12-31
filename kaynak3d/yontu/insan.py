@@ -45,8 +45,11 @@ def esle(jn):
     return m
 def yakin(P,N,W,C,v,k=4):
     d,i=cKDTree(P).query(v,k=k); w=1/(d+1e-4)**2; w/=w.sum(1,keepdims=True); n=(N[i]*w[...,None]).sum(1); n/=np.linalg.norm(n,axis=1,keepdims=True)+1e-9; return n,(W[i]*w[...,None]).sum(1),(C[i]*w[...,None]).sum(1)
+import os
+DETAY=float(os.environ.get('DETAY','1'))
 def parca(Z,BP,f,ad,tris,fn,sec=None,kafa=0,sis=0,olc=1.,kf=None):
     """f dosyasından adı 'ad' ile seçilen parçaları Z'ye ekler; fn(ad,malzeme,renk sRGB,konum)->(doğrusal renk,katman,boya)"""
+    tris=(lambda t0:(lambda n:t0(n)*DETAY) if callable(t0) else t0*DETAY)(tris)
     L,jn,B=oku(f); nb=len(Z.B); mp=esle(jn) if jn else {}; tb=cKDTree
     for nm,prs in L.items():
         if not ad(nm): continue

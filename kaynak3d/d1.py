@@ -6,6 +6,6 @@ async def main():
         for i in range(60):
             await W(p,1000)
             if await p.evaluate("!!(window.R3&&(R3.K||R3.hata))"): break
-        print('köy',round(time.time()-t),await p.evaluate("String(R3.hata)")); await W(p,6000); await p.screenshot(path='/tmp/d1a.png'); await p.context.storage_state(path='/tmp/st.json')
+        print('köy',round(time.time()-t),await p.evaluate("String(R3.hata)")); await W(p,6000); await p.context.storage_state(path='/tmp/st.json')
         print(errs[:6])
 asyncio.run(main())

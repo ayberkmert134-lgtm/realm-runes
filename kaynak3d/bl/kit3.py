@@ -23,9 +23,9 @@ def basak(p,q,d,s,ly):
     m=d.to_track_quat('Y','X').to_matrix().to_4x4(); b=torna([(.015*s,0),(.062*s,.13*s),(0,.36*s)],3); b.transform(M.Translation(q-d*.05*s)@m); p.ekle(b,ly,70)
 R=random.Random(4)
 p=yeni('ekin0') # buğday kümesi: 1×1, boy ~1
-for i in range(17): x,z=R.uniform(-.5,.5),R.uniform(-.5,.5); q,d=sap(p,x,z,R.uniform(.72,1.),R.uniform(.05,.22),R.uniform(.2,1.8),'e1',.05); basak(p,q,d,R.uniform(.8,1.1),'e2')
+for i in range(11): x,z=R.uniform(-.5,.5),R.uniform(-.5,.5); q,d=sap(p,x,z,R.uniform(.72,1.),R.uniform(.05,.22),R.uniform(.2,1.8),'e1',.066); basak(p,q,d,R.uniform(.8,1.1),'e2')
 p=yeni('ekin1')
-for i in range(12): x,z=R.uniform(-.5,.5),R.uniform(-.5,.5); q,d=sap(p,x,z,R.uniform(.6,.95),R.uniform(.1,.35),R.uniform(0,6.28),'e1',.045)
+for i in range(9): x,z=R.uniform(-.5,.5),R.uniform(-.5,.5); q,d=sap(p,x,z,R.uniform(.6,.95),R.uniform(.1,.35),R.uniform(0,6.28),'e1',.06)
 for i in range(5): x,z=R.uniform(-.42,.42),R.uniform(-.42,.42); p.ekle(boru([(x,0,z),(x+.02,1.05,z)],.02,3),'e1'); p.ekle(torna([(0,.72),(.055,.8),(.05,.95),(0,1.02)],5,x=x+.05,z=z+.03),'e2',60)
 p=yeni('silahlik') # raf: 1.6 geniş
 for s in(-1,1): p.ekle(kutu(s*.75,0,0,.1,1.2,.1),'ahsap',grain=G,bev=.015); p.ekle(kutu(s*.75,0,.06,.12,.09,.5),'ahsap',grain=[0,0,1],bev=.015); p.ekle(kure(s*.75,1.23,0,.065,1,1),'ahsap')

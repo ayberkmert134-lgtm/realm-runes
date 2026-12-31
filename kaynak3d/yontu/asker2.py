@@ -89,10 +89,10 @@ def atli2(tr):
     A.govde=lambda Z,t,tp,y=None: govde2(Z,t,tp)
     def mesh(s,vox,tris,disp=None):
         if not s.P: return None,None
-        return m0(s,vox,1500 if vox>.03 else tris,disp)
+        return m0(s,vox,tris if tris==7000 else 1500 if vox>.03 else tris,disp)
     sk0=Ask.skin; Ask.mesh=mesh; Ask.skin=lambda s,v,f: None if v is None else sk0(s,v,f); A.basl=miğfer; A.ayrinti=lambda Z,t,tp:ek2(Z,t,tp)
     try: return A.atli(tr)
     finally: A.govde,A.basl,A.ayrinti=g0,b0,a0; Ask.mesh=m0; Ask.skin=sk0
 if __name__=='__main__':
     for a in sys.argv[1:]:
-        tr=int(a[0]); tp=a[1:]; Z,an,me=atli2(tr) if tp=='cav' else yurur2(tr,tp); write(f'../out/u{a}.bin',Z.merge(),an,me)
+        tr=int(a[0]); tp=a[1:]; Z,an,me=atli2(tr) if tp=='cav' else yurur2(tr,tp); write(f'{__import__("os").environ.get("CIKTI","../out")}/u{a}.bin',Z.merge(),an,me)

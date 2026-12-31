@@ -239,36 +239,60 @@ def bit(Z,K,fn,fps=15):
         for i in range(n+(1 if lp else 0)): S=fn(k,(i/n) if lp else i/(n-1)); out.append([S.get(b,np.eye(4))[:3] for b in nm])
     return Z,np.array(out,'f4'),me
 # ---- atlılar ----
+def atgovde(Z,tr,c,c2,y,HB2): # anatomik at: kürek, sağrı, diz, topuk, çene, burun
+    F=5; e=Z.ell; q=Z.cone; hy=HB2['bs'][1]; hz=HB2['bs'][2]; koyu='#241a16'; tn='#1b1512' if tr!=2 else '#6b5138'
+    e('gv',(0,y+.03,-.1),(.265,.315,.58),F,c,k=.16); e('gv',(0,y-.1,-.02),(.225,.23,.46),F,c,k=.16); e('gv',(0,y+.25,.27),(.085,.13,.3),F,c,k=.16); e('gv',(0,y+.2,-.5),(.15,.16,.32),F,c,k=.16)
+    for s in SD:
+        g=SG[s]; e('gv',(g*.14,y+.02,.42),(.135,.33,.21),F,c,k=.09); e('gv',(g*.075,y-.04,.63),(.1,.17,.13),F,c,k=.06); e('gv',(g*.125,y+.08,-.58),(.16,.27,.31),F,c,k=.1)
+        # ön bacak
+        a,b,d=Z.h('o1'+s),Z.h('o2'+s),Z.h('o3'+s); q('o1'+s,a+V(-g*.02,.04,-.02),b+V(0,.06,0),.118,.056,F,c,k=.09); e('o1'+s,a+V(0,-.14,.03),(.075,.17,.085),F,c,k=.06); e('o2'+s,b+V(0,.0,.006),(.055,.068,.06),F,c,k=.035); q('o2'+s,b+V(0,-.05,0),d+V(0,.03,0),.043,.036,F,c2,k=.03); q('o2'+s,b+V(0,-.08,-.03),d+V(0,.04,-.025),.018,.018,F,c2,k=.03)
+        e('o3'+s,d+V(0,.005,-.006),(.047,.05,.052),F,c2,k=.03); q('o3'+s,d,d+V(0,-.07,.035),.037,.042,F,c2,k=.025); q('o3'+s,d+V(0,-.085,.045),d+V(0,-.15,.062),.05,.068,10,tn,k=.008)
+        # arka bacak
+        a,b,d=Z.h('a1'+s),Z.h('a2'+s),Z.h('a3'+s); e('a1'+s,a+V(-g*.01,-.03,.0),(.125,.27,.215),F,c,k=.1); q('a1'+s,a+V(0,-.2,.07),b+V(0,.07,-.01),.105,.05,F,c,k=.08); e('a1'+s,a+V(0,-.3,-.03),(.06,.14,.08),F,c,k=.06); e('a2'+s,b+V(0,.015,-.02),(.05,.08,.066),F,c,k=.03); q('a2'+s,b+V(0,.07,-.075),b+V(0,-.02,-.045),.018,.03,F,c,k=.03); q('a2'+s,b+V(0,-.04,-.01),d+V(0,.03,0),.046,.038,F,c2,k=.03); q('a2'+s,b+V(0,-.06,-.045),d+V(0,.04,-.028),.018,.018,F,c2,k=.03)
+        e('a3'+s,d+V(0,.005,-.008),(.048,.05,.054),F,c2,k=.03); q('a3'+s,d,d+V(0,-.07,.035),.038,.043,F,c2,k=.025); q('a3'+s,d+V(0,-.085,.042),d+V(0,-.15,.06),.05,.067,10,tn,k=.008)
+        # baş yanları
+        e('bs',(g*.045,hy-.045,hz+.07),(.052,.115,.115),F,c,k=.05); e('bs',(g*.066,hy+.055,hz+.15),(.03,.03,.045),F,c,k=.03); q('bs',(g*.052,hy+.1,hz-.005),(g*.075,hy+.225,hz+.0),.034,.008,F,c,k=.02); e('bs',(g*.058,hy+.16,hz+.022),(.014,.05,.01),F,koyu,k=.008); e('bs',(g*.036,hy-.21,hz+.462),(.026,.03,.03),F,c2 if tr else '#33241d',k=.02); e('bs',(g*.042,hy-.212,hz+.492),(.011,.016,.012),0,'#0d0908',k=.004)
+    q('by',(0,y+.08,.5),(0,y+.46,.82),.225,.155,F,c,k=.14); q('by',(0,y+.46,.82),(0,y+.74,1.0),.155,.112,F,c,k=.1); q('by',(0,y+.3,.36),(0,y+.86,.9),.085,.06,F,c,k=.1)
+    e('bs',(0,hy+.035,hz+.02),(.088,.105,.135),F,c,k=.06); q('bs',(0,hy+.02,hz+.1),(0,hy-.17,hz+.4),.08,.055,F,c,k=.05); q('bs',(0,hy+.075,hz+.12),(0,hy-.1,hz+.4),.04,.032,F,c,k=.04); e('bs',(0,hy-.225,hz+.44),(.056,.056,.066),F,c2 if tr else '#3a2a22',k=.04); e('bs',(0,hy-.275,hz+.41),(.042,.032,.055),F,c2 if tr else '#33241d',k=.02)
+    yl=c2 if tr==0 else '#a06c40'
+    for i in range(13): # yele: boynun sağına dökülen tutamlar
+        t=i/12; p=V(0,y+.40+.50*t,.36+.56*t); sg=1; Z.horn('by' if t<.86 else 'bs',[p+V(0,.03,0),p+V(sg*.085,.0,.0),p+V(sg*.15,-.1-.05*(i%2),-.01),p+V(sg*.165,-.24-.05*((i*7)%3),-.02+.02*((i*5)%3-1))],.036,.008,5,yl,n=5)
+    for i in range(4): Z.horn('bs',[(0,hy+.12,hz-.03),((i-1.5)*.018,hy+.13,hz+.07),((i-1.5)*.034,hy+.07,hz+.16+.02*(i%2)),((i-1.5)*.04,hy-.01,hz+.2+.015*(i%2))],.024,.006,5,yl,n=5)
 def binek(Z,tr):
     cm=tr==1; c=['#4b382e','#b0946c','#7c5038'][tr]; c2=['#201a18','#7d6244','#a87c54'][tr]; y=1.28 if not cm else 1.5
     HB2=dict(gv=(0,y,0),by=(0,y+.18,.62),bs=(0,y+.78,1.0) if not cm else (0,y+.72,1.28),ky=(0,y+.1,-.72)); [Z.bone(k,None if k=='gv' else ('by' if k=='bs' else 'gv'),HB2[k]) for k in('gv','by','bs','ky')]
     for s in SD:
         g=SG[s]*.19
         for e,z in(('o',.5),('a',-.55)): zz=z+(-.0 if e=='o' else -.05); Z.bone(e+'1'+s,'gv',(g,y-.12,z)); Z.bone(e+'2'+s,e+'1'+s,(g,y*.48,zz)); Z.bone(e+'3'+s,e+'2'+s,(g,.16,zz+(0 if e=='o' else -.04)))
-    F=5; Z.ell('gv',(0,y,.42),(.29,.36,.38),F,c,k=.2); Z.ell('gv',(0,y+.02,-.05),(.3,.34,.55),F,c,k=.2); Z.ell('gv',(0,y+.05,-.58),(.31,.35,.36),F,c,k=.2)
-    if cm: Z.ell('gv',(0,y+.36,-.28),(.2,.26,.3),F,c,k=.2); Z.cone('by',(0,y-.02,.7),(0,y+.12,1.08),.2,.15,F,c,k=.15); Z.cone('by',(0,y+.12,1.08),(0,y+.66,1.24),.15,.11,F,c,k=.12)
-    else: Z.cone('by',(0,y+.12,.55),(0,y+.68,.95),.27,.16,F,c,k=.2)
-    hy=HB2['bs'][1]; hz=HB2['bs'][2]; Z.ell('bs',(0,hy+.02,hz+.07),(.115,.14,.17),F,c,k=.08); Z.cone('bs',(0,hy-.02,hz+.15),(0,hy-.16 if not cm else hy-.06,hz+.46),.1,.075,F,c,k=.08); Z.ell('bs',(0,hy-.18 if not cm else hy-.08,hz+.48),(.075,.07,.07),F,c2 if tr!=0 else '#3a2a22',k=.05)
-    for s in SD:
-        g=SG[s]
-        for e in'oa': 
-            a,b,d=Z.h(e+'1'+s),Z.h(e+'2'+s),Z.h(e+'3'+s); Z.cone(e+'1'+s,a+V(0,.06,0),b,.17 if e=='o' else .2,.085,F,c,k=.12); Z.cone(e+'2'+s,b,d,.078,.055,F,c if cm else c2,k=.04); Z.cone(e+'3'+s,d,d+V(0,-.08,.03),.06,.075,F if tr==2 else 6,c2 if tr!=2 else '#c98a50',k=.03)
-        Z.cone('bs',(g*.07,hy+.13,hz+.02),(g*.085,hy+.27,hz+.0),.04,.012,F,c,k=.02)
-    if not cm: Z.cone('by',(0,y+.42,.36),(0,y+.9,.78),.085,.075,F,c2 if tr==0 else '#a06c40',k=.03); Z.cone('bs',(0,hy+.12,hz-.1),(0,hy+.16,hz+.12),.07,.045,F,c2 if tr==0 else '#a06c40',k=.02)
+    if not cm: atgovde(Z,tr,c,c2,y,HB2)
+    else:
+        F=5; Z.ell('gv',(0,y,.42),(.29,.36,.38),F,c,k=.2); Z.ell('gv',(0,y+.02,-.05),(.3,.34,.55),F,c,k=.2); Z.ell('gv',(0,y+.05,-.58),(.31,.35,.36),F,c,k=.2)
+        if cm: Z.ell('gv',(0,y+.36,-.28),(.2,.26,.3),F,c,k=.2); Z.cone('by',(0,y-.02,.7),(0,y+.12,1.08),.2,.15,F,c,k=.15); Z.cone('by',(0,y+.12,1.08),(0,y+.66,1.24),.15,.11,F,c,k=.12)
+        else: Z.cone('by',(0,y+.12,.55),(0,y+.68,.95),.27,.16,F,c,k=.2)
+        hy=HB2['bs'][1]; hz=HB2['bs'][2]; Z.ell('bs',(0,hy+.02,hz+.07),(.115,.14,.17),F,c,k=.08); Z.cone('bs',(0,hy-.02,hz+.15),(0,hy-.16 if not cm else hy-.06,hz+.46),.1,.075,F,c,k=.08); Z.ell('bs',(0,hy-.18 if not cm else hy-.08,hz+.48),(.075,.07,.07),F,c2 if tr!=0 else '#3a2a22',k=.05)
+        for s in SD:
+            g=SG[s]
+            for e in'oa': 
+                a,b,d=Z.h(e+'1'+s),Z.h(e+'2'+s),Z.h(e+'3'+s); Z.cone(e+'1'+s,a+V(0,.06,0),b,.17 if e=='o' else .2,.085,F,c,k=.12); Z.cone(e+'2'+s,b,d,.078,.055,F,c if cm else c2,k=.04); Z.cone(e+'3'+s,d,d+V(0,-.08,.03),.06,.075,F if tr==2 else 6,c2 if tr!=2 else '#c98a50',k=.03)
+            Z.cone('bs',(g*.07,hy+.13,hz+.02),(g*.085,hy+.27,hz+.0),.04,.012,F,c,k=.02)
+        if not cm: Z.cone('by',(0,y+.42,.36),(0,y+.9,.78),.085,.075,F,c2 if tr==0 else '#a06c40',k=.03); Z.cone('bs',(0,hy+.12,hz-.1),(0,hy+.16,hz+.12),.07,.045,F,c2 if tr==0 else '#a06c40',k=.02)
+    hy=HB2['bs'][1]; hz=HB2['bs'][2]
     # örtü, eyer
     sc=['#3a4656','#a8452c','#5f8a45'][tr]; Z.ell('gv',(0,y+.06,-.1),(.335,.37,.42),11,sc,k=.02,em=BOY); Z.ell('gv',(0,y+.37+(.24 if cm else 0),-.1 if not cm else -.22),(.2,.09,.28),10,'#5a3a24',k=.04)
-    if tr==0: Z.ell('gv',(0,y-.02,.55),(.3,.33,.3),8,'#8b9198',k=.02); Z.cone('bs',(0,hy+.07,hz+.12),(0,hy-.08,hz+.42),.108,.08,9,STL,k=.02)
+    if tr==0: Z.ell('gv',(0,y+.1,.47),(.272,.27,.315),8,'#8b9198',k=.03); Z.cone('bs',(0,hy+.07,hz+.12),(0,hy-.08,hz+.42),.108,.08,9,STL,k=.02)
     return y,hy,hz,c2
 def atkuyruk(Z,tr,y,hy,hz,c2):
     if tr==1: Z.horn('ky',[(0,y+.12,-.92),(0,y-.1,-1.05),(0,y-.45,-1.08)],.04,.03,5,'#b48c56',n=5); Z.ell
-    else: Z.horn('ky',[(0,y+.15,-.9),(0,y+.02,-1.1),(0,y-.4,-1.18),(0,y-.85,-1.1)],.07,.05,5,c2 if tr==0 else '#a06c40',n=6)
+    else:
+        for i in range(7): t=i/6-.5; Z.horn('ky',[(0,y+.2,-.84),(t*.06,y+.1,-1.0),(t*.17,y-.3+.05*(i%2),-1.13-.03*(i%3)),(t*.2,y-.72-.09*((i*3)%4),-1.08-.04*(i%2))],.052,.008,5,c2 if tr==0 else '#a06c40',n=7)
     for g in(-1,1): # dizgin
-        Z.horn('bs',[(g*.1,hy-.1,hz+.38),(g*.13,hy+.0,hz+.1)],.012,.012,10,'#3a261a',n=4); Z.horn('by',[(g*.13,hy-.05,hz+.1),(g*.2,y+.55,.62),(g*.1,y+.62,.28)],.012,.012,10,'#3a261a',n=4)
+        Z.horn('bs',[(g*.1,hy-.1,hz+.38),(g*.13,hy+.0,hz+.1)] if tr==1 else [(g*.064,hy-.13,hz+.35),(g*.088,hy-.03,hz+.17),(g*.092,hy+.09,hz+.0)],.012,.012,10,'#3a261a',n=4);
+        if tr!=1: Z.horn('bs',[(0,hy-.075,hz+.375),(g*.045,hy-.095,hz+.365),(g*.064,hy-.13,hz+.35)],.012,.012,10,'#3a261a',n=4); Z.horn('by',[(g*(.13 if tr==1 else .07),hy-(.05 if tr==1 else .15),hz+(.1 if tr==1 else .33)),(g*.2,y+.55,.62),(g*.1,y+.62,.28)],.012,.012,10,'#3a261a',n=4)
 def atli(tr):
     Z=Ask(None,.008); y,hy,hz,c2=None,None,None,None
     for k in OR: Z.bone(k,None,BP[k])
     for k in('sil','kal','p1','p2'): Z.bone(k,None,(0,0,0))
-    y,hy,hz,c2=binek(Z,tr); v,f=Z.mesh(.034,2600); Z.skin(v,f); at0=Z.P; Z.P=[]; govde(Z,tr,'cav'); v,f=Z.mesh(.026,2200); Z.skin(v,f); atkuyruk(Z,tr,y,hy,hz,c2); basl(Z,tr,'cav'); ayrinti(Z,tr,'cav'); [Z.kutu('bs',(g*.1,hy+.05,hz+.17),(.012,.02,.024),0,'#120d0b') for g in(-1,1)]; silah(Z,tr,'cav'); pel(Z,tr,'cav',.7)
+    y,hy,hz,c2=binek(Z,tr); v,f=Z.mesh(.034 if not __import__('os').environ.get('DETAY') else .017,2600 if not __import__('os').environ.get('DETAY') else 7000); Z.skin(v,f); at0=Z.P; Z.P=[]; govde(Z,tr,'cav'); v,f=Z.mesh(.026,2200); Z.skin(v,f); atkuyruk(Z,tr,y,hy,hz,c2); basl(Z,tr,'cav'); ayrinti(Z,tr,'cav'); [Z.kutu('bs',(g*.1,hy+.05,hz+.17),(.012,.02,.024),0,'#120d0b') for g in(-1,1)]; silah(Z,tr,'cav'); pel(Z,tr,'cav',.7)
     sad=y+.5+(.22 if tr==1 else 0); hb={b[0]:(b[1],b[2]) for b in Z.B}
     def fn(cl,t):
         P={}; mv=V(0,0,0); ol=cl=='ol'

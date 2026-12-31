@@ -124,11 +124,14 @@ def pisir(id,rapor=False):
             return o
         q=np.round(vq[:,:3]/1024/s*32767).astype(np.int64) if s>31 else np.round(vq[:,:3]/2).astype(np.int64); ps=s/32767 if s>31 else 1/512
         u2=np.round(vq[:,12:14]/2048/us*32767).astype(np.int64) if us>31 else np.round(vq[:,12:14]/2).astype(np.int64); u_s=us/32767 if us>31 else 1/1024
-        R.append(dict(v=len(vq),i=len(inv),s=ps,us=u_s)); I=inv; yeni=np.maximum.accumulate(np.r_[-1,I[:-1]])+1-I  # yeni köşe → 0
+        n0=len(inv)
+        if ana and n0>1800: # uzaktan bakış: aynı köşelerle seyrek ikinci dizin
+            at=np.concatenate([vq[:,3:6]/126,vq[:,6:9]/255,vq[:,12:14]/2048,vq[:,9:12]/100],1).astype('f4'); T3=inv.reshape(-1,3); sl=vq[T3,10].max(1)>0; kx=np.floor(vq[T3,0].mean(1)/1024*9).astype(int)+np.floor(vq[T3,2].mean(1)/1024*9).astype(int); i1=T3[~sl|(kx%5<2)].ravel(); ds=np.zeros(n0,'u4'); k=sade(ds,i1.astype('u4'),(vq[:,:3]/1024).astype('f4'),at,np.array([.18]*3+[.25]*3+[.04]*2+[.3]*3,'f4'),int(n0*.3)//3*3,.30 if az else .11); inv=np.concatenate([inv,ds[:k].astype(np.int64)])
+        R.append(dict(v=len(vq),i=len(inv),a=n0,s=ps,us=u_s)); I=inv; yeni=np.maximum.accumulate(np.r_[-1,I[:-1]])+1-I  # yeni köşe → 0
         g=(yeni%(1<<24)).astype('<u4'); ib=b''.join(((g>>(8*k))&255).astype('u1').tobytes() for k in range(3))
         ins.append(fark(q,1)+fark(vq[:,3:6],0)+fark(vq[:,6:9],0)+vq[:,14].astype('u1').tobytes()+fark(np.clip(vq[:,9:12],0,255),0)+fark(u2,1)+ib)
     h=json.dumps(dict(P=R,meta=H['meta']),separators=(',',':')).encode(); h+=b' '*((-len(h))%4); z=gzip.compress(struct.pack('<I',len(h))+h+b''.join(ins),9,mtime=0); open(CIK+id+'.y','wb').write(z)
-    print(id,H['P'][0],'→',R[0]['i']//3,'üçgen',R[0]['v'],'köşe',len(z)//1024,'KB',round(time.time()-t0,1),'sn',flush=True)
+    print(id,H['P'][0],'→',R[0]['a']//3,'/',(R[0]['i']-R[0]['a'])//3,'üçgen',R[0]['v'],'köşe',len(z)//1024,'KB',round(time.time()-t0,1),'sn',flush=True)
 if __name__=='__main__':
     L=sys.argv[1:]
     if L[0]=='hepsi': i,m=int(L[1]),int(L[2]); q=sorted(f[:-5] for f in os.listdir(HAM) if f.endswith('.json')); L=[x for j,x in enumerate(q) if j%m==i]

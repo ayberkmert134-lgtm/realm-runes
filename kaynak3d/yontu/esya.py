@@ -77,5 +77,5 @@ if __name__=='__main__':
     import asker
     for a in sys.argv[1:]:
         if a[0]=='c':
-            tr=int(a[1]); no=lambda *q,**k:None; S0=(asker.govde,asker.basl,asker.ayrinti,asker.silah,asker.pel); m0=Ask.mesh; s0=Ask.skin; asker.govde=lambda Z,*q,**k:setattr(Z,'P',[]); asker.basl=asker.ayrinti=asker.silah=asker.pel=no; Ask.mesh=lambda s,v,t,d=None: m0(s,.024,4200,d) if s.P else (None,None); Ask.skin=lambda s,v,f: s0(s,v,f) if v is not None else None; Z,an,me=asker.atli(tr); asker.govde,asker.basl,asker.ayrinti,asker.silah,asker.pel=S0; Ask.mesh=m0; Ask.skin=s0; write(f'../out/ec{tr}.bin',Z.merge(),an,me); continue
+            tr=int(a[1]); no=lambda *q,**k:None; S0=(asker.govde,asker.basl,asker.ayrinti,asker.silah,asker.pel); m0=Ask.mesh; s0=Ask.skin; asker.govde=lambda Z,*q,**k:setattr(Z,'P',[]); asker.basl=asker.ayrinti=asker.silah=asker.pel=no; Ask.mesh=lambda s,v,t,d=None: m0(s,.017,9000,d) if s.P else (None,None); Ask.skin=lambda s,v,f: s0(s,v,f) if v is not None else None; Z,an,me=asker.atli(tr); asker.govde,asker.basl,asker.ayrinti,asker.silah,asker.pel=S0; Ask.mesh=m0; Ask.skin=s0; write(f'{__import__("os").environ.get("CIKTI","../out")}/ec{tr}.bin',Z.merge(),an,me); continue
         Z,(Z2,an,me),h=yap(a); write(f'../out/e{a}.bin',Z.merge(),an,me,{'h':round(h,3)})
