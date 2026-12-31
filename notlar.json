@@ -1,5 +1,19 @@
 [
  {
+  "no": 9,
+  "t": "2027-01-01",
+  "ad": "Harita dokunma düzeltmesi",
+  "ad_en": "Map tap fix",
+  "y": [],
+  "y_en": [],
+  "d": [
+   "Haritada köye, madene ya da vahaya dokununca ekran artık hemen açılıyor; basılı tutmak gerekmiyor"
+  ],
+  "d_en": [
+   "Tapping a village, mine or oasis on the map now opens its screen right away, no need to press and hold"
+  ]
+ },
+ {
   "no": 8,
   "t": "2027-01-01",
   "uc": 1,
