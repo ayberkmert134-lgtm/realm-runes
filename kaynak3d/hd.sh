@@ -12,3 +12,5 @@ if [ "$1" = g ]; then for f in ${2:-0m 0f 1m 1f 2m 2f}; do $B/bin/ktx create --f
 [ "$1" = y ] && yap R8G8B8A8_SRGB "--assign-tf srgb" doga doga 170
 # sandık
 if [ "$1" = s ]; then $B/bin/ktx create --format R8G8B8A8_UNORM --assign-tf linear --generate-mipmap --encode basis-lz --clevel 2 --threads 2 --qlevel 180 /tmp/hd/sandik/a.png out/sandik.ktx2; $B/bin/ktx create --format R8G8B8_UNORM --assign-tf linear --generate-mipmap --encode basis-lz --clevel 2 --threads 2 --qlevel 190 /tmp/hd/sandik/n.png out/sandikn.ktx2; ls -la out/sandik*; fi
+# gerçek ağaç ve kayalar (dunya3d/paket.py)
+[ "$1" = o ] && yap R8G8B8A8_SRGB "--assign-tf srgb" orman orman 150 && yap R8G8B8_SRGB "--assign-tf srgb" ormank ormank 170 && yap R8G8B8_UNORM "--assign-tf linear" ormann ormann 170

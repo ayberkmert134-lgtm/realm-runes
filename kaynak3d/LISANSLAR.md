@@ -19,3 +19,6 @@
 - HD dokular (*.ktx2): aynı kaynaklar (Poly Haven, ambientCG, Quaternius; CC0) ve kendi boyadıklarımız; çözücü basis/: Basis Universal (Apache-2.0, Binomial LLC), three.js ile gelir
 - Sefer okları: Kenney "Factory Kit" (arrow-basic-rounded, arrow-rounded) — CC0 1.0 — https://github.com/shorepine/kenney · bl/ok.py ile yeniden işlendi.
 - Hazine sandığı (sandik.bin, sandik*.ktx2): Poly Haven "Treasure Chest", Rico Cilliers — CC0 — https://polyhaven.com/a/treasure_chest ; süsler, sikke, taş ve kadehler kendi modellerimiz (bl/sandik.py).
+- Haritadaki ağaç, çalı ve kayalar (orman.bin, orman*.ktx2): Poly Haven taramaları — CC0 1.0 — fir_sapling_medium, island_tree_01, island_tree_02, jacaranda_tree, tree_small_02, quiver_tree_02, searsia_burchellii, searsia_lucida, namaqualand_boulder_03/04/06, namaqualand_cliff_02, boulder_01, rock_moss_set_01/02, dead_tree_trunk_02, tree_stump_01. GitHub aynası: zuujis-cc0/polyhaven-models-nature*. dunya3d/agac_kart.py ve paket.py ile sadeleştirildi.
+- Gökyüzü ışığı (gok.bin): Poly Haven HDRI — CC0 1.0 — kloofendal_48d_partly_cloudy_puresky, belfast_sunset_puresky, qwantani_night_puresky, kloofendal_overcast_puresky (zuujis-cc0/polyhaven-hdris-pure-skies).
+- ACES tonlama eğrisi: Stephen Hill uyarlaması (MIT), three.js ile gelir.
