@@ -155,5 +155,11 @@ def zemin(src):
         x=cx[c]+227*(u-v); y=ty[r]+140*(u+v)+(4*u*v); C=np.stack([nd.map_coordinates(A[...,q],[y*k,x*k],order=3) for q in range(3)],-1); C=np.clip(C+(C-nd.gaussian_filter(C,(2.2,2.2,0)))*.7,0,1); L[nm]=np.clip(C**.86*1.12,0,1); o.append(nm)
     return o
 small(); S=['duz','ahsap','kalas','arduvaz','padavra','saz','yosun','tas','kumtasi','siva','turkuaz','toprakis','altin','demir','kumas','kabuk','yaprak','kaya','igne','duz']+zemin('kaynak/zeminler.jpg')
+KT={'kahsap':'T_WoodTrim_BaseColor','kkiremit':'T_RoundTiles_BaseColor','kmoloz':'T_UnevenBrick_BaseColor','ksiva':'T_Plaster_BaseColor','ktugla':'T_Brick_BaseColor','kpervaz':'T_RockTrim_BaseColor'}
+for k,f in KT.items(): # Quaternius MegaKit (CC0); küçültülüp hafif keskinleştirilir
+    A=np.asarray(Image.open('/home/claude/dis/koykit/glTF/'+f+'.png').convert('RGB').resize((512,512),Image.LANCZOS)).astype(float)/255; L[k]=np.clip(A+(A-nd.gaussian_filter(A,(1.2,1.2,0),mode='wrap'))*.8,0,1); S.append(k)
+    g_=(L[k]@np.array([.45,.4,.15]))[...,None]
+    if k=='kkiremit': L[k]=np.clip(np.clip(g_*1.25,0,1)*[1.02,1,.97],0,1)
+    if k=='kahsap': L[k]=np.clip((L[k]*.72+g_*.28)*.96,0,1)
 groundT(); Q=['cim','toprak','doseme','arnavut','kum','uzakkaya']
 a=save(S,5,512,'out/doku'); b=save(Q,2,1024,'out/zemin'); open('dokular.js','w').write('/* doku.py üretir */\nexport const SN=%s,SM=%s,GM=%s;\n'%(json.dumps(S),json.dumps(a),json.dumps(b)))

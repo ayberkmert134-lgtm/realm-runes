@@ -52,34 +52,37 @@ class Ask(Yontu):
 BOY=.5
 TM=['#3f6f9e','#1f8f8c','#4f8a3a']; SKN=['#d9a27c','#a9714a','#d8a07c']; HAIR=['#b98f4e','#2a211c','#a4532a']; STL='#aab2ba'; GLD='#c9a04a'; WD='#7a5536'
 def govde(Z,tr,tp,y=V(0,0,0)):
-    P=lambda *p: V(*p)+y; L10,FUR,CL,ST_,SK,CH=10,5,11,9,0,8; sk=SKN[tr]; cl=['#6d7480','#cfbf9c','#66794f'][tr]; pn=['#4c433a','#8f7d60','#4d4a38'][tr]; le=['#5c463a','#73533c','#5a4234'][tr]; bt=['#43352c','#6b5140','#4c392e'][tr]; el=tp=='eli'; ca=tp=='cav'; ar=tp=='arc'
-    arm=(CH,'#8f979e') if (el or ca) and tr==0 else (ST_,'#c39a48') if el and tr==1 else (CH,'#9aa08c') if el else (L10,le)
-    Z.ell('hips',P(0,.98,0),(.2,.13,.16),CL,cl,k=.08); Z.ell('sp1',P(0,1.1,.0),(.185,.13,.145),*arm,k=.08); Z.ell('sp2',P(0,1.23,.005),(.2,.13,.155),*arm,k=.08); Z.ell('sp3',P(0,1.36,0),(.235,.14,.165),*arm,k=.08); Z.cone('nk',P(0,1.45,-.01),P(0,1.6,.01),.075,.065,SK,sk,k=.04); None
+    P=lambda *p: V(*p)+y; L10,FUR,CL,ST_,SK,CH=10,5,11,9,0,8; sk=SKN[tr]; cl=['#6d7480','#cfbf9c','#66794f'][tr]; pn=['#4c433a','#8f7d60','#4d4a38'][tr]; le=['#5c463a','#73533c','#5a4234'][tr]; bt=['#43352c','#6b5140','#4c392e'][tr]; el=tp=='eli'; ca=tp=='cav'; ar=tp=='arc'; kv=tp in('koy','kad','isc'); kd=tp=='kad'; cl='#b9b4ab' if kv else cl; ek=BOY if kv else 0
+    arm=(CH,'#8f979e') if (el or ca) and tr==0 else (ST_,'#c39a48') if el and tr==1 else (CH,'#9aa08c') if el else (CL,'#b9b4ab') if kv else (L10,le)
+    g1=.88 if kd else .94 if kv else 1; Z.ell('hips',P(0,.98,0),(.2,.13,.16),CL,cl,k=.08,em=ek); Z.ell('sp1',P(0,1.1,.0),(.185*g1,.13,.145),*arm,k=.08,em=ek); Z.ell('sp2',P(0,1.23,.005),(.2*g1,.13,.155),*arm,k=.08,em=ek); Z.ell('sp3',P(0,1.36,0),(.235*g1,.14,.165),*arm,k=.08,em=ek); Z.cone('nk',P(0,1.45,-.01),P(0,1.6,.01),.075,.065,SK,sk,k=.04); None
     Z.ell('hd',P(0,1.72,.03),(.112,.14,.128),SK,sk,k=.04); Z.ell('hd',P(0,1.69,.155),(.022,.032,.025),SK,sk,k=.02)
     for s in SD:
         g=SG[s]; sl=CL if not el else arm[0]; slc=cl if not el else arm[1]
-        Z.cone('ua'+s,P(g*.2,1.43,-.055),P(g*.44,1.44,-.068),.098,.07,sl,slc,k=.06); Z.cone('fa'+s,P(g*.46,1.44,-.07),P(g*.6,1.44,-.068),.066,.056,SK if tr!=1 else CL,sk if tr!=1 else cl,k=.03); Z.cone('fa'+s,P(g*.58,1.44,-.068),P(g*.72,1.44,-.066),.064,.052,ST_ if el else L10,GLD if el and tr==1 else STL if el else '#5d412c',k=.02); Z.ell('ha'+s,P(g*.81,1.435,-.055),(.075,.045,.06),SK,sk,k=.03)
+        Z.cone('ua'+s,P(g*.2,1.43,-.055),P(g*.44,1.44,-.068),.098 if not kv else .088,.07,sl,slc,k=.06,em=ek); Z.cone('fa'+s,P(g*.46,1.44,-.07),P(g*.6,1.44,-.068),.066,.056,SK if tr!=1 else CL,sk if tr!=1 else cl,k=.03); Z.cone('fa'+s,P(g*.58,1.44,-.068),P(g*.72,1.44,-.066),.064,.052,ST_ if el else L10,GLD if el and tr==1 else STL if el else '#5d412c',k=.02); Z.ell('ha'+s,P(g*.81,1.435,-.055),(.075,.045,.06),SK,sk,k=.03)
         Z.cone('th'+s,P(g*.095,.93,0),P(g*.092,.55,.0),.115,.08,CL,pn,k=.05); Z.cone('sh'+s,P(g*.09,.53,0),P(g*.09,.13,-.035),.08,.058,ST_ if el else L10,STL if el else bt,k=.03); Z.cone('ft'+s,P(g*.092,.06,-.05),P(g*.1,.045,.13),.062,.05,L10,bt,k=.04)
         if tr!=1 and not el: Z.ell('sh'+s,P(g*.09,.43,-.005),(.1,.045,.1),FUR,'#8d7a5e' if tr==0 else '#7a6a48',k=.02)
         # etek
-        Lg=.62 if tr==1 else .72; Z.cone('hips',P(g*.05,1.0,0),P(g*.075,.86,0),.14,.145,CL,cl,k=.06,sw=.05); Z.cone('th'+s,P(g*.08,.88,0),P(g*.105,Lg,.0),.135,.142 if tr!=1 else .15,CL,cl,k=.06,sw=.05,em=BOY if (el or tr==2) else 0)
+        Lg=.2 if kd else .62 if tr==1 else .72; Z.cone('hips',P(g*.05,1.0,0),P(g*.075,.86,0),.14,.145,CL,cl,k=.06,sw=.05,em=ek); Z.cone('th'+s,P(g*.08,.88,0),P(g*.105,Lg,.0),.135,.2 if kd else .142 if tr!=1 else .15,CL,cl,k=.09 if kd else .06,sw=.12 if kd else .05,em=BOY if (el or tr==2 or kv) else 0)
         # omuz
-        if tr==0: Z.ell('ua'+s,P(g*.22,1.49,-.05),(.13,.075,.13),FUR,'#8a765a' if not ar else '#3c4048',k=.04)
+        if kv: pass
+        elif tr==0: Z.ell('ua'+s,P(g*.22,1.49,-.05),(.13,.075,.13),FUR,'#8a765a' if not ar else '#3c4048',k=.04)
         elif el or ca: Z.ell('ua'+s,P(g*.25,1.49,-.055),(.12,.07,.125),ST_ if tr==1 else L10,GLD if tr==1 else '#8a5e3a',k=.02)
         elif tr==2: Z.ell('ua'+s,P(g*.21,1.48,-.05),(.12,.07,.13),CL,'#6b8a4a',k=.04,em=BOY)
     # yaka / pelerin üstü
-    if tr==0: Z.ell('sp3',P(0,1.5,-.03),(.2,.07,.16),FUR,'#8a765a' if not ar else '#3c4048',k=.05)
+    if kv: Z.ell('sp3',P(0,1.49,.0),(.14,.045,.13),CL,'#8d8578',k=.03)
+    elif tr==0: Z.ell('sp3',P(0,1.5,-.03),(.2,.07,.16),FUR,'#8a765a' if not ar else '#3c4048',k=.05)
     elif tr==1: Z.ell('sp3',P(0,1.5,.01),(.15,.07,.15),CL,'#efe2c2' if not (el or ca) else '#2f9a96',k=.04,em=BOY if (el or ca) else 0)
     else: Z.ell('sp3',P(0,1.49,-.01),(.2,.065,.17),CL,'#5f8a45',k=.05,em=BOY)
     # sakal, saç, başlık
-    if tr!=1 and not ar: Z.ell('hd',P(0,1.6,.12),(.075,.09,.05),FUR,HAIR[tr],k=.03)
+    if kd: Z.ell('hd',P(0,1.79,-.02),(.128,.115,.142),FUR if tr==0 else CL,HAIR[0] if tr==0 else '#e6dcc4',k=.02); Z.ell('hd',P(0,1.62,-.1),(.105,.16,.07),FUR if tr==0 else CL,HAIR[0] if tr==0 else '#e6dcc4',k=.05)
+    elif tr!=1 and not ar: Z.ell('hd',P(0,1.6,.12),(.075,.09,.05),FUR,HAIR[tr],k=.03)
     if tr==1 and not ar: Z.ell('hd',P(0,1.62,.115),(.07,.055,.045),FUR,HAIR[1],k=.02)
     if ar and tr!=2 or (ar and tr==2):
         if tr==1: Z.ell('hd',P(0,1.65,.085),(.105,.065,.09),CL,'#efe2c2',k=.02)
         else: Z.ell('hd',P(0,1.74,-.03),(.15,.165,.14),CL,'#4a5058' if tr==0 else '#5f7a3c',k=.03,em=BOY if tr==2 else 0); Z.ell('hd',P(0,1.57,-.05),(.16,.1,.14),CL,'#4a5058' if tr==0 else '#5f7a3c',k=.05,em=BOY if tr==2 else 0)
-    elif not (el or ca):
+    elif not (el or ca or kd):
         if tr!=1: Z.ell('hd',P(0,1.78,-.015),(.125,.115,.14),FUR,HAIR[tr],k=.02); Z.ell('hd',P(0,1.62,-.09),(.1,.12,.06),FUR,HAIR[tr],k=.05)
-    if tr==1 and not (el or ca): Z.ell('hd',P(0,1.81,.01),(.155,.075,.165),CL,'#f0e4c6',k=.02); Z.ell('hd',P(0,1.86,-.02),(.13,.075,.14),CL,'#e6d6b0',k=.03)
+    if tr==1 and not (el or ca or kd): Z.ell('hd',P(0,1.81,.01),(.155,.075,.165),CL,'#f0e4c6',k=.02); Z.ell('hd',P(0,1.86,-.02),(.13,.075,.14),CL,'#e6d6b0',k=.03)
 def halka(Z,b,c,rx_,rz_,h,m,col,em=0,th=.02,n=14,fl=0):
     v=[];N=[];f=[]
     for i in range(n):
@@ -98,14 +101,19 @@ def ayrinti(Z,tr,tp,y=V(0,0,0)):
     for g in(-1,1):
         s='L' if g>0 else 'R'
         Z.kutu('hd',P(g*.042,1.735,.15),(.017,.011,.006),0,'#f2ece0'); Z.kutu('hd',P(g*.042,1.735,.157),(.008,.011,.004),0,'#1c1512'); Z.kutu('hd',P(g*.044,1.76,.152),(.028,.008,.01),5,HAIR[tr] if tr!=1 else HAIR[1])
-        halka(Z,'th'+s,P(g*.105,(.62 if tr==1 else .72)-.02,0),.142,.142,.016,11 if not el else 9,['#3d4654','#1f8f8c','#3f5a30'][tr] if not el else GLD if tr else STL,BOY if tr==1 and not el else 0,.008,12)
+        if tp!='kad': halka(Z,'th'+s,P(g*.105,(.62 if tr==1 else .72)-.02,0),.142,.142,.016,11 if not el else 9,['#3d4654','#1f8f8c','#3f5a30'][tr] if not el else GLD if tr else STL,BOY if tr==1 and not el else 0,.008,12)
         if tr!=1: halka(Z,'sh'+s,P(g*.09,.3,-.02),.074,.076,.012,10,'#2c211a',0,.006,8); halka(Z,'sh'+s,P(g*.09,.2,-.028),.068,.07,.012,10,'#2c211a',0,.006,8)
         if el: Z.disk # diz
-    if tr==1: # turkuaz kuşak ve ön parça
+    if tr==1 and tp not in('koy','kad','isc'): # turkuaz kuşak ve ön parça
         halka(Z,'hips',P(0,1.09,0),.197,.165,.028,11,'#2f9a96',BOY,.016); G=np.zeros((4,2,3)); 
         for i in range(4): t=i/3; G[i]=[P(-.06-.02*t,1.06-.42*t,.175+.03*t),P(.06+.02*t,1.06-.42*t,.175+.03*t)]
         Z.sheet(G,[[[('hips',1-t*.8+.01),('thL',t*.4+.001),('thR',t*.4+.001)]]*2 for t in(0,.33,.67,1)],11,lambda a,b:hx('#2f9a96'),lambda a,b:BOY)
-    if not el: kusak(Z,'sp3',P(-.17,1.46,.13),P(.13,1.18,.165),.022,10,'#33261e'); kusak(Z,'sp3',P(.17,1.46,-.14),P(-.13,1.18,-.155),.022,10,'#33261e')
+    if tp in('koy','kad','isc'):
+        if tp!='koy': # önlük
+            G=np.zeros((5,3,3)); 
+            for i in range(5): t=i/4; G[i]=[P(x*(.09+.05*t),1.3-(.68 if tp=='isc' else .9)*t,.178+.045*np.sin(t*2.6)-abs(x)*.02) for x in(-1,0,1)]
+            Z.sheet(G,[[[('sp2',max(0,1-t*3)+.001),('hips',max(0,1-abs(t-.4)*2.4)+.001),('thL' if x>0 else 'thR',max(0,t-.4)+.001)] for x in(-1,1,1)] for t in(0,.25,.5,.75,1)],10 if tp=='isc' else 11,lambda a,b:hx('#5d4430' if tp=='isc' else '#ddd3bd'))
+    elif not el: kusak(Z,'sp3',P(-.17,1.46,.13),P(.13,1.18,.165),.022,10,'#33261e'); kusak(Z,'sp3',P(.17,1.46,-.14),P(-.13,1.18,-.155),.022,10,'#33261e')
     if el:
         for g in(-1,1): s='L' if g>0 else 'R'; q=g*.3; Z.horn('ua'+s,[P(g*.17,1.5,-.055),P(g*.24,1.53,-.057),P(g*.33,1.5,-.06)],.12,.1,9,GLD if tr==1 else '#8d959c' if tr==0 else '#b08a48',n=9); Z.kutu('sh'+s,P(g*.09,.53,.075),(.05,.06,.02),9,GLD if tr else STL)
         Z.plaka('sp3',P(0,1.34,.165),(1,0,0),(0,1,0),[(0,.06),(.05,.02),(.035,-.05),(-.035,-.05),(-.05,.02)],.02,9,GLD)
@@ -151,6 +159,7 @@ def silah(Z,tr,tp):
     if tp=='inf':
         if tr==0: bal('haR',H,-.25,.5,.42)
         else: mzr('sil',V(0,0,0),-.95,1.05)
+    if tp=='isc': Z.horn('haR',[H+V(0,0,-.12),H+V(0,0,.12),H+V(0,0,.36)],.018,.018,6,WD,n=5); Z.kutu('haR',H+V(0,.0,.36),(.045,.09,.045),9,'#7d838a')
     if tp=='eli':
         if tr==0: bal('sil',V(0,0,0),-.75,.85,.72,1.35,1)
         elif tr==1: kil('haR',H,.95,.035,1)
@@ -210,14 +219,16 @@ def kare(tr,tp,cl,t,at_=None):
             if sal:
                 for k in('sp1','sp2','sp3','nk','hd'): S[k]=piv(rx(lean*{'sp1':.4,'sp2':.7,'sp3':1,'nk':1,'hd':.7}[k]),at(S,'hips',V(0,1.0,0)))@S[k]
             ch=at(S,'sp3',V(0,1.36,0)); d=nrm(V(-.25 if a<1.5 else -.05,sin(a),cos(a))); p=ch+V(-.05,-.22,.1)+nrm(V(0,sin(a*.75-.25),cos(a*.75-.25)))*.36; hr=kol(S,'R',p+d*.12,(-1,-.7,-.2)); hl=kol(S,'L',p-d*.2,(1,-.7,-.2)); S['sil']=bak(hr,d,(1,0,0))
+    if tp=='isc' and sal: S=poz('Idle_Loop',0); u=float(kf(t,(0,0),(.45,1),(.62,0),(1,0))); R=rx(.3-.22*u); [S.update({k:piv(R,at(S,'hips',V(0,1,0)))@S[k]}) for k in('sp1','sp2','sp3','nk')]; S['hd']=piv(rx(.25),at(S,'nk',BP['hd']))@S['hd']; S['hd'][:3,3]+=at(S,'nk',BP['hd'])-at(S,'hd',BP['hd']); kol(S,'L',V(.2,.98,.42),(.9,-.8,-.2)); a_=1.9*u-.1; hz_=bak((0,0,0),V(.05,sin(a_),cos(a_)))[:3,:3]; kol(S,'R',V(-.24,1.0+.62*u,.42-.2*u),(-1,-.5,-.4),el=hz_)
     pelerin(S,t,C[1],1 if not yur else 2); return S
 KL={'dur':(2.5,1),'yur':(1.2,1),'kos':(.8,1),'haz':(1.67,1),'sal':(1.35,0),'vur':(.35,0),'ol':(1.7,0)}
 def yurur(tr,tp):
     Z=Ask(None,.008)
     for k in OR: Z.bone(k,None,BP[k])
     for k in('sil','kal','yay','kir','ok','p1','p2'): Z.bone(k,None,(0,0,0))
-    govde(Z,tr,tp); v,f=Z.mesh(.024,3000 if tp=='eli' else 2700); Z.skin(v,f); basl(Z,tr,tp); ayrinti(Z,tr,tp); silah(Z,tr,tp)
-    if tp=='eli' or tr==2 or (tr==0 and tp=='arc'): pel(Z,tr,tp,.95 if tp=='eli' else .75)
+    govde(Z,tr,tp); v,f=Z.mesh(.024,3000 if tp=='eli' else 2000 if tp in('koy','kad','isc') else 2700); Z.skin(v,f); basl(Z,tr,tp); ayrinti(Z,tr,tp); silah(Z,tr,tp)
+    if tp=='eli' or (tr==2 and tp not in('koy','kad','isc')) or (tr==0 and tp=='arc'): pel(Z,tr,tp,.95 if tp=='eli' else .75)
+    if tp in('koy','kad','isc'): return bit(Z,{'dur':(2.5,1),'yur':(1.2,1),**({'sal':(1.1,1)} if tp=='isc' else {})},lambda cl,t:kare(tr,tp,cl,t))
     return bit(Z,KL,lambda cl,t:kare(tr,tp,cl,t))
 def bit(Z,K,fn,fps=15):
     us=set(); [us.update(np.unique(r[6][r[7]>1e-3])) for r in Z.R]; us=sorted(us); mp={b:i for i,b in enumerate(us)}; R=[]
