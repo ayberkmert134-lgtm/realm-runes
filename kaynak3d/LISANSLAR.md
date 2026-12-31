@@ -8,3 +8,5 @@
 - Kahramanlar (k*.bin): Quaternius, Universal Base Characters ve Modular Character Outfits - Fantasy (Standard) — CC0 1.0; zırh, silah ve boyama bu oyun için
 - Eşya vitrini (e*.bin): Quaternius, Ultimate RPG Items Pack — CC0 1.0; kalkan, miğfer ve atlar bu oyun için üretildi
 - Yaban domuzu, kurt, ayı (h*.bin): bu oyun için üretildi (yontu/hayvan.py)
+- Harita arazisi dokuları (arazi.webp): Poly Haven (aerial_grass_rock, rocky_terrain_02, forest_leaves_02, aerial_rocks_02, rock_boulder_dry, sand_03, sandstone_cracks, rock_face, snow_01, snow_02, river_small_rocks, brown_mud_dry) ve ambientCG (Ground037, Grass004) — CC0 1.0; hazır paket: ZyFou/ProceduralTerrains
+- Dağ aşındırma yöntemi: fikir dandrino/terrain-erosion-3-ways (MIT, © 2018 Daniel Andrino); kademeli arazi fikri felixpalmer/lod-terrain (MIT, © 2014 Felix Palmer). Kod bu oyun için yeniden yazıldı
