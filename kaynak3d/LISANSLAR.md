@@ -1,0 +1,3 @@
+- İnsan iskeleti ve hareketleri: Quaternius, Universal Animation Library (Standard) — CC0 1.0
+- Taş modeli: Sereda (@delete5020), Sketchfab — Free Standard; ham dosyası bu depoda yoktur, yalnız oyunun içinde kullanılır
+- Asker, at, deve, canavar modelleri ve dokuları: bu oyun için üretildi (yontu/)
