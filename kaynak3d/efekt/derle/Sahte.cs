@@ -1,0 +1,1 @@
+namespace IronPython { namespace Runtime { namespace Operations { class S{} } class S{} } namespace Modules { class S{} } namespace Compiler { class S{} } } namespace Microsoft.Scripting { namespace Runtime { class S{} } namespace Utils { class S{} } class S{} }

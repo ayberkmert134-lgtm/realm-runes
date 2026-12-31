@@ -23,4 +23,4 @@ P
 echo "oyun3d $V"
 
 Y=/home/claude/k3/yayin; mkdir -p $Y; rsync -a --delete /home/claude/on/out/ $Y/ 2>/dev/null || { rm -rf $Y; cp -r /home/claude/on/out $Y; }
-cp out/en/savas3.js $Y/en/ 2>/dev/null; cp out/savas3.js out/oyun3d.* out/*.webp out/*.bin out/*.mp3 $Y/; ls $Y | wc -l
+cp out/en/savas3.js $Y/en/ 2>/dev/null; cp out/savas3.js out/oyun3d.* out/*.webp out/*.bin out/*.mp3 $Y/; cp -r out/efk out/jolt $Y/; ls $Y | wc -l

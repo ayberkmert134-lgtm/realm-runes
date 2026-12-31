@@ -12,3 +12,6 @@
 - Dağ aşındırma yöntemi: fikir dandrino/terrain-erosion-3-ways (MIT, © 2018 Daniel Andrino); kademeli arazi fikri felixpalmer/lod-terrain (MIT, © 2014 Felix Palmer). Kod bu oyun için yeniden yazıldı
 - Gerçekçi kahramanlar (g0m…g2f): MakeHuman ekibi ve topluluğu (gövde, deri, saç, sakal, kaş, göz; gömlek/pantolon/çizme/sakal: rehmanpolanski, saç: cortu, faydaen, boynuz: culturalibre, yün pantolon: toigo) — CC0 1.0. Hazır paket ve giydirme kodu: ffunch/vrm-avatar-maker (MIT, kahraman/mh/LICENSE)
 - Kahramana takılan kalkan (gs2, kite_shield) ve balta (gb0, wooden_axe): Poly Haven — CC0 1.0. Öteki kılıç, balta, yay, kalkan, miğfer, zırh, çizme ve tılsımlar bu oyun için üretildi (yontu/esya3.py)
+- Savaş efektleri (efk/): Effekseer 1.70e oynatıcısı (MIT, efk/LICENSE) ve paketle gelen örnek efektler (NextSoft01, AndrewFM01; Effekseer readme: örnekler Effekseer ile kullanıldığı sürece oyunlarda serbestçe kullanılabilir). Efektler efekt/derle ile çevrildi
+- Yıkılan sur taşları (jolt/): Jolt Physics, jolt-physics 1.1.2 (MIT, jolt/LICENSE)
+- Üç boyutlu çizici: three.js (MIT)
