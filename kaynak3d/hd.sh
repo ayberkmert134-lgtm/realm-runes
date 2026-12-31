@@ -18,3 +18,5 @@ if [ "$1" = s ]; then $B/bin/ktx create --format R8G8B8A8_UNORM --assign-tf line
 [ "$1" = h ] && yap R8G8B8A8_SRGB "--assign-tf srgb" hayvan hayvan 150 && yap R8G8B8_UNORM "--assign-tf linear" hayvann hayvann 160
 # askerler ve halk (yontu/asker3.py doku)
 [ "$1" = w ] && yap R8G8B8A8_UNORM "--assign-tf linear" asker asker 170 && yap R8G8B8_UNORM "--assign-tf linear" askern askern 150
+# harita yapıları (hy/doku.py)
+[ "$1" = q ] && yap R8G8B8_SRGB "--assign-tf srgb" hy hy 105 && yap R8G8B8A8_UNORM "--assign-tf linear" hyn hyn 85

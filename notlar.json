@@ -1,5 +1,30 @@
 [
  {
+  "no": 10,
+  "t": "2027-01-01",
+  "ad": "Haritadaki yapılar yenilendi",
+  "ad_en": "Map buildings rebuilt",
+  "uc": 1,
+  "y": [
+   "Köyler, kamplar, hisarlar, kaleler, oduncu, kil ocağı, maden, çiftlik ve kutsal taşlar gerçek taş, ahşap ve kiremit yüzeylerle baştan yapıldı",
+   "Yapılar canlandı: çalışan işçiler, nöbetçiler, dönen değirmen ve su çarkı, rayda giden maden vagonu, yanan ateşler, tüten bacalar",
+   "Geceleri pencereler, meşaleler ve ocaklar çevreyi aydınlatıyor",
+   "Kutsal taşlarda parlayan rünler, havada dönen taş ve ışık huzmesi"
+  ],
+  "y_en": [
+   "Villages, camps, forts, castles, lumber camps, clay pits, mines, farms and sacred stones were rebuilt with real stone, wood and tile surfaces",
+   "Buildings came alive: workers, guards, a turning windmill and water wheel, a mine cart on rails, fires and chimney smoke",
+   "At night windows, torches and kilns light up their surroundings",
+   "Sacred stones now have glowing runes, a floating stone and a beam of light"
+  ],
+  "d": [
+   "Karlı bölgelerde çatılara kar yağıyor, bayraklar ve ekinler rüzgârda dalgalanıyor"
+  ],
+  "d_en": [
+   "Roofs gather snow in snowy lands; flags and crops sway in the wind"
+  ]
+ },
+ {
   "no": 9,
   "t": "2027-01-01",
   "ad": "Harita dokunma düzeltmesi",
