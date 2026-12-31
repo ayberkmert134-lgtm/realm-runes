@@ -1,5 +1,25 @@
 [
  {
+  "no": 12,
+  "t": "2027-01-01",
+  "ad": "Canlı ordular",
+  "ad_en": "Living armies",
+  "y": [
+   "Yoldaki orduna haritada dokun: kimlerin gittiğini, nereye vardığını ve kalan süreyi gör",
+   "Ordunu yoldayken başka bir hedefe çevir; kaldığı yerden yeni hedefe yürür",
+   "Fikrini değiştirirsen orduyu yarı yoldan geri çağır",
+   "3D sayfada ordunun üzerine basıp hedefe sürüklemen yeter"
+  ],
+  "y_en": [
+   "Tap your army on the map to see who is marching, where to and how long is left",
+   "Send a marching army to another target; it continues from where it stands",
+   "Changed your mind? Call the army back halfway",
+   "On the 3D page just press your army and drag it to a target"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 11,
   "t": "2027-01-01",
   "ad": "Atlar, develer ve canavarlar",

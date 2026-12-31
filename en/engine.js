@@ -179,7 +179,9 @@ const id = (x, y) => x + '_' + y, xy = k => k.split('_').map(Number);
 function hash(x, y, s) { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; h = Math.imul(h, 2246822519); h ^= h >>> 13; return (h >>> 0) / 4294967296; }
 function smooth(x, y, s, f) { x /= f; y /= f; const a = Math.floor(x), b = Math.floor(y), u = x - a, w = y - b, k = t => t * t * (3 - 2 * t); const l = (p, q, t) => p + (q - p) * k(t); return l(l(hash(a, b, s), hash(a + 1, b, s), u), l(hash(a, b + 1, s), hash(a + 1, b + 1, s), u), w); }
 const cube = (x, y) => { const q = x - (y - (y & 1)) / 2; return [q, y]; };
-const dist = (a, b) => { const [q, r] = cube(...xy(a)), [s, t] = cube(...xy(b)); return (Math.abs(q - s) + Math.abs(r - t) + Math.abs(q + r - s - t)) / 2; };
+/* yer: 'x_y' altıgeni ya da yoldaki ordunun ara noktası [q, r] */
+const kub = k => Array.isArray(k) ? k : cube(...xy(k));
+const dist = (a, b) => { const [q, r] = kub(a), [s, t] = kub(b); return (Math.abs(q - s) + Math.abs(r - t) + Math.abs(q + r - s - t)) / 2; };
 const inW = (x, y) => Math.abs(x) <= RAD && Math.abs(y) <= RAD;
 const tcache = {};
 function tile(x, y, seed) {
@@ -214,6 +216,8 @@ function newVillage(o, tr, k, n, now, first) {
 /* ---- sefer ---- */
 const speed = (tr, u, x) => { let s = 99; u.forEach((n, i) => { if (n > 0) s = Math.min(s, U[tr][i].sp); }); return s * tx({ tx: x }, 'sp'); };
 const travel = (a, b, sp) => Math.max(8, dist(a, b) * 210 / sp) * 1e3;
+/* yoldaki ordunun t anındaki yeri */
+const where = (m, t) => { const [q, r] = kub(m.a || m.from), [s, u] = kub(m.to), f = Math.max(0, Math.min(1, (t - m.dep) / Math.max(1, m.arr - m.dep))), y = x => Math.round(x * 1000) / 1000; return [y(q + (s - q) * f), y(r + (u - r) * f)]; };
 const carry = (tr, u, x) => Math.round(u.reduce((s, n, i) => s + n * U[tr][i].ca, 0) * (tr === 0 ? 1.2 : 1) * tx({ tx: x }, 'ca'));
 const merchants = v => lv(v, 'market'), mcap = v => 750 * (v.tr === 1 ? 2 : 1), mspeed = tr => tr === 1 ? 24 : 13;
 const upm = (up, i) => 1 + ((up && up[i]) || 0) * .025;
@@ -288,6 +292,6 @@ const QUESTS = [
   { n: "A new age", d: "Unlock the Age of Plenty, War or Castles.", g: 'tech', r: [9000, 9000, 9000, 7000, 100], c: () => { const l = root.G && root.G.techs && root.G.techs(); return !!l && root.E.tech.T.some((t, i) => t.age && l[i] > 0); } }
 ];
 const allyLv = xp => Math.min(10, Math.floor(Math.sqrt((xp || 0) / 6000)));
-const E = { RES, H, TRIBES, U, UK, WHERE, B, FIELDS, OAS, RAD, QUESTS, QMAX, qmax, isF, fname, slotName, maxLv, cost, lv, btime, prod1, cap, caps, goldCap, hide, zero, sum, upkeep, rates, pop, advance, target, lane, reqs, can, pay, build, cancel, rush, goldFor, ttime, known, train, upCost, upTime, upgrade, rsCost, rsTime, research, id, xy, hash, smooth, dist, inW, tile, wild, newVillage, speed, travel, carry, merchants, mcap, mspeed, expSlots, ozSlots, power, defense, battle, scout, raidParty, allyLv };
+const E = { RES, H, TRIBES, U, UK, WHERE, B, FIELDS, OAS, RAD, QUESTS, QMAX, qmax, isF, fname, slotName, maxLv, cost, lv, btime, prod1, cap, caps, goldCap, hide, zero, sum, upkeep, rates, pop, advance, target, lane, reqs, can, pay, build, cancel, rush, goldFor, ttime, known, train, upCost, upTime, upgrade, rsCost, rsTime, research, id, xy, hash, smooth, dist, inW, tile, wild, newVillage, speed, travel, carry, merchants, mcap, mspeed, where, expSlots, ozSlots, power, defense, battle, scout, raidParty, allyLv };
 root.E = E; if (typeof module !== 'undefined') module.exports = E;
 })(typeof window !== 'undefined' ? window : globalThis);

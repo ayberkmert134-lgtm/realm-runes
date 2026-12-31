@@ -62,6 +62,20 @@ G.send = function (from, to, k, u, o) {
   const t = now(), m = { k, o: G.uid, from, to, u: u.slice(), up: v.up.slice(), tr: v.tr, tx: G.techFx(), dep: t, arr: t + E.travel(from, to, E.speed(v.tr, u, G.techFx())) }; if (o.tg) m.tg = o.tg; if (o.fast && tv && tv.o === 'npc') m.arr = Math.min(m.arr, t + 20e3); if (o.h && 'atk raid boss'.includes(k)) { if (G.heroSt() !== 'home' || G.heroHome() !== from) { note('Kahraman şu an bu köyde değil', 'bad'); return false; } if (E.hero.hp(G.hero()) < 10) { note('Kahraman çok yaralı, biraz dinlensin', 'bad'); return false; } m.h = E.hero.snap(G.hero()); m.arr = t + (m.arr - t) / (1 + m.h.sp / 100); G.heroSend(); }
   return G.act(from, x => { for (let i = 0; i < 9; i++) if ((x.u[i] || 0) < u[i]) return 'Bu kadar askerin yok'; u.forEach((n, i) => x.u[i] -= n); }, async () => { await S.set('moves/' + rid(), m); if (foe && k !== 'sup' && G.P[G.uid].prot > t) await S.update('players/' + G.uid, { prot: 0 }); });
 };
+/* yoldaki orduya emir: 'ret' geri çağırır, ötekiler yeni hedefe çevirir. Yalnız sunucuda çalışır; ordu bulunduğu yerden devam eder */
+G.march = async (i, to, k, tg) => {
+  const no = t => { note(t, 'bad'); return false; }, t = now(), m = G.M[i]; if (!m || m.o !== G.uid) return no('Bu ordu artık yolda değil'); if (m.arr <= t + 1500) return no('Ordu hedefine vardı');
+  const ret = m.k === 'ret'; if (!ret && !['atk', 'raid', 'sco', 'sup', 'set', 'boss'].includes(m.k)) return no('Kervanlar yönlendirilemez');
+  if (t - m.dep < 4000) return no('Ordu yeni yola çıktı, birkaç saniye bekle'); if ((m.yn || 0) >= 20) return no('Bu ordu çok yönlendirildi, artık yolunu değiştiremez');
+  const a = E.where(m, t), sp = E.speed(m.tr, m.u, m.tx), hz = 1 + (m.h ? m.h.sp : 0) / 100, home = ret ? m.to : m.from, git = x => t + E.travel(a, x, sp) / hz, ortak = { o: m.o, u: m.u, up: m.up, tr: m.tr, ...(m.tx ? { tx: m.tx } : {}), a, pi: i, yn: (m.yn || 0) + 1, dep: t }, koy = async d => { await S.set('moves/' + rid(), d); await S.del('moves/' + i); return true; };
+  if (k === 'ret') { if (ret) return no('Ordu zaten dönüyor'); return koy({ k: 'ret', from: m.to, to: home, ...ortak, r: [0, 0, 0, 0, 0], arr: git(home), ...(m.h ? { h: m.h } : {}) }); }
+  if (ret && (E.sum(m.r || []) || m.h && m.h.ev)) return no('Ganimet taşıyan ordu önce eve dönmeli'); if (m.k === 'set') return no('Göçmenler yalnız geri çağrılabilir'); if (!to || to === home) return no('Eve dönmesi için geri çağır'); if (to === m.to && k === m.k) return no('Ordu zaten oraya gidiyor');
+  const oth = m.u.some((n, j) => n && j !== 4); if (k === 'sco' && oth) return no('Casusluğa yalnız gözcüler gider'); if (k === 'boss' && m.u.some((n, j) => n && (j === 4 || j > 6))) return no('Gözcü, şef ve göçmen canavara gidemez'); if ((k === 'atk' || k === 'raid') && !oth) return no('Gözcüler tek başına savaşamaz');
+  const tv = G.at(to); if (k === 'boss') { if (!G.bossAt(to)) return no('Canavar artık orada değil'); } else if (!tv) return no('Orada köy yok'); if (k === 'sup' && (tv.o === 'npc' || tv.kind === 'oasis' && tv.o !== m.o)) return no('Buraya destek gönderilemez'); if (k !== 'sup' && k !== 'boss' && tv.o === m.o) return no('Kendi köyüne saldıramazsın');
+  const foe = tv && tv.o !== 'npc' && tv.o !== m.o; if (foe && k !== 'sup') { const p = G.P[tv.o]; if (p && p.prot > t) return no(G.pname(tv.o) + ' hâlâ başlangıç koruması altında'); if (G.rel(tv.o) === 'ally') return no('Klan arkadaşına saldıramazsın'); }
+  /* oyuncu köyüne dönen ordu en az yarım dakika önceden görünür */
+  await koy({ k, from: home, to, ...ortak, arr: Math.max(git(to), foe && k !== 'sup' ? t + 30e3 : 0), ...(tg && k === 'atk' ? { tg } : {}), ...(m.h ? { h: m.h } : {}) }); if (foe && k !== 'sup' && G.P[G.uid].prot > t) await S.update('players/' + G.uid, { prot: 0 }); if (k === 'atk' || k === 'raid') G.raided(); return true;
+};
 /* yönetimin birbirine kapattığı iki hesap takas yapamaz */
 const kapali = o => { if (!((G.P[G.uid] || {}).tkx || []).includes(o)) return false; note('Bu oyuncuyla takasın kapatıldı', 'bad'); return true; };
 G.trade = function (from, to, r) {
