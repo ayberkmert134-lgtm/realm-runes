@@ -1,16 +1,18 @@
 /* Realm & Runes — canlı oyunun 3 boyutlu görünümü: kurallar, sunucu ve menüler aynı; köy ve harita buradan çizilir */
 import { mount, yukle, VER, SLOT, U } from './koy.js';
 import { dunya, hx, hz, W, HH } from './dunya.js';
+import { savas } from './savas.js';
+import { vitrin } from './vitrin.js';
 import { Ses } from './ses.js';
 const E = window.E, G = window.G, VV = window.VillageView, MV = window.MapView, AN = window.Anim, GL = window.MapGL, O = { vi: VV.init, mi: MV.init, gi: GL.init }, q = AN.gs === 'd' || AN.q > 1 ? 0 : 1;
 const g3 = Object.assign(document.createElement('canvas'), { id: 'g3', className: 'sc' }), app = document.getElementById('app'), $ = i => document.getElementById(i); app.insertBefore(g3, app.firstChild);
-const st = document.createElement('style'); st.textContent = '#g3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:#8fb0bf}#cv,#cm,#cgl,#cmg{pointer-events:none!important}#cgl,#cmg,#lt{display:none!important}#yuk3{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#22313a;color:#ffe9b8;font:700 22px/1.3 Grenze,Georgia,serif;text-align:center;transition:opacity .6s}#yuk3.g{opacity:0;pointer-events:none}#yuk3 i{display:block;width:44px;height:44px;margin:0 auto 14px;border-radius:50%;border:4px solid #ffe9b833;border-top-color:#ffd257;animation:yk3 1s linear infinite}@keyframes yk3{to{transform:rotate(1turn)}}'; document.head.append(st);
+const st = document.createElement('style'); st.textContent = '#g3{position:absolute;inset:0;width:100%;height:100%;touch-action:none;background:#8fb0bf}#cv,#cm,#cgl,#cmg{pointer-events:none!important}#cgl,#cmg,#lt{display:none!important}#yuk3{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:#22313a;color:#ffe9b8;font:700 22px/1.3 Grenze,Georgia,serif;text-align:center;transition:opacity .6s}#yuk3.g{opacity:0;pointer-events:none}#yuk3 i{display:block;width:44px;height:44px;margin:0 auto 14px;border-radius:50%;border:4px solid #ffe9b833;border-top-color:#ffd257;animation:yk3 1s linear infinite}#bt .bf.bek3::after{content:"";position:absolute;inset:0;z-index:5;background:#22313a url(art/logo.webp) 50% 42%/62% no-repeat}canvas.an3{display:block;touch-action:pan-y}#bt #g3{pointer-events:none}@keyframes yk3{to{transform:rotate(1turn)}}'; document.head.append(st);
 let olur = true; try { const t = document.createElement('canvas').getContext('webgl2'); if (!t) olur = false; else { const x = t.getExtension('WEBGL_lose_context'); x && x.loseContext(); } } catch (e) { olur = false; }
 const X = window.R3 = { K: null, D: null, hata: null, q, ek: [], canvas: g3, VER };
 const yk = olur ? yukle('', q) : Promise.reject(new Error('webgl2 yok')); yk.catch(e => { X.hata = e; console.warn('3D açılamadı', e); });
 if (olur) {
   GL.init = () => { GL.ok = false; };
-  const kap = document.createElement('div'); kap.id = 'yuk3'; kap.innerHTML = '<div><i></i>Dünya kuruluyor…</div>'; const kapat = () => { kap.classList.add('g'); setTimeout(() => kap.remove(), 700); };
+  const kap = document.createElement('div'); kap.id = 'yuk3'; kap.innerHTML = '<div><i></i>' + (window.RR_D === 'en' ? 'Building the world…' : 'Dünya kuruluyor…') + '</div>'; const kapat = () => { kap.classList.add('g'); setTimeout(() => kap.remove(), 700); };
   const fit = c => { const d = AN.dpr([2.5, 1.5, 2][AN.q] || 2), w = c.clientWidth, h = c.clientHeight, a = Math.round(w * d), b = Math.round(h * d); if (c.width !== a || c.height !== b) { c.width = a; c.height = b; } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return [w, h, g]; };
   const v = () => G.V[G.cur], lv = k => { const w = v(); return w ? E.lv(w, k) || 0 : 0; }, gece = () => { const n = window.Day.now().n; return n; };
   /* cihaz yavaşsa çözünürlük kendiliğinden iner, menüler etkilenmez */
@@ -53,5 +55,12 @@ if (olur) {
     const B = G.boss && G.boss(), bo = D.bosss(); if (B && bo && !B.dead) { const p = D.scr(bo.x, bo.y + 9.4, bo.z); if (p[2] < 1) L.push([1e4, () => { const bw = 84 * s, n = window.E.boss.N[B.ty].n; levha(g, n, p[0], p[1], 'boss', 14 * s); g.fillStyle = '#1c0f08d9'; g.fillRect(p[0] - bw / 2 - 2, p[1] + 13 * s, bw + 4, 8 * s); g.fillStyle = '#d8432f'; g.fillRect(p[0] - bw / 2, p[1] + 14.5 * s, bw * Math.max(0, B.hp / B.mx), 5 * s); }]); }
     const N = Date.now(); for (const o of D.MV.values()) { if (o.px == null) continue; const p = D.scr(o.px, D.zem(o.px, o.pz) + 3.6, o.pz); if (p[2] > 1 || p[0] < -20 || p[0] > w + 20 || p[1] < 40 || p[1] > h) continue; const m = o.m, dus = !o.me && G.rel(m.o) !== 'ally'; L.push([2e4, () => yazi(g, (dus ? '⚔ ' : '') + sure(m.arr - N), p[0], p[1], 13 * s, dus ? '#ff9a86' : m.k === 'ret' ? '#ffe59a' : m.k === 'trd' ? '#c6f0a6' : '#ffffff')]); }
     L.sort((a, b) => a[0] - b[0]).forEach(e => e[1]()); };
+  /* ---- savaş ---- */
+  let sp = null; const sv = () => sp ||= savas(X.K, { E, q, v: VER }).then(s => { X.SV = s; }).catch(e => { console.error(e); X.hata = e; });
+  X.savasAc = async (B, kapEl, cv2) => { if (!X.K) return false; await sv(); if (!X.SV) return false; await Promise.race([X.SV.yukle(B), new Promise(r => setTimeout(r, 6000))]); return true; };
+  X.savasGir = (kapEl, cv2) => { if (X.D && X.acik === 'map') X.D.goster(0); X.acik = 'savas'; X.SV.ac(kapEl, cv2); }; X.savasCik = () => { X.SV && X.SV.kapa(app); X.acik = null; };
+  /* ---- menü sahneleri: hareketli tuvaller 3 boyutlu çizilir, model yoksa oyunun kendi çizimi kalır ---- */
+  const dom0 = AN.dom; let vp = null; AN.dom = ts => { const L = [], A = document.querySelectorAll('canvas.an, canvas.an3, #bsc'); if (X.K && A.length && !vp) vp = vitrin(X.K, { q, v: VER }).then(s => { X.VT = s; }).catch(e => { console.error(e); X.hata = e; }); if (X.VT) { const vh = innerHeight; for (const c of A) { const o = c.id === 'bsc' ? { t: 'x', ty: +c.dataset.ty, olu: c.dataset.dead === '1' } : X.VT.coz(c.dataset.an || '', c); if (!o) continue; if (c.classList.contains('an')) c.classList.replace('an', 'an3'); const r = c.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > vh) continue; L.push({ c, o }); } if (L.length) { const b = L.filter(e => e.c.dataset.big || e.o.t === 'x'), k = L.filter(e => !b.includes(e)); sira = (sira + 1) % Math.max(1, k.length); X.VT.kare([...b, ...k.slice(sira, sira + 2)], performance.now()); } } dom0(ts); }; let sira = 0;
+  const bk = () => { if (window.BossUI && !BossUI._3) { const f = BossUI.frame; BossUI._3 = 1; BossUI.frame = ts => { if (!X.VT) f(ts); }; } }; setTimeout(bk, 0); addEventListener('load', bk);
 }
 export { Ses };

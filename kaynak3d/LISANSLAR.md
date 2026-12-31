@@ -5,3 +5,6 @@
 - Ağaç, çalı, çiçek, ot, kaya (doga.bin, doga.webp, agac.webp): Quaternius, Stylized Nature MegaKit (Standard) ve Ultimate Stylized Nature Pack — CC0 1.0
 - Zemin ve bina altı döşemeleri (zemin.webp, doku.webp): Poly Haven (leafy_grass, forrest_ground_01/03, rocky_trail, cobblestone_color, cobblestone_floor_04/08, brown_mud_leaves_01, rock_boulder_dry, rock_tile_floor, grey_stone_path, patterned_terracotta_tiling, patio_tiles, brown_floor_tiles, monastery_stone_floor, grassy_cobblestone, stone_pathway) ve ambientCG (Grass004, Ground080, Ground097, Rock051, Snow008A, Snow010A) — CC0 1.0
 - Asker ve köylü gövdeleri, yüzleri, saçları, giysileri: Quaternius, Universal Base Characters (Standard) ve Modular Character Outfits - Fantasy (Standard) — CC0 1.0. Silah, miğfer, kalkan, at, deve ve boyama bu oyun için üretildi (yontu/asker2.py)
+- Kahramanlar (k*.bin): Quaternius, Universal Base Characters ve Modular Character Outfits - Fantasy (Standard) — CC0 1.0; zırh, silah ve boyama bu oyun için
+- Eşya vitrini (e*.bin): Quaternius, Ultimate RPG Items Pack — CC0 1.0; kalkan, miğfer ve atlar bu oyun için üretildi
+- Yaban domuzu, kurt, ayı (h*.bin): bu oyun için üretildi (yontu/hayvan.py)
