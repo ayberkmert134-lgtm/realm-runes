@@ -1,5 +1,20 @@
 [
  {
+  "no": 5,
+  "t": "2027-01-01",
+  "uc": 1,
+  "ad": "Sandık düzeltmesi",
+  "ad_en": "Chest fix",
+  "y": [],
+  "y_en": [],
+  "d": [
+   "Sandık yüklenirken ekrana dokununca çıkan hata giderildi"
+  ],
+  "d_en": [
+   "Fixed an error when tapping the screen while a chest is loading"
+  ]
+ },
+ {
   "no": 4,
   "t": "2027-01-01",
   "uc": 1,
