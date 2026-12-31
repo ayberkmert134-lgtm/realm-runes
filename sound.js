@@ -118,5 +118,5 @@ let mt = 0, st = 0, mel = 7, phr = [], rest = 0, dr; function music(t) {
   }
 }
 X.battle = b => { bt = b; mt = 0; st = 0; if (!b) nx = 0; }; X.setVol = (k, v) => { X.v[k] = v; set('v' + k, v); vol(); }; X.mute = m => { X.on = !m; vol(); };
-const wake = () => { try { init(); if (c && c.state !== 'running') c.resume(); } catch (e) {} }; root.addEventListener('pointerdown', wake, { capture: true }); document.addEventListener('visibilitychange', () => { if (!c) return; document.hidden ? c.suspend() : c.resume(); }); X.ctx = () => c; X.out = () => out; X.baked = () => Object.keys(B).length;
+const wake = () => { try { init(); if (c && c.state !== 'running') { const p = c.resume(); p && p.catch && p.catch(() => {}); } } catch (e) {} }; root.addEventListener('pointerdown', wake, { capture: true }); document.addEventListener('visibilitychange', () => { if (!c) return; const p = document.hidden ? c.suspend() : c.resume(); p && p.catch && p.catch(() => {}); }); X.ctx = () => c; X.out = () => out; X.baked = () => Object.keys(B).length;
 })(typeof window !== 'undefined' ? window : globalThis);

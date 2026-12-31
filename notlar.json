@@ -1,0 +1,17 @@
+[
+ {"no": 3, "t": "2026-12-31", "uc": 1, "ad": "Canlı köy ve gerçekçi savaş", "ad_en": "Living village and realistic battles",
+  "y": ["Hava değişiyor: yağmur, fırtına, sis, gün doğumu ve gün batımı", "Köylüler yük taşıyor, tarlada çalışıyor; yükselttiğin bina vinçle yavaş yavaş yükseliyor", "Savaşlarda ok yağmuru, kıvılcımlar, zafer sancağı ve ganimet arabaları", "Gerçekçi sandıklar ve yeni açılma animasyonu", "Su, dalga ve kıyı köpüğü yenilendi", "Kahramanın taktığı eşyalar üstünde görünüyor, nadir eşyalar ışık saçıyor", "Haritada yağmalanan köy bir süre yanıyor"],
+  "y_en": ["Changing weather: rain, storms, fog, sunrise and sunset", "Villagers carry goods and work the fields; upgraded buildings rise slowly with a crane", "Arrow volleys, sparks, a victory banner and loot carts in battles", "Realistic chests with a new opening animation", "New water, waves and shore foam", "Equipped items show on your hero, and rare items glow", "Raided villages burn for a while on the map"],
+  "d": ["Sefer yolundaki oklar artık doğru yönü gösteriyor", "Köyde ve haritadaki kasma azaltıldı", "Yavaş internette ayrıntılı görüntülerin yarıda kesilmesi önlendi", "Ses dosyası yarım inerse yeniden indiriliyor"],
+  "d_en": ["March arrows now point the right way", "Less stutter in the village and on the map", "Detailed graphics are no longer cut off on slow connections", "The sound file is downloaded again if it arrives incomplete"]},
+ {"no": 2, "t": "2026-12-31", "ad": "Yenilikler ekranı", "ad_en": "Release notes",
+  "y": ["Yenilikler ekranı: her güncellemede neyin eklendiğini ve düzeldiğini Ayarlar'dan görebilirsin"],
+  "y_en": ["Release notes: see what was added and fixed in every update, under Settings"],
+  "d": ["Telefon ses aygıtını açamadığında oluşan hata giderildi"],
+  "d_en": ["Fixed an error that appeared when the phone could not start its audio device"]},
+ {"no": 1, "t": "2026-12-31", "ad": "Yeni eşyalar ve İngilizce", "ad_en": "New items and English",
+  "y": ["10 yeni eşya takımı, 30 yadigâr ve 10 iksir", "18 yeni klan simgesi", "İngilizce dil seçeneği", "Grafik kalitesi ayarı"],
+  "y_en": ["10 new item sets, 30 relics and 10 potions", "18 new clan emblems", "English language option", "Graphics quality setting"],
+  "d": ["Klan savaşı teklifi gönderilirken çıkan hata", "Bazı telefonlarda taşan yazılar", "Profil penceresindeki halk simgesi"],
+  "d_en": ["Error when sending a clan war offer", "Text overflowing on some phones", "Tribe icon in the profile window"]}
+]
