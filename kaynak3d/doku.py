@@ -147,6 +147,13 @@ def save(names,cols,n,f):
     rows=-(-len(names)//cols); A=np.zeros((rows*n,cols*n,3))
     for i,k in enumerate(names): A[(i//cols)*n:(i//cols+1)*n,(i%cols)*n:(i%cols+1)*n]=L[k][::-1] # v yukarı
     im=Image.fromarray((A*255+.5).astype('u1')); im.save(f+'.webp',quality=80,method=6); im.save('/tmp/'+f.split('/')[-1]+'.png'); return [[round(float(v),4) for v in lin(L[k]).mean((0,1))] for k in names]
-small(); S=['duz','ahsap','kalas','arduvaz','padavra','saz','yosun','tas','kumtasi','siva','turkuaz','toprakis','altin','demir','kumas','kabuk','yaprak','kaya','igne','duz']
+# binaların zeminleri: kullanıcının görselindeki eşkenar yüzler kareye açılır
+def zemin(src):
+    im=Image.open(src).convert('RGB'); A=np.asarray(im).astype(float)/255; k=im.width/2576; cx=[297,793,1288,1783,2279]; ty=[128,578,1032]; ad={(0,0):'z0a',(0,1):'z0b',(0,2):'z0c',(0,3):'z0d',(1,0):'z1a',(1,1):'z1b',(1,3):'z1d',(2,0):'z2a',(2,1):'z2b',(2,3):'z2d'}
+    n=512; v,u=np.mgrid[0:n,0:n]/(n-1.); i=.018; u=i+u*(1-2*i); v=i+v*(1-2*i); o=[]
+    for (r,c),nm in ad.items():
+        x=cx[c]+227*(u-v); y=ty[r]+140*(u+v)+(4*u*v); C=np.stack([nd.map_coordinates(A[...,q],[y*k,x*k],order=3) for q in range(3)],-1); C=np.clip(C+(C-nd.gaussian_filter(C,(2.2,2.2,0)))*.7,0,1); L[nm]=np.clip(C**.86*1.12,0,1); o.append(nm)
+    return o
+small(); S=['duz','ahsap','kalas','arduvaz','padavra','saz','yosun','tas','kumtasi','siva','turkuaz','toprakis','altin','demir','kumas','kabuk','yaprak','kaya','igne','duz']+zemin('kaynak/zeminler.jpg')
 groundT(); Q=['cim','toprak','doseme','arnavut','kum','uzakkaya']
-a=save(S,4,512,'out/doku'); b=save(Q,2,1024,'out/zemin'); open('dokular.js','w').write('/* doku.py üretir */\nexport const SN=%s,SM=%s,GM=%s;\n'%(json.dumps(S),json.dumps(a),json.dumps(b)))
+a=save(S,5,512,'out/doku'); b=save(Q,2,1024,'out/zemin'); open('dokular.js','w').write('/* doku.py üretir */\nexport const SN=%s,SM=%s,GM=%s;\n'%(json.dumps(S),json.dumps(a),json.dumps(b)))
