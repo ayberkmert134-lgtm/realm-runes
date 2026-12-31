@@ -4,7 +4,7 @@ import { Ses } from './ses.js';
 const lerp = (a, b, f) => a + (b - a) * f, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), sm = (a, b, v) => { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 /* yağ: yağış 0-1 · sis · bul: bulut · alt: altın saat · sim: şimşek · is: ıslaklık */
 export const HV = { yag: 0, sis: 0, bul: 0, alt: 0, sim: 0, is: 0, gun: new T.Vector3(-46, 88, 62).normalize(), surum: 0, zor: null };
-export const HU = { uIs: { value: 0 }, uYg: { value: 0 }, uBl: { value: 0 }, uGok: { value: new T.Color('#c5dfeb') } };
+export const HU = { uIs: { value: 0 }, uYg: { value: 0 }, uBl: { value: 0 }, uAl: { value: 0 }, uGok: { value: new T.Color('#c5dfeb') } };
 const DILIM = 24 * 6e4, kar = n => { let x = Math.imul(n ^ 0x5bd1e995, 0x27d4eb2d); x ^= x >>> 15; x = Math.imul(x, 0x85ebca6b); x ^= x >>> 13; return (x >>> 0) / 4294967296; };
 export function havaNe(z, h) { if (HV.zor) return HV.zor; const u = kar(Math.floor(z / DILIM)); if (h > 4.5 && h < 8.5 && u > .7 && u < .86) return 'sis'; return u < .55 ? 'acik' : u < .7 ? 'bulut' : u < .87 ? 'yagmur' : u < .92 ? 'firtina' : 'sis'; }
 const HD = { acik: [0, 0, 0], bulut: [0, .08, .55], yagmur: [.65, .3, .8], firtina: [1, .4, 1], sis: [0, 1, .5] };
@@ -17,7 +17,7 @@ export function havaAdim(dt, h, k = 0, col = 0) {
   const ad = havaNe(Date.now(), h), D = HD[ad] || HD.acik, f = ilk ? 1 : 1 - Math.exp(-dt / (HV.zor ? .6 : 9)); ilk = 0;
   HV.ad = ad; const yh = D[0] * (1 - col); HV.yag += (yh - HV.yag) * f; HV.sis += (D[1] * (1 - col * .45) - HV.sis) * f; HV.bul += (D[2] * (1 - col * .4) - HV.bul) * f; HV.is += (Math.max(HV.yag * (1 - k), 0) - HV.is) * (HV.zor ? f : 1 - Math.exp(-dt / (HV.yag > HV.is ? 5 : 40)));
   HV.alt = Math.max(sm(5.3, 6.5, h) * (1 - sm(7.2, 9, h)), sm(16.6, 18.2, h) * (1 - sm(19.4, 20.4, h))) * (1 - HV.bul * .65);
-  HU.uIs.value = HV.is; HU.uBl.value = HV.bul; HU.uYg.value = HV.yag * (1 - k);
+  HU.uIs.value = HV.is; HU.uBl.value = HV.bul; HU.uAl.value = HV.alt; HU.uYg.value = HV.yag * (1 - k);
   const [az, el] = yon(h); if (Math.abs(az - sonA[0]) + Math.abs(el - sonA[1]) > .7) { sonA = [az, el]; const a = Math.atan2(62, -46) - az * Math.PI / 180, e = el * Math.PI / 180; HV.gun.set(Math.cos(a) * Math.cos(e), Math.sin(e), Math.sin(a) * Math.cos(e)); HV.surum++; }
   /* şimşek: iki kısa parlama, gök gürültüsü biraz sonra */
   if (ad === 'firtina' && HV.yag > .5 && k < .5) { simS -= dt; if (simS < 0) { simS = 7 + Math.random() * 16; HV.simT = 0; patS = .5 + Math.random() * 1.8; } } if (HV.simT != null) { HV.simT += dt; const t = HV.simT; HV.sim = Math.max(0, 1 - t / .09) + .8 * Math.max(0, 1 - Math.abs(t - .17) / .09); if (t > .3) { HV.simT = null; HV.sim = 0; } } if (patS > 0 && (patS -= dt) <= 0) Ses.cal('gok', .55, Math.random() * 1.2 - .6);
