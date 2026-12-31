@@ -24,6 +24,20 @@ def pel(ad): # eski asker dosyasında pelerin kemiklerinin yeri
 def silah(p1):
     def f(P,m,BI,BW): b=BI[np.arange(len(BI)),BW[:,:3].argmax(1)]; return (np.isin(m,(6,9,8))&(b==14))|((b>=18)&(b<p1))
     return f
+def m44(M): r=np.zeros(M.shape[:-2]+(4,4)); r[...,:3,:]=M; r[...,3,3]=1; return r
+def binek(tr,A,cl,p2,L):
+    # gerçekçi at/deve (yontu/binek.py): binici eski atın gövdesine göre durduğu gibi yeni sırta oturur
+    Z=np.load(f'/tmp/binek/{tr}.npz'); nk=int(Z['nk']); F=np.concatenate([Z['F_'+k][:cl[k][1]+1] for k in sorted(cl,key=lambda k:cl[k][0])]); assert len(F)==len(A),(len(F),len(A)); H=m44(F.astype(float)); R=m44(A.astype(float))[:, :p2+1]; Bo=np.linalg.inv(m44(A.astype(float))[:,p2+1]); s0,s1=Z['sirt']; S=(H[:,s0]+H[:,s1])/2; u,_,v=np.linalg.svd(S[:,:3,:3]); S[:,:3,:3]=u@v
+    k0=cl['dur'][0]; q=Bo[k0]@R[k0,0]@np.array([0,.95,0,1.]); T=np.eye(4); T[:3,3]=Z['oturak']+np.array(OTUR[tr])-q[:3]; R=np.einsum('fij,jk,fkl,fblm->fbim',S,T,Bo,R)
+    hl=IX['haL']; P=np.concatenate([x.P[x.bi[:,0]==hl] for x in L]).mean(0); el=(R[k0,hl]@np.r_[P,1])[:3]; bs=int(Z['bas']); X=[R@np.eye(4),H,(R[:,hl]@np.linalg.inv(R[k0,hl]))[:,None],(H[:,bs]@np.linalg.inv(H[k0,bs]))[:,None]]; A2=np.concatenate(X,1)[:,:,:3]
+    r=Parca(); n=len(Z['P']); r.P=Z['P']; r.N=Z['N']; r.m=Z['m'].astype(int); r.C=np.clip(Z['C'],0,1); r.e=Z['e'].astype(int); r.bi=Z['bi']+p2+1; r.bw=Z['bw']; r.uv=Z['uv']; r.I=Z['I']; r.ly=np.full(n,6+tr); E=[r]; b1,b2=p2+1+nk,p2+2+nk
+    for g in Z['gem']: # dizgin
+        a=(H[k0,bs]@np.r_[g,1])[:3]; k=9; t=np.linspace(0,1,k); yn=np.sign(g[0]); C=a[None]*(1-t[:,None])+el[None]*t[:,None]; C[:,1]-=.13*np.sin(t*np.pi)**1.2; C[:,0]+=yn*.15*np.sin(t*np.pi)**.8; d=np.gradient(C,axis=0); d/=np.linalg.norm(d,axis=1,keepdims=True); y=np.cross(d,[0,1.,0]); y/=np.linalg.norm(y,axis=1,keepdims=True); up=np.cross(y,d); V=np.concatenate([[c+up[i]*.012+y[i]*.004,c+up[i]*.012-y[i]*.004,c-up[i]*.012-y[i]*.004,c-up[i]*.012+y[i]*.004] for i,c in enumerate(C)]); I=[]
+        for i in range(k-1):
+            for j in range(4): q=(j+1)%4; I+=[[i*4+j,i*4+q,(i+1)*4+q],[i*4+j,(i+1)*4+q,(i+1)*4+j]]
+        r=Parca(); r.P=V; r.N=np.concatenate([[up[i],-y[i],-up[i],y[i]] for i in range(k)]); nn=len(V); r.m=np.full(nn,10); r.C=np.tile([.16,.10,.065,1.],(nn,1)); r.e=np.zeros(nn,int); tt=np.repeat(t,4); r.bi=np.tile([b1,b2,0],(nn,1)); r.bw=np.c_[tt,1-tt,tt*0]; r.uv=np.zeros((nn,2)); r.I=np.array(I); r.ly=np.zeros(nn,int); E.append(r)
+    return A2,E
+OTUR=[[0,.07,0],[0,.10,0],[0,.07,0]]
 def yap(ad):
     tr=int(ad[0]); tp=ad[1:]; f=tp=='kad' or tp=='arc' and tr==2; g=f'{tr}'+('f' if f else 'm'); ly=GV.index(g); L=[]
     zirh={'inf':[1,1,1],'eli':[3,3,3],'cav':[2,2,2],'arc':[0,0,0]}.get(tp); mig={'inf':1,'eli':3,'cav':2,'arc':0}.get(tp); ciz={'inf':0,'eli':2,'cav':1,'arc':0}.get(tp)
@@ -41,7 +55,7 @@ def yap(ad):
         for q in L: q.bi=np.where(q.bi==23,p1,np.where(q.bi==24,p2,q.bi))
         if tp in('eli','isc'): L.append(al('u'+ad,ly=ly,sec=silah(p1)))
         if tp=='cav':
-            at=lambda P,m,BI,BW:(BI[np.arange(len(BI)),BW[:,:3].argmax(1)]>p2)|silah(p1)(P,m,BI,BW); L.append(al('u'+ad,ly=ly,sec=at))
+            L.append(al('u'+ad,ly=ly,sec=silah(p1))); A,ekl=binek(tr,A,cl,p2,L); nb=A.shape[1]; L+=ekl
     q=L[0]; q.e=np.where((q.m==13)&(q.P[:,1]>.80)&(q.e<90),128,q.e) # gömlek/tunik: kişiye ya da orduya göre boyanır
     of=np.cumsum([0]+[len(q.P) for q in L]); J=lambda k:np.concatenate([getattr(q,k) for q in L]); P,N,m,C,bi,e,bw,uv,lay=[J(k) for k in('P','N','m','C','bi','e','bw','uv','ly')]; I=np.concatenate([q.I+o for q,o in zip(L,of)])
     # görünmeyen yüzler: birkaç duruşta dışarıdan ışın
@@ -53,7 +67,7 @@ def yap(ad):
     ao=.25+.75*np.clip(ao*1.25,0,1)**.8; ao[c0]=1
     u,iv=np.unique(I,return_inverse=True); I=iv.reshape(-1,3); P,N,m,C,bi,e,bw,uv,lay,ao,W,gor,c0=[x[u] for x in(P,N,m,C,bi,e,bw,uv,lay,ao,W,gor,c0)]
     # sadeleştirme: bas ve eller daha ayrıntılı kalır
-    S=float((P.max(0)-P.min(0)).max()); lum=C[:,:3]; at=np.hstack([N*.5,uv*3.2,lum*.6,W[:,W.sum(0).argsort()[::-1][:14]]*.35]).astype('f4'); wt=np.r_[[.35]*3,[.9]*2,[.5]*3,[.35]*(at.shape[1]-8)].astype('f4'); I0=I.astype('u4').ravel(); HDF=[7500,2600,700] if tp!='cav' else [10500,3700,1400]; IA=[]
+    S=float((P.max(0)-P.min(0)).max()); lum=C[:,:3]; at=np.hstack([N*.5,uv*3.2,lum*.6,W[:,W.sum(0).argsort()[::-1][:14]]*.35]).astype('f4'); wt=np.r_[[.35]*3,[.9]*2,[.5]*3,[.35]*(at.shape[1]-8)].astype('f4'); I0=I.astype('u4').ravel(); HDF=[7500,2600,700] if tp!='cav' else [16000,5200,1800]; IA=[]
     # bağlı parçalar: her parça kendi payını alır, küçük perçin/toka uzak kademede düşer
     from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
     _,wd=np.unique(np.round(P*4000).astype(int),axis=0,return_inverse=True); wd=wd.ravel(); T=I0.reshape(-1,3); a0,b0,c1=wd[T].T; nv=wd.max()+1; _,lb=connected_components(coo_matrix((np.ones(len(T)*2),(np.r_[a0,b0],np.r_[b0,c1])),(nv,nv)),directed=False); tl=lb[a0]

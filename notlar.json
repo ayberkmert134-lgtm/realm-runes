@@ -1,5 +1,30 @@
 [
  {
+  "no": 11,
+  "t": "2027-01-01",
+  "ad": "Atlar, develer ve canavarlar",
+  "ad_en": "Horses, camels and monsters",
+  "uc": 1,
+  "y": [
+   "Atlı birlikler yenilendi: gerçekçi atlar, yeleleri, eyerleri ve zırhlarıyla doğal biçimde yürür ve dörtnala koşar",
+   "Deve Süvarisi artık hörgüçlü, kilimli gerçek bir deveye biniyor",
+   "Beş dünya canavarı yenilendi: pulların arasından sızan lav, taş çatlaklarında parlayan rünler, buz, kürk ve ıslak deri",
+   "Haritada ve vaha savaşlarında yeni boz ayılar"
+  ],
+  "y_en": [
+   "Cavalry renewed: realistic horses with manes, saddles and armour that walk and gallop naturally",
+   "Camel Riders now ride a real camel with a hump and woven rugs",
+   "All five world monsters renewed: lava glowing between scales, runes shining in stone cracks, ice, fur and wet skin",
+   "New brown bears on the map and in oasis battles"
+  ],
+  "d": [
+   "Koşan atların bacaklarında görülen bulanık uzama"
+  ],
+  "d_en": [
+   "Blurry stretching on the legs of running horses"
+  ]
+ },
+ {
   "no": 10,
   "t": "2027-01-01",
   "ad": "Haritadaki yapılar yenilendi",

@@ -20,3 +20,4 @@ if [ "$1" = s ]; then $B/bin/ktx create --format R8G8B8A8_UNORM --assign-tf line
 [ "$1" = w ] && yap R8G8B8A8_UNORM "--assign-tf linear" asker asker 170 && yap R8G8B8_UNORM "--assign-tf linear" askern askern 150
 # harita yapıları (hy/doku.py)
 [ "$1" = q ] && yap R8G8B8_SRGB "--assign-tf srgb" hy hy 105 && yap R8G8B8A8_UNORM "--assign-tf linear" hyn hyn 85
+[ "$1" = x ] && yap R8G8B8_SRGB "--assign-tf srgb" canavar canavar 120 && yap R8G8B8A8_UNORM "--assign-tf linear" canavarn canavarn 110
