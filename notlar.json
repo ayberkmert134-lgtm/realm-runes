@@ -1,5 +1,27 @@
 [
  {
+  "no": 22,
+  "t": "2027-01-01",
+  "ad": "Süren işler simgeleri",
+  "ad_en": "Work in progress icons",
+  "y": [
+   "Ekranın üstünde inşaat, üretim ve araştırma için üç simge var: halka doldukça iş ilerler, altında kalan süre yazar",
+   "Simgeler haritada da görünür; dokununca süren ve sırada bekleyen bütün işler listelenir",
+   "Boş duran simgeye dokununca doğrudan yeni iş başlatabilirsin"
+  ],
+  "y_en": [
+   "Three icons at the top track construction, production and research: the ring fills as the work advances and the time left is shown below",
+   "They stay visible on the map too; tap one to list everything running or waiting in the queue",
+   "Tap an idle icon to go straight to starting new work"
+  ],
+  "d": [
+   "Rapor düğmesindeki sayı artık rapor listesini açınca sıfırlanıyor, sürekli 9+ kalmıyor"
+  ],
+  "d_en": [
+   "The number on the Reports button now clears when you open the report list instead of staying at 9+"
+  ]
+ },
+ {
   "no": 21,
   "t": "2027-01-01",
   "ad": "Yeni butonlar",

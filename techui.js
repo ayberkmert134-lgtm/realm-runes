@@ -27,6 +27,5 @@ window.TechUI = { bind(u) {
   A.tjump = i => { const s = sh(); s.tab = KEY[T[+i].b]; s.d.tb = T[+i].b; s.d.n = +i; draw(true); };
   G.techDone = (i, l) => { const t = T[i]; toast(`${t.n}${X.max(i) > 1 ? ' ' + l : ''} tamamlandı. ${t.d}: ${X.txt(i, l)}`, 'ok', 5000); setTimeout(() => snd(t.age || t.m ? 'victory' : 'horn'), 250); const s = sh(); if (s && s.name === 'tech') draw(); };
   TechUI.dot = () => G.techReady && G.techReady(u.live()) ? '!' : '';
-  TechUI.row = () => { const q = G.techQ(); return q ? `<button class="rb" data-a="open:tech">${im('t' + q.i)}<span>${T[q.i].n} ${q.l}</span>${left(q.e)}${prog(q.b, q.e)}</button>` : ''; };
 } };
 })();

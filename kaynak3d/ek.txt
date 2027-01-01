@@ -657,3 +657,11 @@ Köyün aynen durur	Your village stays the same
 Oyunu ana ekranına ekle	Add the game to your home screen
 Adres çubuğu gizlenir, oyun bütün ekranı kaplar.	Hides the address bar so the game fills the whole screen.
 Oyunu ana ekrana ekleyince tam ekran açılır.	The game opens in full screen once added to your home screen.
+İnşaat	Construction
+Üretim	Production
+Araştırma	Research
+Boş	Idle
+Süren işler	Work in progress
+Şu an üretim yok.	Nothing in production right now.
+Şu an araştırma yok.	No research right now.
+Asker eğit	Train troops
