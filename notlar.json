@@ -1,5 +1,19 @@
 [
  {
+  "no": 23,
+  "t": "2027-01-02",
+  "ad": "Hata bildirimi",
+  "ad_en": "Error reports",
+  "y": [],
+  "y_en": [],
+  "d": [
+   "Haritada bir yapı yüklenemezse oyunun bize gönderdiği hata bildirimi artık sebebini de içeriyor, sorunları daha çabuk bulacağız"
+  ],
+  "d_en": [
+   "When a building on the map fails to load, the error report the game sends us now includes the cause, so we can track problems down faster"
+  ]
+ },
+ {
   "no": 22,
   "t": "2027-01-01",
   "ad": "Süren işler simgeleri",
