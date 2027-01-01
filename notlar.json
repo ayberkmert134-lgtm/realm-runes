@@ -1,5 +1,29 @@
 [
  {
+  "no": 14,
+  "t": "2027-01-01",
+  "ad": "Keşif sisi ve mağaralar",
+  "ad_en": "Fog of war and caves",
+  "y": [
+   "Harita artık sisle kaplı: köyünün çevresi açık, gerisini kâşiflerin açar",
+   "Her oyuncunun iki kâşifi var, Gözcü Kulesi 8. seviyede üçüncüsü gelir",
+   "Sisin altında mağaralar gizli: içlerinden hammadde, altın ve eşya çıkar, her pazartesi yeniden dolar",
+   "Haritayı açtıkça altın ve eşya ödülü",
+   "Klan arkadaşlarının köylerinin çevresi sana da açık",
+   "3D sayfada sis gerçek bulutlar gibi kabarır, açıldıkça dağılır"
+  ],
+  "y_en": [
+   "The map is now covered in fog: the area around your village is clear and your explorers uncover the rest",
+   "Every player has two explorers, a third joins at Watchtower level 8",
+   "Caves are hidden under the fog: they hold resources, gold and items, and refill every Monday",
+   "Gold and item rewards as you uncover the map",
+   "The area around your clanmates' villages is clear for you too",
+   "On the 3D page the fog billows like real clouds and drifts apart as it clears"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 13,
   "t": "2027-01-01",
   "ad": "Klan toplu saldırısı",

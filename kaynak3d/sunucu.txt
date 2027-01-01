@@ -92,3 +92,10 @@ Toplanma Alanın en çok {1} asker alır	Your Rally Point holds at most {1} troo
 Yer kalmadı, en çok {1} asker sığar	Not enough room, at most {1} more troops fit
 Klan toplanıyor!	The clan is gathering!
 {1} toplu saldırı çağrısı açtı, hedef {2}. {3} içinde katıl.	{1} started a rally against {2}. Join within {3}.
+Kâşiflerin hepsi yolda	All your explorers are on the road
+Oraya zaten bir kâşif gidiyor	An explorer is already heading there
+Orada mağara yok	There is no cave there
+Önce o bölgeyi keşfet	Explore that area first
+Bu mağaraya bu hafta girdin	You already entered this cave this week
+Haritanın daha fazlasını açmalısın	You need to uncover more of the map
+Kâşifler yolda emir almaz	Explorers can't take orders on the road

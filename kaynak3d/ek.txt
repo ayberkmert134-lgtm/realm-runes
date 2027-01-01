@@ -281,3 +281,55 @@ toplu saldırı çağrısı açtı: {1}	started a rally: {1}
 çağrısı dağıldı: {1}	disbanded the call: {1}
 {1} oyuncu birlikte yürüyor	{1} players march together
 Toplanıyor	Gathering
+Fısıltı Mağarası	Whispering Cave
+Kristal Kovuk	Crystal Hollow
+Unutulmuş Mahzen	Forgotten Vault
+Kâşiflerin hepsi yolda	All your explorers are on the road
+Oraya zaten bir kâşif gidiyor	An explorer is already heading there
+Orada mağara yok	There is no cave there
+Önce o bölgeyi keşfet	Explore that area first
+Bu mağaraya bu hafta girdin	You already entered this cave this week
+Haritanın daha fazlasını açmalısın	You need to uncover more of the map
+Kâşifler yolda emir almaz	Explorers can't take orders on the road
+Keşif	Explore
+Mağara keşfi	Cave expedition
+Kâşif dönüyor	Explorer returning
+Keşif ekranı	Exploration
+Keşfedilmemiş bölge	Unexplored area
+Keşfe gidiyor	Exploring
+Mağaraya gidiyor	Heading to a cave
+Kâşif hazır	Explorer ready
+Yeni yerler bulmayı bekliyor	Waiting to find new places
+Gözcü Kulesi 8. seviyeye gelince üçüncü kâşif katılır.	A third explorer joins at Watchtower level 8.
+{1} · {2} altıgen · {3}	{1} · {2} hexes · {3}
+Gir	Enter
+Şu an girilecek mağara yok. Sisi açtıkça yenileri çıkar, girilenler her pazartesi yeniden dolar.	No caves to enter right now. More appear as you clear the fog, and entered ones refill every Monday.
+, kahramana eşya	, an item for your hero
+Haritanın %{1} kadarını aç	Uncover {1}% of the map
+{1} altın, her hammaddeden {2}{3}	{1} gold, {2} of each resource{3}
+Haritanın %{1} kadarı açık	{1}% of the map uncovered
+Kâşifler sisi dağıtır, mağaraları bulur. Köylerinin ve klan arkadaşlarının çevresi kendiliğinden açıktır.	Explorers clear the fog and find caves. The area around your villages and clanmates is always clear.
+Kâşifler	Explorers
+Bulunan mağaralar{1}	Caves found{1}
+Harita ödülleri	Map rewards
+Kâşif yolla	Send explorer
+Kâşifler yolda	Explorers on the road
+Burası sisin altında	This place is under the fog
+Kâşif yollarsan yol boyunu ve varacağı yerin çevresini açar. Mağara bulursa haber verir.	An explorer clears the path and the area around the destination, and reports any caves found.
+Uzaklık	Distance
+altıgen, gidiş	hexes, travel time
+Bu hafta girdin	Entered this week
+Pazartesi yeniden dolar.	Refills on Monday.
+Kâşifin yolda {1}	Your explorer is on the way {1}
+İçeride hammadde, altın ve belki bir eşya var.	Inside are resources, gold and maybe an item.
+Kâşif yola çıktı	The explorer has set out
+Kâşif mağaraya gidiyor	The explorer is heading to the cave
+Haritanın tamamı açık	The whole map is uncovered
++{1} altın, her hammaddeden {2}{3}	+{1} gold, {2} of each resource{3}
+kâşif hazır	explorers ready
+{1}: hazine bulundu	{1}: treasure found
+Kâşif {1} mağara buldu	Explorer found {1} caves
+Kâşif {1} altıgen açtı	Explorer uncovered {1} hexes
+Kahramanın çantasında	In your hero's bag
+{1} çevresinde	Around {1}
+altıgenlik sis dağıldı.	hexes of fog cleared.
