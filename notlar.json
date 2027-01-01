@@ -1,5 +1,25 @@
 [
  {
+  "no": 18,
+  "t": "2027-01-01",
+  "ad": "Sezonluk büyük savaş: Rün Tahtı",
+  "ad_en": "The great season war: Rune Throne",
+  "y": [
+   "Haritanın ortasında Rün Tahtı yükseldi: onu tutan klan her dakika sezon puanı kazanır",
+   "Sezon 28 gün sürer, sonunda klanlara altın, hammadde, eşya ve taç dağıtılır",
+   "Kendi puanınla sezon boyunca altın ödülleri aç",
+   "Köyler, askerler ve ilerlemen sezon bitince aynen kalır"
+  ],
+  "y_en": [
+   "The Rune Throne has risen in the middle of the map: the clan holding it earns season points every minute",
+   "A season lasts 28 days and ends with gold, resources, items and a crown for the top clans",
+   "Unlock gold rewards with your own points during the season",
+   "Your villages, troops and progress stay exactly as they are when a season ends"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 17,
   "t": "2027-01-01",
   "ad": "Klan toprağı ve kuleler",

@@ -14,7 +14,7 @@ K.harita = () => { const p = G.P[G.uid]; if (!p) return new Uint8Array(N).fill(1
 K.acik = k => { const [x, y] = E.xy(k); return !E.inW(x, y) || !!K.harita()[K.no(x, y)]; };
 K.yuzde = () => K.harita().reduce((a, c) => a + c, 0) / N * 100;
 /* ---- mağaralar: dünyanın tohumundan çıkar, her pazartesi yeniden dolar ---- */
-const mc = {}; K.magara = k => { if (k in mc) return mc[k]; const [x, y] = E.xy(k), s = G.W.seed; return mc[k] = E.tile(x, y, s).k === 'plain' && E.hash(x, y, s + 31) < .024 && E.dist(k, '0_0') > 3 ? 1 + Math.floor(E.hash(x, y, s + 32) * 3) : 0; };
+const mc = {}; K.magara = k => { if (k in mc) return mc[k]; const [x, y] = E.xy(k), s = G.W.seed; return mc[k] = E.tile(x, y, s).k === 'plain' && E.hash(x, y, s + 31) < .024 && !(E.sezon && k === E.sezon.yer()) && E.dist(k, '0_0') > 3 ? 1 + Math.floor(E.hash(x, y, s + 32) * 3) : 0; };
 K.MN = ["Whispering Cave", "Crystal Hollow", "Forgotten Vault"]; K.hepsi = () => { const s = G.W.seed; if (K.L && K.Ls === s) return K.L; const L = []; for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) { const k = E.id(x, y); if (K.magara(k)) L.push(k); } K.Ls = s; return K.L = L; };
 const hf = () => E.boss.wk(); K.girdi = (k, p = G.P[G.uid]) => { const m = (p || {}).mg; return !!(m && m.w === hf() && m.l.includes(k)); }; K.var = k => K.magara(k) && !G.V[k];
 /* açık, daha girilmemiş mağaralar; yakın olan önce */

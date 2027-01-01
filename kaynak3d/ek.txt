@@ -565,3 +565,73 @@ Kuleye saldırı geliyor,	Attack on tower incoming,
 {1} / {2} kule	{1} / {2} towers
 Kule kur, çevresi sizin olsun	Build a tower and claim the land
 Koru	Defend
+Tahtın dibine köy kurulamaz	You cannot settle right next to the throne
+Rün Tahtı	Rune Throne
+Gözcü, şef ve göçmen tahta gidemez	Scouts, chiefs and settlers cannot go to the throne
+Taht için önce bir klana katıl	Join a clan first to fight for the throne
+Taht zaten klanınızın	Your clan already holds the throne
+Taht şu an klanınızda değil	Your clan does not hold the throne right now
+Tahtta yer kalmadı, en çok	No room at the throne, at most
+Tahtta askerin yok	You have no troops at the throne
+Bu ödül için daha çok puan gerekli	You need more points for this reward
+Alınacak sezon ödülün yok	You have no season reward to claim
+Kadim bekçiler	Ancient Guardians
+Tahta saldırı	Attack on the throne
+Tahta muhafız	Guards to the throne
+Tahtta nöbette	On guard at the throne
+Rün Tahtını aldı!	took the Rune Throne!
+tahtı elimizden aldı	took the throne from us
+{1}. sırada	in place {1}
+Tahtı tutan klan	Clan holding the throne
+Tahtı bekleyen	Guarding the throne
+muhafız	guards
+muhafız nöbette	guards on duty
+Tahtta muhafız yok	No guards at the throne
+{1} bekçi kaldı	{1} guardians left
+Ordun tahta yürüyor	Your army is marching on the throne
+Tahttaki askerin	Your troops at the throne
+{1} asker nöbette	{1} troops on duty
+Önce bir klana katıl	Join a clan first
+Tahta saldır	Attack the throne
+Henüz puan alan klan yok. İlk saldıran siz olun.	No clan has scored yet. Be the first to attack.
+{1} puana ulaş	Reach {1} points
+Klanın {1}. oldu!	Your clan finished in place {1}!
+Katıldığın için ödülün var	You earned a reward for taking part
+Kahramanına en nadir kalitede bir eşya da verilir.	Your hero also receives an item of the rarest quality.
+{1}. sezon bitti	Season {1} is over
+Taht	Throne
+Henüz puan alan oyuncu yok.	No player has scored yet.
+Sezonun savaşçıları	Warriors of the season
+Katılan herkes	Everyone who took part
+, en nadir kalitede eşya ve klana taç	, an item of the rarest quality and a crown for the clan
+Puan ödüllerin	Your point rewards
+Sezon sonu ödülleri	End of season rewards
+Ödül için sezonda en az bir puan kazanmış olmalısın. Köyün, askerin ve ilerlemen sezon bitince aynen kalır.	You need at least one point in the season to get a reward. Your village, troops and progress stay exactly as they are when a season ends.
+tahtı aldı	took the throne
+saldırdı, taht dayandı	attacked, the throne held
+Tahtta olanlar	Events at the throne
+kaldı	left
+Klan yarışı	Clan race
+Tahta saldır, kazanırsan kalan askerlerin muhafız olur ve taht klanının olur.	Attack the throne. If you win, your surviving troops become its guards and your clan holds it.
+alır. Ele geçirmek	. Capturing it gives
+Tahtta askeri olan herkes de	Everyone with troops at the throne also earns
+kişisel puan kazanır.	in personal points.
+Sezon {1} gün sürer, sonunda sıralamaya göre ödül dağıtılır.	A season lasts {1} days, then rewards are given by rank.
+Tahta muhafız yolla	Send guards to the throne
+bekçi	guardians
+Kazanırsan kalan askerlerin tahtı tutar.	If you win, your surviving troops will hold the throne.
+Bekçiler yenilmese de azalır, klan arkadaşların arka arkaya saldırabilir.	Guardians lose troops even if they win, so your clanmates can attack one after another.
+Son gün	Last day
+Taht klanınızda	Your clan holds the throne
+Taht sahipsiz	The throne is unclaimed
+· {1}. sıradasınız, {2} puan	· you are in place {1}, {2} points
+Haritanın ortasındaki kadim kale. Onu tutan klan her dakika sezon puanı kazanır.	The ancient castle at the heart of the map. The clan holding it earns season points every minute.
+Sezon ekranı	Season screen
+taht sizin!	the throne is yours!
+taht dayandı	the throne held
+, taht düştü	, the throne fell
+{1} tahtınıza saldırdı{2}	{1} attacked your throne{2}
+Taht el değiştirdi	The throne changed hands
+Taht dayandı	The throne held
++{1} sezon puanı	+{1} season points
+Savunanlar öldürdükleri asker için puan aldı.	Defenders earned points for the troops they killed.

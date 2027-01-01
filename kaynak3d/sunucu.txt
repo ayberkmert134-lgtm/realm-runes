@@ -143,3 +143,14 @@ Kule daha bitmedi	The tower is not finished yet
 Gözcü, şef ve göçmen muhafız olamaz	Scouts, chiefs and settlers cannot be guards
 Kulede yer kalmadı, en çok	No room in the tower, at most
 Bu kulede askerin yok	You have no troops in this tower
+Tahtın dibine köy kurulamaz	You cannot settle right next to the throne
+Rün Tahtı	Rune Throne
+Gözcü, şef ve göçmen tahta gidemez	Scouts, chiefs and settlers cannot go to the throne
+Taht için önce bir klana katıl	Join a clan first to fight for the throne
+Taht zaten klanınızın	Your clan already holds the throne
+Taht şu an klanınızda değil	Your clan does not hold the throne right now
+Tahtta yer kalmadı, en çok	No room at the throne, at most
+Tahtta askerin yok	You have no troops at the throne
+Bu ödül için daha çok puan gerekli	You need more points for this reward
+Alınacak sezon ödülün yok	You have no season reward to claim
+Kadim bekçiler	Ancient Guardians
