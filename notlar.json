@@ -1,5 +1,19 @@
 [
  {
+  "no": 21,
+  "t": "2027-01-01",
+  "ad": "Yeni butonlar",
+  "ad_en": "New buttons",
+  "y": [
+   "Oyundaki butonlar altın çerçeveli yeni görünümüne kavuştu"
+  ],
+  "y_en": [
+   "Buttons across the game have a new gold-framed look"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 20,
   "t": "2027-01-01",
   "ad": "Karşılama düzeltmesi",
