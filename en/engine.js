@@ -231,24 +231,27 @@ function defense(v, share) {
   const mul = (oas ? 1 : (1 + wl * tr.wallK + lv(v, 'tower') * .01) * (v.tr === 2 ? 1.08 : 1) * tx(v, 'wl')); return (d + (oas ? 5 : 15 + wl * 6)) * mul;
 }
 /* savaş: v (savunan) yerinde değişir */
+/* toplu saldırı gücü: katılan her arkadaş %3, en çok %15 */
+const birlik = n => Math.min(.15, n * .03);
 function battle(m, v, cx) {
   const R = { k: m.k, a: { tr: m.tr, u: m.u.slice(), l: zero(), up: (m.up || []).slice() }, d: { tr: v.tr, u: v.u.slice(), l: zero(), up: (v.up || []).slice() }, s: [], loot: [0, 0, 0, 0, 0], ev: [], wall: [lv(v, 'wall'), lv(v, 'wall')] };
-  let u = m.u.slice();
-  if (v.kind !== 'oasis' && lv(v, 'trap')) { let c = Math.min(lv(v, 'trap') * 5, Math.floor(sum(u.slice(0, 4)) * .35)); R.trap = c; for (let i = 0; i < 4 && c > 0; i++) { const t = Math.min(u[i], Math.ceil(c * u[i] / Math.max(1, sum(u.slice(0, 4))))); u[i] -= t; R.a.l[i] += t; c -= t; } if (!R.trap) delete R.trap; }
-  const A = power({ ...m, u }), sh = A.t ? A.i / A.t : 1, luck = 1 + (cx.rnd() - .5) * .16; let D = defense(v, sh); const ah = m.h, dh = cx.dh; if (dh) D = D * (1 + dh.db / 100) + dh.pw;
-  let a = (A.t * (1 + (ah ? ah.ob : 0) / 100) + (ah ? ah.pw : 0)) * luck; if (cx.morale) a *= cx.morale; R.p = [Math.round(a), Math.round(D)]; R.luck = Math.round((luck - 1) * 100);
+  let u = m.u.slice(); /* toplu saldırıda ötekilerin birlikleri */ const bl = (m.bl || []).map(p => ({ p, u: p.u.slice(), R: { o: p.o, v: p.v, tr: p.tr, u: p.u.slice(), l: zero(), up: (p.up || []).slice() } })), inf = x => sum(x.slice(0, 4)), all = bl.reduce((s, b) => s + inf(b.u), inf(u));
+  if (v.kind !== 'oasis' && lv(v, 'trap')) { let c = Math.min(lv(v, 'trap') * 5, Math.floor(all * .35)); R.trap = c; const tut = (u, l, c) => { for (let i = 0; i < 4 && c > 0; i++) { const t = Math.min(u[i], c, Math.ceil(c * u[i] / Math.max(1, inf(u)))); u[i] -= t; l[i] += t; c -= t; } }, pay = bl.map(b => Math.floor(c * inf(b.u) / Math.max(1, all))); tut(u, R.a.l, c - sum(pay)); bl.forEach((b, j) => tut(b.u, b.R.l, pay[j])); if (!R.trap) delete R.trap; }
+  const A = power({ ...m, u }); for (const b of bl) { const z = power({ ...b.p, u: b.u }); A.t += z.t; A.i += z.i; } const sh = A.t ? A.i / A.t : 1, luck = 1 + (cx.rnd() - .5) * .16; let D = defense(v, sh); const ah = m.h, dh = cx.dh; if (dh) D = D * (1 + dh.db / 100) + dh.pw;
+  let a = (A.t * (1 + (ah ? ah.ob : 0) / 100) + (ah ? ah.pw : 0)) * luck * (1 + birlik(bl.length)); if (cx.morale) a *= cx.morale; R.p = [Math.round(a), Math.round(D)]; R.luck = Math.round((luck - 1) * 100);
   const win = a > D; R.win = win; const x = Math.pow(Math.min(a, D) / Math.max(a, D, 1), 1.5); let la, ld;
   if (m.k === 'raid') { const lo = 1 / (1 + x), wi = x / (1 + x); la = win ? wi : lo; ld = win ? lo : wi; } else { la = win ? x : 1; ld = win ? 1 : x; }
-  if (win || m.k === 'raid') la *= tm(m, 'hl'); ld *= tm(v, 'hl'); /* şifacılar */
+  const la0 = la; if (win || m.k === 'raid') la *= tm(m, 'hl'); ld *= tm(v, 'hl'); /* şifacılar */
   const L = (n, f) => Math.min(n, Math.round(n * f));
   u = u.map((n, i) => { const k = L(n, la); R.a.l[i] += k; return n - k; });
+  for (const b of bl) { const f = win || m.k === 'raid' ? la0 * tm(b.p, 'hl') : la0; b.u = b.u.map((n, i) => { const k = L(n, f); b.R.l[i] += k; return n - k; }); b.R.left = b.u.slice(); }
   v.u = v.u.map((n, i) => { const k = L(n, ld); R.d.l[i] = k; return n - k; });
   for (const k in v.sup) { const g = v.sup[k], l = g.u.map(n => L(n, ld)); R.s.push({ o: g.o, k, tr: g.tr, u: g.u.slice(), l, up: (g.up || []).slice() }); g.u = g.u.map((n, i) => n - l[i]); if (!sum(g.u)) delete v.sup[k]; }
   if (ah || dh) { const kd = root.E.hero.kills(v.tr, R.d.l) + R.s.reduce((s, g) => s + root.E.hero.kills(g.tr, g.l), 0), ka = root.E.hero.kills(m.tr, R.a.l), mk = (h, l, xp) => { const dmg = root.E.hero.hurt(h, l), dead = dmg >= h.hp; return { g: h.g, n: h.n, lv: h.lv, hp: h.hp, dmg, dead, xp: dead ? 0 : xp }; }; if (ah) R.a.h = mk(ah, sum(m.u) ? la : win ? 0 : 1, kd); if (dh) R.d.h = mk(dh, sum(R.d.u) || R.s.length ? ld : win ? 1 : .05, ka); }
-  const alive = sum(u);
+  const alive = bl.reduce((s, b) => s + sum(b.u), sum(u)), kus = j => bl.reduce((s, b) => s + b.p.u[j] * upm(b.p.up || [], j) * tx(b.p, 'si'), m.u[j] * upm(m.up, j) * tx(m, 'si'));
   if (m.k === 'atk' && v.kind !== 'oasis') {
-    const f = win ? 1 : Math.min(1, a / D) * .4; let rp = m.u[5] * f * upm(m.up, 5) * tx(m, 'si'), w = lv(v, 'wall'); while (w > 0 && rp >= 1 + w * .7) { rp -= 1 + w * .7; w--; } if (w < lv(v, 'wall')) { R.wall[1] = w; v.l.wall = w; R.ev.push('The Wall dropped from level ' + R.wall[0] + ' to level ' + w + '.'); }
-    let kp = m.u[6] * f * upm(m.up, 6) * tx(m, 'si'); const tg = m.tg && lv(v, m.tg) ? m.tg : 'ware'; let b = lv(v, tg), b0 = b; while (b > (tg === 'main' || isF(tg) ? 1 : 0) && kp >= 1.5 + b * .9) { kp -= 1.5 + b * .9; b--; } if (b < b0) { v.l[tg] = b; v.q = (v.q || []).filter(q => q.s !== tg); R.ev.push(slotName(tg, v.tr) + ' was knocked down from level ' + b0 + ' to level ' + b + '.'); }
+    const f = win ? 1 : Math.min(1, a / D) * .4; let rp = f * kus(5), w = lv(v, 'wall'); while (w > 0 && rp >= 1 + w * .7) { rp -= 1 + w * .7; w--; } if (w < lv(v, 'wall')) { R.wall[1] = w; v.l.wall = w; R.ev.push('The Wall dropped from level ' + R.wall[0] + ' to level ' + w + '.'); }
+    let kp = f * kus(6); const tg = m.tg && lv(v, m.tg) ? m.tg : 'ware'; let b = lv(v, tg), b0 = b; while (b > (tg === 'main' || isF(tg) ? 1 : 0) && kp >= 1.5 + b * .9) { kp -= 1.5 + b * .9; b--; } if (b < b0) { v.l[tg] = b; v.q = (v.q || []).filter(q => q.s !== tg); R.ev.push(slotName(tg, v.tr) + ' was knocked down from level ' + b0 + ' to level ' + b + '.'); }
     if (win && u[7] > 0) {
       if (v.cap && v.o !== 'npc') R.ev.push("This is a capital, its loyalty cannot be lowered.");
       else if (!cx.slot) R.ev.push("You have no new village slot. Raise the Palace to level 5, 10, 15 or 20.");
@@ -256,11 +259,11 @@ function battle(m, v, cx) {
     }
   }
   if (win && alive && !R.conq) {
-    let c = carry(m.tr, u, m.tx); const hid = v.kind === 'v' ? hide(v, m.tr) : 0, av = v.r.slice(0, 4).map(r => Math.max(0, Math.floor(r - hid))), T = sum(av); const f = T ? Math.min(1, c / T) : 0;
-    R.loot = av.map(r => Math.floor(r * f)); R.loot.push(v.o === 'npc' ? Math.floor(v.r[4]) : 0); R.loot.forEach((n, i) => v.r[i] -= n); R.cap = c;
+    const c0 = carry(m.tr, u, m.tx), cb = bl.map(b => carry(b.p.tr, b.u, b.p.tx)); let c = c0 + sum(cb); const hid = v.kind === 'v' ? hide(v, m.tr) : 0, av = v.r.slice(0, 4).map(r => Math.max(0, Math.floor(r - hid))), T = sum(av); const f = T ? Math.min(1, c / T) : 0;
+    R.loot = av.map(r => Math.floor(r * f)); R.loot.push(v.o === 'npc' ? Math.floor(v.r[4]) : 0); R.loot.forEach((n, i) => v.r[i] -= n); R.cap = c0; if (bl.length) { const tum = R.loot.slice(); bl.forEach((b, j) => { b.R.cap = cb[j]; b.R.loot = tum.map(n => c ? Math.floor(n * cb[j] / c) : 0); b.R.loot.forEach((n, i) => R.loot[i] -= n); }); }
   }
   if (win && v.kind === 'oasis' && m.k === 'atk' && alive) { if (cx.oz) R.annex = true; else R.ev.push("You have no free oasis slot, or it is too far away (5 hexes at most)."); }
-  R.left = u; return R;
+  R.left = u; if (bl.length) R.bl = bl.map(b => b.R); return R;
 }
 function scout(m, v, cx) {
   const a = m.u[4] * (1 + (m.up[4] || 0) * .03) * tx(m, 'sc'), d0 = v.u[4] || 0; let d = v.kind === 'oasis' ? 0 : d0 * (1 + ((v.up || [])[4] || 0) * .03) * (1 + lv(v, 'tower') * .05) * tx(v, 'sc'); Object.values(v.sup || {}).forEach(g => d += g.u[4]);
@@ -292,6 +295,6 @@ const QUESTS = [
   { n: "A new age", d: "Unlock the Age of Plenty, War or Castles.", g: 'tech', r: [9000, 9000, 9000, 7000, 100], c: () => { const l = root.G && root.G.techs && root.G.techs(); return !!l && root.E.tech.T.some((t, i) => t.age && l[i] > 0); } }
 ];
 const allyLv = xp => Math.min(10, Math.floor(Math.sqrt((xp || 0) / 6000)));
-const E = { RES, H, TRIBES, U, UK, WHERE, B, FIELDS, OAS, RAD, QUESTS, QMAX, qmax, isF, fname, slotName, maxLv, cost, lv, btime, prod1, cap, caps, goldCap, hide, zero, sum, upkeep, rates, pop, advance, target, lane, reqs, can, pay, build, cancel, rush, goldFor, ttime, known, train, upCost, upTime, upgrade, rsCost, rsTime, research, id, xy, hash, smooth, dist, inW, tile, wild, newVillage, speed, travel, carry, merchants, mcap, mspeed, where, expSlots, ozSlots, power, defense, battle, scout, raidParty, allyLv };
+const E = { RES, H, TRIBES, U, UK, WHERE, B, FIELDS, OAS, RAD, QUESTS, QMAX, qmax, isF, fname, slotName, maxLv, cost, lv, btime, prod1, cap, caps, goldCap, hide, zero, sum, upkeep, rates, pop, advance, target, lane, reqs, can, pay, build, cancel, rush, goldFor, ttime, known, train, upCost, upTime, upgrade, rsCost, rsTime, research, id, xy, hash, smooth, dist, inW, tile, wild, newVillage, speed, travel, carry, merchants, mcap, mspeed, where, expSlots, ozSlots, power, defense, battle, birlik, scout, raidParty, allyLv };
 root.E = E; if (typeof module !== 'undefined') module.exports = E;
 })(typeof window !== 'undefined' ? window : globalThis);

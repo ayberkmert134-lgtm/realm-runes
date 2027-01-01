@@ -17,7 +17,7 @@ clan as (select id, d->'m' m from rr.docs where col = 'allies' and not del and d
 own as (select id, d from rr.docs where col = 'villages' and not del and d->>'o' = me),
 z as (select '[0,0,0,0,0,0,0,0,0]'::jsonb z9),
 r as (
-  select col, id, del, d, v from rr.docs where v > since and (since > 0 or not del) and col in ('world','players','villages','moves','allies','boss','wars','offers','duyuru')
+  select col, id, del, d, v from rr.docs where v > since and (since > 0 or not del) and col in ('world','players','villages','moves','allies','boss','wars','offers','duyuru','kule','sezon','damar')
   union all select * from (select col, id, del, d, v from rr.docs where col = 'reports' and v > since and (del or d->>'to' = me) and (since > 0 or not del) order by v desc limit 60) a
   union all select * from (select col, id, del, d, v from rr.docs where col = 'chat' and v > since and (since > 0 or not del) order by v desc limit 80) b
   union all select * from (select col, id, del, d, v from rr.docs where col = 'achat' and v > since and (since > 0 or not del) and (del or d->>'a' = (select id from clan)) order by v desc limit 80) c
@@ -32,9 +32,13 @@ o as (
     when r.col = 'villages' and d->>'o' not in (me, 'npc') then jsonb_strip_nulls(jsonb_build_object('o', d->'o', 'kind', d->'kind', 'tr', d->'tr', 'n', d->'n', 'x', d->'x', 'y', d->'y', 'cap', d->'cap', 'loy', d->'loy', 'born', d->'born', 't', d->'t', 'ot', d->'ot', 'L', d->'L', 'home', d->'home', 'pp', d->'pp')) || jsonb_build_object('pm', 1,
       'l', case when d->>'kind' = 'v' then jsonb_build_object('main', d->'l'->'main') else '{}'::jsonb end, 'r', '[0,0,0,0,0]'::jsonb, 'u', z.z9, 'up', z.z9, 'rs', z.z9, 'q', '[]'::jsonb, 'tq', '{}'::jsonb, 'oz', '{}'::jsonb,
       'sup', coalesce((select jsonb_object_agg(s.key, s.value) from jsonb_each(case when jsonb_typeof(d->'sup') = 'object' then d->'sup' else '{}'::jsonb end) s where s.value->>'o' = me), '{}'::jsonb))
+    /* toplu saldırı: çağrıyı bütün klan, yürüyen orduyu katılanlar görür */
+    when r.col = 'moves' and d->>'k' = 'kur' and d->>'o' <> me then case when d->>'kl' = (select id from clan) then d end
+    when r.col = 'moves' and d ? 'bl' and d->'bl' @> jsonb_build_array(jsonb_build_object('o', me)) then d
+    when r.col = 'moves' and d->>'k' = 'kat' and d->>'o' <> me and (select m from clan) ? (d->>'o') then d
     when r.col = 'moves' and d->>'o' <> me then (
       select case when k.k = 'h' or (k.k = 'a' and d->>'k' in ('atk', 'raid')) or (k.mate and d->>'k' <> 'sco') then
-        jsonb_build_object('k', d->'k', 'o', d->'o', 'from', d->'from', 'to', d->'to', 'dep', d->'dep', 'arr', d->'arr', 'tr', d->'tr') ||
+        jsonb_build_object('k', d->'k', 'o', d->'o', 'from', d->'from', 'to', d->'to', 'dep', d->'dep', 'arr', d->'arr', 'tr', d->'tr') || case when jsonb_array_length(coalesce(d->'bl', '[]'::jsonb)) > 0 then jsonb_build_object('tp', jsonb_array_length(d->'bl') + 1) else '{}'::jsonb end ||
         case when d->>'k' = 'trd' and k.k = 'h' then jsonb_build_object('r', d->'r', 'mc', d->'mc') when not d ? 'u' then '{}'::jsonb when k.k = 'h' and (d->>'k' in ('sup', 'ret') or k.tw >= 5) then jsonb_build_object('u', d->'u')
              when k.k = 'h' and k.tw > 0 then jsonb_build_object('u', jsonb_build_array(case when k.n < 20 then 10 when k.n < 100 then 60 when k.n < 400 then 250 else 800 end, 0, 0, 0, 0, 0, 0, 0, 0)) else jsonb_build_object('u', z.z9) end end
       from (select case when h.o = me and d->>'k' <> 'sco' then 'h' when h.o is not null and h.o <> me and (select m from clan) ? h.o then 'a' else '' end k, h.tw,

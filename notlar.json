@@ -1,5 +1,29 @@
 [
  {
+  "no": 13,
+  "t": "2027-01-01",
+  "ad": "Klan toplu saldırısı",
+  "ad_en": "Clan rallies",
+  "y": [
+   "Klan arkadaşlarınla tek ordu olarak saldır: haritada bir hedefe dokun, “Klanı topla” de",
+   "Arkadaşların köyüne asker yollar, süre dolunca herkes birlikte yürür",
+   "Katılan her arkadaş orduya %3 güç katar, en çok %15",
+   "Ganimet herkese taşıyabildiği kadar paylaştırılır, kalan askerler kendi köyüne döner",
+   "Dünya canavarına da birlikte saldırabilirsiniz, hasar herkesin kendi hanesine yazılır",
+   "Haritada toplanma karargâhı: çadırlar, savaş ateşi ve sancaklar"
+  ],
+  "y_en": [
+   "Attack as one army with your clan: tap a target on the map and choose “Gather the clan”",
+   "Friends send troops to your village and everyone marches together when time is up",
+   "Each friend who joins adds 3% power, up to 15%",
+   "Loot is shared by carrying capacity and survivors return to their own villages",
+   "You can also hunt the world monster together, damage counts for each player",
+   "A war camp on the map with tents, a war fire and banners"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 12,
   "t": "2027-01-01",
   "ad": "Canlı ordular",

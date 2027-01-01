@@ -1,0 +1,283 @@
+Yeni Köy	New Village
+Köyü	Village
+Mn	M
+Sv	Lv
+data-big="1" data-name="Vaha bekçisi · {1}"	data-big="1" data-name="Oasis guard · {1}"
+bağlantı	connection
+Yalnız sana görünür.	Only you can see this.
+Yönetim panelini aç	Open the admin panel
+Kuzgun Kanadı	Raven's Wing
+Ayı Pençesi	Bear Claw
+Viking Kalyonu	Drakkar Seafarers
+Kurt Sürüsü	Wolf Pack
+Kuzey Çekici	Northern Hammer
+Altın Hilal	Golden Crescent
+Çöl Şahini	Desert Falcon
+Kum Engereği	Sand Viper
+Yükselen Güneş	Rising Sun
+Akrep Muhafızları	Scorpion Guard
+Vaha Savaşçıları	Oasis Vanguard
+Kutsal Geyik	Sacred Stag
+Doğa Yılanı	Forest Serpent
+Anadolu Aslanı	Anatolian Lion
+Volkanik Ejder	Volcanic Dragon
+Rün Koruyucuları	Runic Guardians
+Sancak rengi	Banner color
+Yadigâr	Relic
+yadigâr	relic
+Kadim	Ancient
+Kılıcı	Sword
+Baltası	Axe
+Yayı	Bow
+Miğferi	Helmet
+Zırhı	Armor
+Kalkanı	Shield
+Çizmesi	Boots
+Tılsımı	Talisman
+Atı	Horse
+Kuzgun	Raven
+Hilal	Crescent
+Orman	Forest
+Volkan	Volcano
+Buzul	Glacier
+Aslan	Lion
+Akıncı	Marauder
+Fırtına	Storm
+Engerek	Viper
+Gece	Night
+Saldıran ordular için.	For attacking armies.
+Üretim ve macera için.	For production and adventure.
+Dayanan köyler için.	For villages that hold out.
+Ham güç arayanlar için.	For those who want raw power.
+Aşılmaz savunma için.	For an unbreakable defense.
+Hem saldırı hem savunma.	Both attack and defense.
+Yakın dövüş için.	For close combat.
+Hızlı baskınlar için.	For quick strikes.
+Maceradan maceraya koşanlar için.	For those always on an adventure.
+Çabuk büyüyen kahraman için.	For a hero who grows fast.
+Kor Örsü	Ember Anvil
+Üstünde dövülen her çelik bir daha soğumaz.	Steel forged on it never cools again.
+Ejder Pençesi	Dragon Claw
+Fafnir’in pullarından örülmüş eldiven.	A gauntlet woven from Fafnir's scales.
+Cehennem Miğferi	Infernal Helmet
+Gözlerindeki kor, düşmanın dizlerini çözer.	The embers in its eyes make enemies buckle.
+Ejder Gözü Kitabı	Book of the Dragon Eye
+Zincirlerini çözen, ejderlerin sırrını okur.	Whoever undoes its chains reads the dragons' secret.
+Ateş Yürek Feneri	Fireheart Lantern
+İçindeki yürek hâlâ atıyor.	The heart inside is still beating.
+İkiz Ejder Kolyesi	Twin Dragon Necklace
+İki baş aynı anda kükrediğinde ordu coşar.	When both heads roar, the army surges.
+Toprağın Kalbi	Heart of the Earth
+Gömüldüğü tarlada taş bile filizlenir.	Even stones sprout in the field where it is buried.
+Kök Kalkan	Root Shield
+Kırıldıkça yeniden kök salar.	It takes root again each time it breaks.
+Yaşam Küresi	Orb of Life
+İlk ağacın tohumunu saklar.	It keeps the seed of the first tree.
+Yaban Yayı	Wildwood Bow
+Kirişi ormanın kendi ışığıdır.	Its string is the forest's own light.
+Savaş Borusu	War Horn
+Sesi dağların öte yanından duyulur.	Its call carries across the mountains.
+Rün Borusu	Rune Horn
+Eski kabilelerin adını tek tek anar.	It names the old tribes one by one.
+Buz Kılıcı	Ice Blade
+Kınından çıktığında nefesin donar.	Your breath freezes when it leaves the sheath.
+Buz Tacı	Ice Crown
+Kuzeyin kralsız tahtından alındı.	Taken from the empty throne of the north.
+Ayaz Yüzüğü	Frost Ring
+Takanın teni kılıç tutmaz olur.	No sword bites the skin of its wearer.
+Kanatlı Kalkan	Winged Shield
+Altında duran hiçbir asker geri adım atmadı.	No soldier beneath it ever stepped back.
+Kanatlı Kâse	Winged Chalice
+Bir yudumu bin yarayı kapatır.	One sip closes a thousand wounds.
+Şimşek Eldiveni	Lightning Gauntlet
+Parmaklarının arasında fırtına uyur.	A storm sleeps between its fingers.
+Kum Saati	Hourglass
+Çevirdiğinde yollar kısalır.	Turn it and the roads grow shorter.
+Zaman Asası	Staff of Time
+Bir adımın iki adım yerine geçer.	One of your steps counts as two.
+Tutulma Asası	Eclipse Staff
+Güneş karardığında yalnız o parlar.	When the sun goes dark, only it shines.
+Zehirli Hançer	Venom Dagger
+Azazel’in iğnesinden damlayanla suyunu aldı.	Tempered in what dripped from Azazel's sting.
+Anka Tüyü	Phoenix Feather
+Yandıkça tazelenir.	It is renewed each time it burns.
+Gölge Hançerleri	Shadow Daggers
+Biri görünür, öteki çoktan saplanmıştır.	You see one, the other has already struck.
+Deniz Üçdişi	Sea Trident
+Gelgit onun sözünü dinler.	The tide obeys its word.
+Derinlik Zıpkını	Harpoon of the Deep
+Bir kez saplandı mı bırakmaz.	Once it strikes, it never lets go.
+Pullu Eldiven	Scaled Gauntlet
+Dipsiz suların zırhı.	Armor of the bottomless waters.
+Uçurum Gözü	Eye of the Abyss
+Sen ona bakarken o da sana bakar.	While you look at it, it looks at you.
+Yıldız Halkası	Star Ring
+Hasat gününü yıldızlardan okur.	It reads harvest day from the stars.
+Gök Küresi	Celestial Sphere
+Göğün haritası avucunda döner.	The map of the sky turns in your palm.
+Can +30	Health +30
+Rün İksiri	Rune Potion
+Eski yazılar bir anda anlam kazanır.	Old writings suddenly make sense.
+Deneyim +150	Experience +150
+Orman Özü	Forest Essence
+Bütün yaraları kapatır.	Closes every wound.
+Can tamamen dolar	Restores all health
+Kor İksiri	Ember Potion
+Götürdüğün ordu ateş gibi saldırır.	The army you lead attacks like fire.
+Ordu saldırısı +%6, 6 saat	Army attack +6%, 6 hours
+Ayaz İksiri	Frost Potion
+Köyündeki ordu buz gibi sağlam durur.	The army in your village stands firm as ice.
+Ordu savunması +%6, 6 saat	Army defense +6%, 6 hours
+Bereket İksiri	Potion of Plenty
+Kahramanın köyüne iki saatlik üretimi hemen getirir.	Brings two hours of production to the hero's village at once.
+2 saatlik üretim	2 hours of production
+Diriliş İksiri	Revival Potion
+Düşen kahramanı bedelsiz ayağa kaldırır.	Raises a fallen hero at no cost.
+Kahramanı diriltir	Revives the hero
+Şimşek İksiri	Lightning Potion
+Kahramanla giden ordu yıldırım gibi yürür.	The army led by the hero marches like lightning.
+Ordu hızı +%25, 6 saat	Army speed +25%, 6 hours
+Rüzgâr İksiri	Wind Potion
+Macera yolları kısalır.	Adventure roads grow shorter.
+Macera süresi −%30, 12 saat	Adventure time −30%, 12 hours
+Gece İksiri	Night Potion
+Kahramanın kendi gücünü artırır.	Raises the hero's own power.
+Güç +300, 6 saat	Power +300, 6 hours
+Kahramanın zaten ayakta	Your hero is already standing
+Köyün şu an meşgul, tekrar dene	Your village is busy right now, try again
+Tılsım, at, yadigâr	Talisman, horse, relic
+Takımın bütün parçaları	All pieces of the set
+{1} takımı	{1} set
+Takımlar	Sets
+Yadigârlar	Relics
+İksirler	Potions
+İksir ·	Potion ·
+Yadigârı yalnız dünya canavarları verir. Kahraman bir tane taşır. En çok vuran her zaman bir yadigâr alır, ötekilerin şansı vardır.	Only world monsters give relics. A hero carries one. The top hitter always gets a relic, the others have a chance.
+İksirler maceralardan, sandıklardan, canavarlardan ve gezgin tüccardan gelir. Çantadan dokunup içersin.	Potions come from adventures, chests, monsters and the traveling merchant. Tap one in your bag to drink it.
+Her parçanın dört kalitesi vardır: Sade, Usta işi, Efsanevi ve Kadim. Örs takımı korur. Kadim parçalar yalnız canavarlardan ve en değerli sandıklardan çıkar.	Each piece has four qualities: Plain, Masterwork, Legendary and Ancient. The anvil keeps the set. Ancient pieces come only from monsters and the most valuable chests.
+Şifa iksiri iç ({1})	Drink a healing potion ({1})
+Takımlar ve yadigârlar	Sets and relics
+Aynı takımdan 3, 5 ve 7 parça ek güç açar	3, 5 and 7 pieces of one set unlock extra power
+Etkisi	Effect
+Yalnız {1} devrilince düşer.	Drops only when {1} falls.
+{1} içildi. {2}	{1} used. {2}
+Öteki avcıların da yadigâr şansı vardır.	The other hunters have a chance at a relic too.
+Bu ordu artık yolda değil	This army is no longer on the road
+Ordu hedefine vardı	The army has reached its target
+Kervanlar yönlendirilemez	Caravans can't be redirected
+Ordu yeni yola çıktı, birkaç saniye bekle	The army just set out, wait a few seconds
+Bu ordu çok yönlendirildi, artık yolunu değiştiremez	This army has been redirected too many times and can't change course again
+Ordu zaten dönüyor	The army is already returning
+Ganimet taşıyan ordu önce eve dönmeli	An army carrying loot must return home first
+Göçmenler yalnız geri çağrılabilir	Settlers can only be recalled
+Eve dönmesi için geri çağır	Use recall to bring it home
+Ordu zaten oraya gidiyor	The army is already heading there
+Casusluğa yalnız gözcüler gider	Only scouts can spy
+Gözcü, şef ve göçmen canavara gidemez	Scouts, chiefs and settlers can't fight the monster
+Buraya destek gönderilemez	You can't send support here
+Kendi köyüne saldıramazsın	You can't attack your own village
+Buraya konuşlan	Station here
+Destek ver	Reinforce
+Ordun:	Your army:
+Bu ordu hedefine vardı.	This army has reached its target.
+Seferleri gör	View marches
+Eve dönüyor	Returning home
+Hedefe ilerliyor	Marching to target
+Kahraman, seviye {1}	Hero, level {1}
+Yeni hedef seç	Choose new target
+Haritada orduna parmağını basıp hedefe sürükleyerek de yönlendirebilirsin.	You can also press on your army on the map and drag it to a target.
+Bu ordu önce eve varmalı.	This army must reach home first.
+Orduyu yönlendir:	Redirect army:
+Burası ordunun evi.	This is the army's home.
+Bu ordu {1} noktasına gönderilemez.	This army can't be sent to {1}.
+Köy, kamp, vaha ya da dünya canavarı seç.	Choose a village, camp, oasis or the world monster.
+Başka hedef seç	Choose another target
+{1} asker, varış yaklaşık {2}	{1} troops, arrives in about {2}
+Ordu geri dönüyor	The army is returning
+Ordu yeni hedefe döndü	The army turned to its new target
+Ordun için yeni hedefe dokun	Tap a new target for your army
+Vazgeç	Cancel
+Geri çağır	Recall
+Boş arazi	Empty land
+Toplu saldırı köye, haydut kampına ya da dünya canavarına yapılır	A rally can target a village, a bandit camp or the world monster
+Gözcü, şef ve göçmen toplu saldırıya katılamaz	Scouts, chiefs and settlers can't join a rally
+Toplu saldırı için önce bir klana katıl	Join a clan first to start a rally
+Önce Toplanma Alanı kur	Build a Rally Point first
+Zaten açık bir çağrın var	You already have an open call
+Klanda en çok 4 çağrı açık olabilir	A clan can have at most 4 open calls
+Bu çağrı kapandı	This call is closed
+Bu çağrı senin klanında değil	This call belongs to another clan
+Bu çağrı zaten senin	This is your own call
+Bu çağrıya zaten katıldın	You have already joined this call
+Bu çağrı doldu	This call is full
+Bu birlik toplanma yerine yetişemez	These troops can't arrive in time
+Bu çağrıda askerin yok	You have no troops in this call
+Yoldaki arkadaşlarını bekle	Wait for your friends on the road
+Toplanan birliği klan ekranından dağıtabilirsin	You can disband a gathering army on the clan screen
+Toplu saldırının hedefi değişmez, yalnız geri çağrılabilir	A rally can't change its target, it can only be recalled
+Birliğe katılan asker yalnız geri çağrılabilir	Troops joining a rally can only be recalled
+Toplanma Alanın en çok	Your Rally Point holds at most
+asker alır	troops
+Yer kalmadı, en çok	Not enough room, at most
+asker sığar	more troops fit
+Toplu yağma	Joint raid
+Toplu saldırı	Rally
+Çağıran	Leader
+Yolda, {1} asker	On the way, {1} troops
+Katıl	Join
+Hemen yürü	March now
+Dağıt	Disband
+Askerimi geri çek	Withdraw my troops
+Yoldaki arkadaşların varınca erken yürüyebilirsin.	You can march early once your friends on the road arrive.
+birlik gücü	army power
+dayanışma	unity
+Haritada	On map
+{1} önderliğinde {2} oyuncu	{2} players led by {1}
+{1} {2} üzerine yürüyor	Marching on {1} {2}
+Yürüyenler	On the march
+Açık çağrılar	Open calls
+Şu an açık çağrı yok. Haritada bir köye, haydut kampına ya da dünya canavarına dokunup	There is no open call right now. Tap a village, a bandit camp or the world monster on the map and choose
+Klanı topla	Gather the clan
+Klan birlikte saldırır	The clan attacks together
+Biri çağrı açar, arkadaşları asker yollar. Süre dolunca herkes tek ordu olarak yürür. Katılan her arkadaş orduya	One player starts a call and friends send troops. When time is up, everyone marches as one army. Each friend who joins adds
+güç katar, en çok	power, up to
+Herkesi geri çağır	Recall everyone
+Orduyu yalnız çağrıyı açan geri çağırabilir.	Only the player who started the call can recall the army.
+Klanı topla:	Gather the clan:
+Çağrıyı aç	Start the call
+köyünde toplanılır, sonra	is the meeting place, then the army marches on
+{1} üzerine yürünür.	{1}.
+Ne kadar beklensin?	How long to wait?
+Senin askerlerin	Your troops
+Toplanma Alanın toplam	Your Rally Point holds
+asker alır. Seviyesi arttıkça yer açılır.	troops in total. Higher levels hold more.
+Katıl:	Join:
+Çağrı	Call
+Bu çağrı kapandı.	This call is closed.
+Bu çağrıya zaten katıldın.	You have already joined this call.
+Asker yolla	Send troops
+köyünde topluyor. Hedef	is gathering there. Target:
+Yürüyüşe kalan	Time until the march
+asker daha sığar.	more troops fit.
+varış	arrival
+En çok {1} asker sığar	At most {1} troops fit
+Çağrın klana duyuruldu	Your call was announced to the clan
+Birliğin toplanma yerine yürüyor	Your troops are marching to the meeting place
+Birlik yola çıktı	The army has set out
+Çağrı dağıtıldı, askerler dönüyor	The call was disbanded, troops are returning
+Askerlerin eve dönüyor	Your troops are coming home
+toplu saldırı çağrısı açık	rally calls open
+Ordunuz yolda	Your army is on the march
+Arkadaşlarınla tek ordu olarak yürü	March with your friends as one army
+{1} klanı topluyor: {2}	{1} is gathering the clan: {2}
+Klan toplanıyor	The clan is gathering
+Birliğe katılım	Joining a rally
+Birlikte: {1}	Together with: {1}
+Hedef {1} {2}	Target {1} {2}
+oyuncu birlikte	players together
+oyuncu birlikte saldırıyor	players are attacking together
+toplu saldırı çağrısı açtı: {1}	started a rally: {1}
+önderliğinde {1} oyuncu yola çıktı: {2}	set out with {1} players: {2}
+çağrısı dağıldı: {1}	disbanded the call: {1}
+{1} oyuncu birlikte yürüyor	{1} players march together
+Toplanıyor	Gathering

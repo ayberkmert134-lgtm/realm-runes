@@ -1,0 +1,94 @@
+Haydutlar	Bandits
+Demirhane {1}. seviye olmalı	Requires Smithy {1}
+Sur {1}. seviyeden {2}. seviyeye düştü.	The Wall dropped from level {1} to level {2}.
+{1} {2}. seviyeden {3}. seviyeye yıkıldı.	{1} was knocked down from level {2} to level {3}.
+İnşaat bitti	Construction finished
+{1}: {2} {3}. seviye oldu. Sıra boş, yenisini başlat.	{1}: {2} reached level {3}. The queue is empty, start a new job.
+Demirhane hazır	Smithy is ready
+{1}: {2} {3}. seviyeye yükseldi.	{1}: {2} reached level {3}.
+Akademi hazır	Academy is ready
+{1}: {2} araştırıldı.	{1}: {2} has been researched.
+Gemilerin döndü	Your ships are back
+{1} seferi bitti, ambarları boşalt.	The voyage to {1} is over, unload the holds.
+Depon doldu	Your storage is full
+{1}: hammadde taşıyor. Harcama zamanı!	{1}: resources are overflowing. Time to spend them!
+{1} maceradan döndü	{1!} is back from an adventure
+Bakalım neler buldu?	Let's see what they found.
+{1} yeniden ayakta	{1!} is back on their feet
+Kahramanın yeni maceraya hazır.	Your hero is ready for a new adventure.
+Araştırma tamamlandı	Research completed
+{1} hazır. Sıradaki buluşu seç.	{1} is ready. Choose the next discovery.
+Ordun döndü	Your army is back
+{1}: {2} asker vardı.	{1}: {2!} troops arrived.
+{1}: {2} asker vardı, {3} hammadde getirdi.	{1}: {2!} troops arrived with {3!} resources.
+Yeni arkadaşın var	You have a new friend
+{1} arkadaşlık isteğini kabul etti.	{1!} accepted your friend request.
+Arkadaşlık isteği	Friend request
+{1} seni arkadaş olarak eklemek istiyor.	{1!} wants to add you as a friend.
+Mesaj gönderdi	Sent a message
+Konum paylaştı	Shared a location
+Eşya paylaştı	Shared an item
+Kahramanını paylaştı	Shared their hero
+Savaş raporu paylaştı	Shared a battle report
+Çıkartma gönderdi	Sent a sticker
+{1} yeni mesaj	{1} new messages
+Haydutlar yolda!	Bandits are coming!
+Saldırı geliyor!	Attack incoming!
+Haydut akını, hedef {1}. Varış {2} sonra.	Bandit raid on {1}. Arrives in {2}.
+{1}, hedef {2}. Varış {3} sonra.	{1!} is attacking {2}. Arrives in {3}.
+Hedef {1}. Varış {2} sonra.	Target {1}. Arrives in {2}.
+{1} dakika	{1} min
+{1} saat	{1} h
+{1} saat {2} dakika	{1} h {2} min
+Kuzgunlar hazır!	The ravens are ready!
+Köyüne bir şey olursa haberin buradan gelecek.	If anything happens to your village, the news will arrive here.
+{1} indi!	{1} has landed!
+{1} haritada ({2}). Bütün oyuncular birlikte saldırabilir.	{1} is on the map ({2}). All players can attack together.
+Köyün düştü!	Your village has fallen!
+Köyün yağmalandı	Your village was raided
+Savunma başarılı!	Defense successful!
+{1} artık {2} yönetiminde.	{1} is now ruled by {2!}.
+{1}: {2} {3} hammadde götürdü.	{1}: {2!} took {3!} resources.
+{1}: {2} savunmanı kırdı ama eli boş döndü.	{1}: {2!} broke your defense but left empty-handed.
+{1}: {2} geri püskürtüldü.	{1}: {2!} was driven off.
+Birliklerin döndü	Your troops are back
+Köyünde işler bitti	Work in your village is done
+Şifren değişti	Your password was changed
+Kurtarma kodunla yeni bir şifre belirlendi.	A new password was set with your recovery code.
+Önce {1} kur	Build the {1} first
+{1} altına satıldı	Sold for {1} gold
+Bu ordu artık yolda değil	This army is no longer on the road
+Ordu hedefine vardı	The army has reached its target
+Kervanlar yönlendirilemez	Caravans can't be redirected
+Ordu yeni yola çıktı, birkaç saniye bekle	The army just set out, wait a few seconds
+Bu ordu çok yönlendirildi, artık yolunu değiştiremez	This army has been redirected too many times and can't change course again
+Ordu zaten dönüyor	The army is already returning
+Ganimet taşıyan ordu önce eve dönmeli	An army carrying loot must return home first
+Göçmenler yalnız geri çağrılabilir	Settlers can only be recalled
+Eve dönmesi için geri çağır	Use recall to bring it home
+Ordu zaten oraya gidiyor	The army is already heading there
+Casusluğa yalnız gözcüler gider	Only scouts can spy
+Gözcü, şef ve göçmen canavara gidemez	Scouts, chiefs and settlers can't fight the monster
+Buraya destek gönderilemez	You can't send support here
+Kendi köyüne saldıramazsın	You can't attack your own village
+Toplu saldırı köye, haydut kampına ya da dünya canavarına yapılır	A rally can target a village, a bandit camp or the world monster
+Gözcü, şef ve göçmen toplu saldırıya katılamaz	Scouts, chiefs and settlers can't join a rally
+Toplu saldırı için önce bir klana katıl	Join a clan first to start a rally
+Önce Toplanma Alanı kur	Build a Rally Point first
+Zaten açık bir çağrın var	You already have an open call
+Klanda en çok 4 çağrı açık olabilir	A clan can have at most 4 open calls
+Bu çağrı kapandı	This call is closed
+Bu çağrı senin klanında değil	This call belongs to another clan
+Bu çağrı zaten senin	This is your own call
+Bu çağrıya zaten katıldın	You have already joined this call
+Bu çağrı doldu	This call is full
+Bu birlik toplanma yerine yetişemez	These troops can't arrive in time
+Bu çağrıda askerin yok	You have no troops in this call
+Yoldaki arkadaşlarını bekle	Wait for your friends on the road
+Toplanan birliği klan ekranından dağıtabilirsin	You can disband a gathering army on the clan screen
+Toplu saldırının hedefi değişmez, yalnız geri çağrılabilir	A rally can't change its target, it can only be recalled
+Birliğe katılan asker yalnız geri çağrılabilir	Troops joining a rally can only be recalled
+Toplanma Alanın en çok {1} asker alır	Your Rally Point holds at most {1} troops
+Yer kalmadı, en çok {1} asker sığar	Not enough room, at most {1} more troops fit
+Klan toplanıyor!	The clan is gathering!
+{1} toplu saldırı çağrısı açtı, hedef {2}. {3} içinde katıl.	{1} started a rally against {2}. Join within {3}.
