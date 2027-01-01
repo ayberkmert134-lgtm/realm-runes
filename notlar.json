@@ -180,15 +180,19 @@
   "no": 5,
   "t": "2027-01-01",
   "uc": 1,
-  "ad": "Sandık düzeltmesi",
-  "ad_en": "Chest fix",
+  "ad": "Sandık ve savaş düzeltmeleri",
+  "ad_en": "Chest and battle fixes",
   "y": [],
   "y_en": [],
   "d": [
-   "Sandık yüklenirken ekrana dokununca çıkan hata giderildi"
+   "Sandık yüklenirken ekrana dokununca çıkan hata giderildi",
+   "Sandık açarken arka planda oluşan ses hatası",
+   "Savaş açılırken internet bir an kopunca efektlerin, savrulan taşların ve surun yeni görünümünün gelmemesi; oyun artık kendiliğinden yeniden deniyor"
   ],
   "d_en": [
-   "Fixed an error when tapping the screen while a chest is loading"
+   "Fixed an error when tapping the screen while a chest is loading",
+   "A background sound error when opening chests",
+   "Battle effects, flying rubble and the new wall look missing after a brief connection drop; the game now retries on its own"
   ]
  },
  {
