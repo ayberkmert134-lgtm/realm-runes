@@ -1,5 +1,25 @@
 [
  {
+  "no": 15,
+  "t": "2027-01-01",
+  "ad": "Kahraman becerileri",
+  "ad_en": "Hero skills",
+  "y": [
+   "Kahraman ekranına Beceri bölümü geldi: her kahramanın kendine ait bir öz gücü ve sekiz savaş becerisi var",
+   "Savaşta kahramanın öfkesi dolar, beceriler sırayla patlar",
+   "Üç kollu yetenek ağacı: Akın, Siper ve Bereket",
+   "Eski seviyelerin de puan verir, hemen dağıtabilirsin"
+  ],
+  "y_en": [
+   "The hero screen now has Skills: each hero has a signature power and eight battle skills",
+   "Your hero's fury fills during battle and sets off your skills one by one",
+   "A talent tree with three branches: Assault, Bulwark and Plenty",
+   "Levels you already earned count too, so you can spend points right away"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 14,
   "t": "2027-01-01",
   "ad": "Keşif sisi ve mağaralar",

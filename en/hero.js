@@ -54,11 +54,11 @@ H.worn = h => h.eq.slice(0, 7).filter(Boolean).length;
 H.sets = h => { const o = {}; h.eq.slice(0, 7).forEach(id => { if (id && id[2]) o[id[2]] = (o[id[2]] || 0) + 1; }); return Object.entries(o).map(([z, n]) => [+z, n]).sort((a, b) => b[1] - a[1]); };
 H.buff = (h, t = now()) => Object.entries(h.bf || {}).filter(([, b]) => b[1] > t); const tk = (h, k, t) => { let s = 0; for (const [z, n] of H.sets(h)) SB.forEach((q, i) => { if (n >= q) s += SET[z].b[i][k] || 0; }); const b = (h.bf || {})[k]; return s + (b && b[1] > (t || now()) ? b[0] : 0); }; const kit = (h, k) => { const n = H.worn(h); return H.KIT.reduce((s, q) => s + (n >= q[0] ? q[2][k] || 0 : 0), 0); };
 H.better = h => [...Array(8)].map((_, s) => { const id = h.eq[s]; let b = -1, q = id ? tierOf(id) : 0; h.bag.forEach((x, i) => { if (!isP(x) && slotOf(x) === s && tierOf(x) > q) { q = tierOf(x); b = i; } }); return b; });
-const al = (h, k, t) => H.sum(h, k) + kit(h, k) + tk(h, k, t);
-H.fx = (h, t) => { const l = H.lv(h.xp); return { pw: 80 + l * 12 + h.p[0] * 40 + al(h, 'pw', t), ob: h.p[1] * .5 + al(h, 'ob', t), db: h.p[2] * .5 + al(h, 'db', t), pr: h.p[3] * .5 + al(h, 'pr', t), ar: Math.min(70, al(h, 'ar', t)), sp: Math.min(100, al(h, 'sp', t)), xp: al(h, 'xp', t), rg: 6 * (1 + al(h, 'rg', t) / 100), ad: Math.min(80, al(h, 'ad', t)) }; };
+const al = (h, k, t) => H.sum(h, k) + kit(h, k) + tk(h, k, t) + E.beceri.tal(h, k);
+H.fx = (h, t) => { const l = H.lv(h.xp); return { pw: 80 + l * 12 + h.p[0] * 40 + al(h, 'pw', t), ob: h.p[1] * .5 + al(h, 'ob', t), db: h.p[2] * .5 + al(h, 'db', t), pr: h.p[3] * .5 + al(h, 'pr', t), ar: Math.min(70, al(h, 'ar', t)), sp: Math.min(100, al(h, 'sp', t)), xp: al(h, 'xp', t), rg: 6 * (1 + al(h, 'rg', t) / 100), ad: Math.min(80, al(h, 'ad', t)), rh: E.beceri.tal(h, 'rh') }; };
 H.hp = (h, t) => h.hp <= 0 ? 0 : Math.min(100, h.hp + Math.max(0, (t || now()) - h.t) / E.H * H.fx(h).rg);
 /* savaşa giden özet */
-H.snap = (h, t) => { const f = H.fx(h, t); return { g: h.g, n: h.n, lv: H.lv(h.xp), pw: f.pw, ob: f.ob, db: f.db, ar: f.ar, sp: f.sp, hp: Math.round(H.hp(h)) }; };
+H.snap = (h, t, tr) => { const f = H.fx(h, t); return { g: h.g, n: h.n, lv: H.lv(h.xp), pw: f.pw, ob: f.ob, db: f.db, ar: f.ar, sp: f.sp, hp: Math.round(H.hp(h)), ...(h.sk ? { sk: E.beceri.ozet(h, tr == null ? (G.P[G.uid] || {}).tr || 0 : tr), rh: f.rh } : {}) }; };
 H.hurt = (s, loss) => loss >= .995 ? s.hp : Math.min(s.hp, Math.round(loss * 90 * (1 - s.ar / 100)) + (loss > 0 ? 1 : 0));
 H.kills = (tr, l) => l.reduce((s, n, i) => s + n * (E.U[tr][i].up || 1), 0);
 H.rvCost = h => { const c = 200 + H.lv(h.xp) * 150; return [c, c, c, c, 0]; }; H.rvTime = h => Math.min(60, 5 + H.lv(h.xp) * 2) * 6e4;
@@ -79,7 +79,7 @@ const mv = o => Object.values(G.M).find(m => m.h && m.o === o);
 G.heroHome = (o = G.uid) => { const h = (G.P[o] || {}).h; if (!h) return null; const v = G.V[h.home]; return v && v.o === o && v.kind === 'v' ? h.home : Object.keys(G.V).filter(k => G.V[k].o === o && G.V[k].kind === 'v').sort((a, b) => G.V[a].born - G.V[b].born)[0]; };
 G.heroSt = () => { const h = G.hero(), t = now(); if (!h) return null; if (h.rv && h.rv > t) return 'rv'; if (h.hp <= 0) return 'dead'; if (h.av) return 'av'; if (hb > t || mv(G.uid)) return 'mv'; return 'home'; };
 /* köyü savunan kahraman (herhangi bir oyuncunun) */
-G.heroAt = (k, o, t) => { const h = (G.P[o] || {}).h; if (!h || h.hp <= 0 || (h.rv && h.rv > t) || (h.av && h.av.e > t) || G.heroHome(o) !== k || mv(o)) return null; return H.snap(h, t); };
+G.heroAt = (k, o, t) => { const h = (G.P[o] || {}).h; if (!h || h.hp <= 0 || (h.rv && h.rv > t) || (h.av && h.av.e > t) || G.heroHome(o) !== k || mv(o)) return null; return H.snap(h, t, (G.P[o] || {}).tr || 0); };
 G.heroPr = k => { const h = G.hero(); return h && h.hp > 0 && G.heroHome() === k ? H.fx(h).pr : 0; };
 const put = h => G.setMe({ h }), cp = () => { const h = JSON.parse(JSON.stringify(G.hero())); while (h.eq.length < 8) h.eq.push(''); for (const k in h.bf || {}) if (h.bf[k][1] <= now()) delete h.bf[k]; return h; }, bad = s => (G.note(s, 'bad'), false);
 const settle = h => { h.hp = H.hp(h); h.t = now(); return h; };

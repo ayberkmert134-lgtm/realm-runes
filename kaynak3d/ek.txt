@@ -333,3 +333,86 @@ Kâşif {1} altıgen açtı	Explorer uncovered {1} hexes
 Kahramanın çantasında	In your hero's bag
 {1} çevresinde	Around {1}
 altıgenlik sis dağıldı.	hexes of fog cleared.
+Rün Fırtınası	Rune Storm
+Baltasındaki rünler patlar, şimşekler düşman safına iner.	The runes on his axe erupt and lightning strikes the enemy lines.
+Kuzgun Dalışı	Raven Dive
+Yüzlerce kuzgun düşmanın gözünü karartır.	Hundreds of ravens blind the enemy.
+Kum Kasırgası	Sand Cyclone
+Palalarıyla döner, çölü ayağa kaldırır.	He spins with his scimitars and raises the desert.
+Bin Ok	Thousand Arrows
+Gökyüzü bir an için oktan kararır.	For a moment the sky goes dark with arrows.
+Yaşayan Duvar	Living Wall
+Kökler topraktan fırlar, ordunun önünde kalkan olur.	Roots burst from the ground and shield the army.
+Orman Nefesi	Breath of the Forest
+Zümrüt ışık yaralıları ayağa kaldırır.	Emerald light puts the wounded back on their feet.
+Kalkan Kıran	Shieldbreaker
+Düşmanın ön safını dağıtır.	Scatters the enemy front line.
+Savaş Narası	War Cry
+Ordu tek ses olur, daha sert vurur.	The army roars as one and hits harder.
+Demir Duvar	Iron Wall
+Köyünü savunurken saflar kilitlenir.	Ranks lock together when defending your village.
+Şifa Halkası	Healing Circle
+Yaralıların bir kısmı savaştan sağ döner.	Some of the wounded survive the battle.
+Kor Vuruşu	Ember Strike
+Kahramanın silahı alev alır.	The hero's weapon bursts into flame.
+Hendek Ustası	Siege Master
+Koçbaşı ve mancınıklar tam yerini bulur.	Rams and catapults hit exactly where they should.
+Ganimet Gözü	Eye for Loot
+Askerler daha çok yük taşır.	Troops carry more.
+Buz Zinciri	Ice Chains
+Düşman yerinden kıpırdayamaz.	The enemy is frozen in place.
+Akın	Assault
+Keskin Göz	Keen Eye
+Ağır El	Heavy Hand
+Öfke	Fury
+Yol Aslanı	Road Lion
+Savaş Lordu	Warlord
+Siper	Bulwark
+Sağlam Duruş	Firm Stance
+Kalın Deri	Thick Skin
+Can Suyu	Second Wind
+Soğukkanlı	Cold Blood
+Kale Muhafızı	Castle Guard
+Tarla Dostu	Friend of the Fields
+Meraklı	Curious
+İzci	Pathfinder
+Toplayıcı	Gatherer
+Bolluk Eli	Hand of Plenty
+Beceri puanın yok	You have no skill points
+Kahramanın seviyesi yetmiyor	Your hero's level is too low
+Kahraman dönünce değiştirebilirsin	You can change this when your hero returns
+Önce bu beceriyi öğren	Learn this skill first
+Önce bir önceki yeteneği 2. seviyeye getir	Raise the previous talent to level 2 first
+Beceri	Skills
+{1} darbe gücü	{1} strike power
+Düşman gücü −%{1}	Enemy power −{1}%
+Asker kaybı −%{1}	Troop losses −{1}%
+Kuşatma gücü +%{1}	Siege power +{1}%
+Taşıma +%{1}	Carrying +{1}%
+Öfke +{1}	Fury +{1}
+Toplama hızı +%{1}	Gathering speed +{1}%
+Kâşif hızı +%{1}	Explorer speed +{1}%
+Geliştir	Upgrade
+{1} beceri puanın var	You have {1} skill points
+Öğrenilmedi	Not learned
+Puanları geri al (50 altın)	Take points back (50 gold)
+Öz güç	Signature power
+Her kahraman seviyesi bir puan verir	Each hero level gives one point
+Savaş becerileri	Battle skills
+{1} / 2 kuşanık	{1} / 2 equipped
+Yetenek ağacı	Talent tree
+Savaşta kahramanın öfkesi dolar. Savaş ne kadar çekişmeliyse o kadar çok dolar ve sıradaki beceriyi patlatır: önce kuşandığın iki beceri, en sonda öz gücün.	Your hero's fury builds during battle. The closer the fight, the more it fills and sets off the next skill: first your two equipped skills, then your signature power.
+Şimdi	Now
+Sonraki seviye	Next level
+Önce {1} 2. seviye olmalı	{1} must be level 2 first
+Geliştir (1 puan)	Upgrade (1 point)
+Puanın yok	No points
+Öz güç, öfke tam dolunca	Signature power, when fury is full
+Savaş becerisi	Battle skill
+Öğrenince	When learned
+Kahraman {1}. seviye olmalı	Hero must be level {1}
+Öğren (1 puan)	Learn (1 point)
+Beceri gelişti	Skill improved
+Yetenek gelişti	Talent improved
+Puanların geri geldi	Your points were returned
+Patlayan beceriler:	Skills triggered:

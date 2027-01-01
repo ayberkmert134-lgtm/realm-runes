@@ -99,3 +99,8 @@ Orada mağara yok	There is no cave there
 Bu mağaraya bu hafta girdin	You already entered this cave this week
 Haritanın daha fazlasını açmalısın	You need to uncover more of the map
 Kâşifler yolda emir almaz	Explorers can't take orders on the road
+Beceri puanın yok	You have no skill points
+Kahramanın seviyesi yetmiyor	Your hero's level is too low
+Kahraman dönünce değiştirebilirsin	You can change this when your hero returns
+Önce bu beceriyi öğren	Learn this skill first
+Önce bir önceki yeteneği 2. seviyeye getir	Raise the previous talent to level 2 first
