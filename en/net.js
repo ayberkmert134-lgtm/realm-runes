@@ -23,7 +23,7 @@ function local() {
     sub(c, o, cb) { const run = () => { let l = Object.keys(D).filter(p => p.startsWith(c + '/') && p.slice(c.length + 1).indexOf('/') < 0).map(p => [p.slice(c.length + 1), D[p]]); (o.where || []).forEach(([f, , v]) => l = l.filter(x => x[1][f] === v)); if (o.order) { const [f, d] = o.order; l.sort((a, b) => (a[1][f] - b[1][f]) * (d === 'desc' ? -1 : 1)); } if (o.limit) l = l.slice(0, o.limit); cb(clone(Object.fromEntries(l)), false); }; const s = { c, run }; subs.push(s); run(); return () => subs.splice(subs.indexOf(s), 1); } };
 }
 /* --- durum --- */
-const G = window.G = { uid: null, W: null, P: {}, V: {}, M: {}, A: {}, O: {}, R: {}, C: {}, AC: {}, cur: null, ready: false, owner: false, err: null, seen: {} };
+const G = window.G = { uid: null, W: null, P: {}, V: {}, M: {}, A: {}, O: {}, DR: {}, KL: {}, SZ: {}, R: {}, C: {}, AC: {}, cur: null, ready: false, owner: false, err: null, seen: {} };
 let RM = null, OP = null, S, raw = {}, pend = {}, Q = Promise.resolve(), changed = () => {}, note = () => {}, unA, unAid;
 const enq = f => { if (RM) return Promise.resolve({}); const r = Q.then(f); Q = r.catch(e => { console.warn('rr', e && (e.code || e.message || e)); if (e && e.code === 'quota_exceeded') note("The world is full, no new entries can be added.", 'bad'); if (e && e.code === 'invalid_argument' && !S.solo) note("You have no write access in this world.", 'bad'); }); return r; };
 G.mine = () => Object.keys(G.V).filter(k => G.V[k].o === G.uid && G.V[k].kind === 'v').sort((a, b) => G.V[a].born - G.V[b].born);
@@ -32,7 +32,7 @@ G.allyOf = o => Object.keys(G.A).find(a => G.A[a].m && G.A[a].m[o]);
 G.myAlly = () => G.allyOf(G.uid);
 G.rel = o => o === G.uid ? 'me' : o === 'npc' ? 'npc' : G.myAlly() && G.allyOf(o) === G.myAlly() ? 'ally' : 'foe';
 G.at = k => { if (G.V[k]) return G.V[k]; const w = E.wild(k, G.W, now()); return w; };
-G.vname = k => { const b = G.bossAt && G.bossAt(k); if (b) return E.boss.N[b.ty].n; const v = G.at(k); return v ? v.n : "Empty land"; };
+G.vname = k => { const b = G.bossAt && G.bossAt(k); if (b) return E.boss.N[b.ty].n; const v = G.at(k); const z = !v && E.topla && k && E.topla.damar(k); return v ? v.n : z ? E.topla.N[z.t] : "Empty land"; };
 G.popOf = o => Object.values(G.V).reduce((s, v) => s + (v.o === o && v.kind === 'v' ? E.pop(v) : 0), 0);
 G.moves = () => Object.entries(G.M).map(([i, m]) => ({ id: i, ...m })).sort((a, b) => a.arr - b.arr);
 G.busyMerch = k => G.moves().filter(m => m.k === 'trd' && m.from === k && m.arr > now()).reduce((s, m) => s + (m.mc || 1), 0) + Object.values(G.O).filter(o => o.v === k).reduce((s, o) => s + o.mc, 0);
@@ -65,7 +65,7 @@ G.send = function (from, to, k, u, o) {
 /* yoldaki orduya emir: 'ret' geri çağırır, ötekiler yeni hedefe çevirir. Yalnız sunucuda çalışır; ordu bulunduğu yerden devam eder */
 G.march = async (i, to, k, tg) => {
   const no = t => { note(t, 'bad'); return false; }, t = now(), m = G.M[i]; if (!m || m.o !== G.uid) return no("This army is no longer on the road"); if (m.arr <= t + 1500) return no("The army has reached its target");
-  const ret = m.k === 'ret'; if (['kes', 'mag', 'ked'].includes(m.k)) return no("Explorers can't take orders on the road"); if (m.k === 'kur') return no("You can disband a gathering army on the clan screen"); if (!ret && !['atk', 'raid', 'sco', 'sup', 'set', 'boss', 'kat'].includes(m.k)) return no("Caravans can't be redirected"); if (k !== 'ret' && (m.bl || m.k === 'kat')) return no(m.bl ? "A rally can't change its target, it can only be recalled" : "Troops joining a rally can only be recalled");
+  const ret = m.k === 'ret'; if (['kes', 'mag', 'ked'].includes(m.k)) return no("Explorers can't take orders on the road"); if (m.k === 'dmt') return G.dmr.don(i); if (m.k === 'dmg' && k !== 'ret') return no("A gathering party can only be called back"); if (m.k === 'kur') return no("You can disband a gathering army on the clan screen"); if (!ret && !['atk', 'raid', 'sco', 'sup', 'set', 'boss', 'kat', 'dmg'].includes(m.k)) return no("Caravans can't be redirected"); if (k !== 'ret' && (m.bl || m.k === 'kat')) return no(m.bl ? "A rally can't change its target, it can only be recalled" : "Troops joining a rally can only be recalled");
   if (t - m.dep < 4000) return no("The army just set out, wait a few seconds"); if ((m.yn || 0) >= 20) return no("This army has been redirected too many times and can't change course again");
   const a = E.where(m, t), sp = E.speed(m.tr, m.u, m.tx), hz = 1 + (m.h ? m.h.sp : 0) / 100, home = ret ? m.to : m.from, git = x => t + E.travel(a, x, sp) / hz, ortak = { o: m.o, u: m.u, up: m.up, tr: m.tr, ...(m.tx ? { tx: m.tx } : {}), a, pi: i, yn: (m.yn || 0) + 1, dep: t }, koy = async d => { await S.set('moves/' + rid(), d); await S.del('moves/' + i); return true; };
   if (k === 'ret') { if (ret) return no("The army is already returning"); for (const [j, p] of (m.bl || []).entries()) await S.set('moves/' + i + 'b' + j, { k: 'ret', o: p.o, from: m.to, to: p.v, u: p.u, up: p.up, tr: p.tr, ...(p.tx ? { tx: p.tx } : {}), a, yn: 20, r: [0, 0, 0, 0, 0], dep: t, arr: t + E.travel(a, p.v, E.speed(p.tr, p.u, p.tx)) }); return koy({ k: 'ret', from: m.to, to: home, ...ortak, r: [0, 0, 0, 0, 0], arr: git(home), ...(m.h ? { h: m.h } : {}) }); }
@@ -96,7 +96,7 @@ async function land(i, m) {
   const mp = 'moves/' + i; if (!await S.lock(mp, 12000)) return; const live = await S.get(mp); if (!live || !live.k) { await S.del(mp); delete G.M[i]; return; } m = live; const at = m.arr;
   const back = (u, r, h = m.h) => E.sum(u) || (r && E.sum(r)) || h ? S.set('moves/' + i + 'r', { k: 'ret', o: m.o, from: m.to, to: m.from, u, up: m.up, tr: m.tr, ...(m.tx ? { tx: m.tx } : {}), r: r || [0, 0, 0, 0, 0], dep: at, arr: at + E.travel(m.from, m.to, E.sum(u) ? E.speed(m.tr, u, m.tx) : h ? 14 : 6) / (1 + (h ? h.sp : 0) / 100), ...(h ? { h } : {}) }) : null; const hq = (v, e) => { v.hq = (v.hq || []).concat(e).slice(-12); };
   const seen = v => (v.dn || []).includes(i), mark = v => v.dn = (v.dn || []).concat(i).slice(-14);
-  let k = m.k; const tv = G.at(m.to), bl = m.bl || []; if (k === 'kur') return G.tp.cik(i, m); if (k === 'kes' || k === 'mag' || k === 'ked') return G.kes.var(i, m); if (k === 'kat') { if (!await G.tp.var(m, at)) await back(m.u); await S.del(mp); delete G.M[i]; return; }
+  let k = m.k; const tv = G.at(m.to), bl = m.bl || []; if (k === 'kur') return G.tp.cik(i, m); if (k === 'dmg') return G.dmr.var(i, m); if (k === 'dmt') return G.dmr.bit(i, m, at); if (k === 'kes' || k === 'mag' || k === 'ked') return G.kes.var(i, m); if (k === 'kat') { if (!await G.tp.var(m, at)) await back(m.u); await S.del(mp); delete G.M[i]; return; }
   /* toplu saldırıda herkes kendi köyüne döner */ const yay = async f => { for (const [j, p] of bl.entries()) { const [u, r] = f(p, j); if (E.sum(u)) await S.set('moves/' + i + 'b' + j, { k: 'ret', o: p.o, from: m.to, to: p.v, u, up: p.up, tr: p.tr, ...(p.tx ? { tx: p.tx } : {}), r: r || [0, 0, 0, 0, 0], dep: at, arr: at + E.travel(p.v, m.to, E.speed(p.tr, u, p.tx)) }); } };
   if ((k === 'atk' || k === 'raid' || k === 'sco') && tv && tv.o === m.o) k = tv.kind === 'oasis' ? 'none' : 'sup';
   if ((k === 'atk' || k === 'raid' || k === 'sco') && tv && tv.o !== 'npc' && m.o !== 'npc' && G.P[tv.o] && G.P[tv.o].prot > at) k = 'none'; if (bl.length && (k === 'sup' || tv && tv.o !== m.o && bl.some(p => p.o === tv.o))) k = 'none';
@@ -242,6 +242,7 @@ G.start = async function ({ db, uid, owner, on, toast }) {
     S.sub('moves', {}, (m, c) => { const o = {}; for (const k in m) if (m[k].k) o[k] = m[k]; G.M = o; got('moves', c); changed('m'); }, er);
     S.sub('allies', {}, (m, c) => { const o = {}; for (const k in m) if (m[k].n) o[k] = m[k]; G.A = o; got('allies', c); changed('a'); ally(); }, er); });
   S.sub('reports', { where: [['to', '==', G.uid]], order: ['t', 'desc'], limit: 60 }, m => { const old = G.R; G.R = m; changed('r', Object.keys(m).filter(k => !old[k])); });
+  for (const [c, q] of [['damar', 'DR'], ['kule', 'KL'], ['sezon', 'SZ']]) S.sub(c, {}, m => { G[q] = m; changed('v'); });
   S.sub('boss', {}, m => { const o = {}; for (const k in m) if (m[k].mx) o[k] = m[k]; G.BS = o; changed('b'); });
   S.sub('wars', {}, m => { const o = {}; for (const k in m) if (m[k].st && m[k].p) o[k] = m[k]; G.WR = o; changed('w'); });
   S.sub('chat', { order: ['t', 'desc'], limit: 70 }, m => { G.C = m; changed('c'); });
@@ -256,8 +257,8 @@ G.start = async function ({ db, uid, owner, on, toast }) {
 /* ---- çevrimiçi sürüm: telefon yalnız gösterir (remote), kayıt sunucuda tutulur (serve) ---- */
 G.remote = o => { RM = o; G.rm = 1; }; G.op = x => OP = x === null ? null : { k: [], p: [] };
 G.release = op => { if (!op) return; for (const k of op.k) { if (--pend[k] <= 0) { pend[k] = 0; if (raw[k]) G.V[k] = clone(raw[k]); } } for (const [k, v] of op.p) if (ov[k] === v) { delete ov[k]; if (RM.me && k in RM.me()) G.P[G.uid] = { ...G.P[G.uid], [k]: RM.me()[k] }; } changed('v'); };
-G.serve = (store, uid, nt) => { S = store; G.S = S; G.uid = uid; note = nt; G.srv = 1; G.ready = true; G.BS = {}; G.WR = {}; };
-G.mirror = (c, i, d) => { if (c === 'villages') { if (d && d.o) { raw[i] = d; if (!pend[i]) G.V[i] = clone(d); } else { delete raw[i]; delete G.V[i]; } return; } if (c === 'world') { if (d) G.W = d; return; } const m = { players: 'P', moves: 'M', allies: 'A', offers: 'O', boss: 'BS', wars: 'WR', chat: 'C', achat: 'AC', reports: 'R', dost: 'FR', mesaj: 'DM' }[c]; if (!m || c === 'reports' && d && d.to !== G.uid) return; if (d) G[m][i] = c === 'players' && i === G.uid ? { ...clone(d), ...ov } : clone(d); else delete G[m][i]; };
+G.serve = (store, uid, nt) => { S = store; G.S = S; G.uid = uid; note = nt; G.srv = 1; G.ready = true; G.BS = {}; G.WR = {}; G.DR = {}; G.KL = {}; G.SZ = {}; };
+G.mirror = (c, i, d) => { if (c === 'villages') { if (d && d.o) { raw[i] = d; if (!pend[i]) G.V[i] = clone(d); } else { delete raw[i]; delete G.V[i]; } return; } if (c === 'world') { if (d) G.W = d; return; } const m = { players: 'P', moves: 'M', allies: 'A', offers: 'O', damar: 'DR', kule: 'KL', sezon: 'SZ', boss: 'BS', wars: 'WR', chat: 'C', achat: 'AC', reports: 'R', dost: 'FR', mesaj: 'DM' }[c]; if (!m || c === 'reports' && d && d.to !== G.uid) return; if (d) G[m][i] = c === 'players' && i === G.uid ? { ...clone(d), ...ov } : clone(d); else delete G[m][i]; };
 G.drain = async () => { let a, b; do { a = Q; b = QC; await a; await b; } while (a !== Q || b !== QC); };
 G.landOne = land; G.bandits = banditTick;
 G.wipe = async () => { if (S.solo) { S.wipe(); return; } for (const [c, m] of [['moves', G.M], ['offers', G.O], ['chat', G.C], ['villages', G.V], ['allies', G.A], ['players', G.P], ['reports', G.R], ['boss', G.BS || {}], ['wars', G.WR || {}]]) for (const k in m) await S.del(c + '/' + k); await S.del('world/main'); };

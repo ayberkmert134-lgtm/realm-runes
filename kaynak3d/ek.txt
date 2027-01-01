@@ -416,3 +416,55 @@ Beceri gelişti	Skill improved
 Yetenek gelişti	Talent improved
 Puanların geri geldi	Your points were returned
 Patlayan beceriler:	Skills triggered:
+Ulu kütükler	Great Logs
+Kil havuzu	Clay Pool
+Demir damarı	Iron Vein
+Yaban başağı	Wild Grain
+Altın damarı	Gold Vein
+Orada toplanacak kaynak yok	There is nothing to gather there
+Gözcü, şef ve göçmen kaynak toplayamaz	Scouts, chiefs and settlers cannot gather
+Orada zaten bir birliğin var	You already have a party there
+Toplayan birliklerin hepsi görevde	All your gathering parties are busy
+Bu damar tükendi	This deposit is exhausted
+Burada klan arkadaşın topluyor	A clanmate is gathering here
+Bu birlik artık damarda değil	This party is no longer at the deposit
+Toplayan birlik yalnız geri çağrılabilir	A gathering party can only be called back
+Toplamaya gidiyor	Going to gather
+Topluyor	Gathering
+Bütün birlikler	All parties
+Kaynaklar	Resources
+Tükendi,	Exhausted, refills in
+Saatte {1} toplanır	Gathers {1} per hour
+{1} askerle topluyor	Gathering with {1} troops
+Birliğin yolda {1}	Your party is on its way {1}
+Saldır ve damarı al	Attack and take it
+Kaynak topla	Gather
+Topluyor:	Gathering:
+Yolda	On the way
+Eve dön	Return home
+Orada toplanacak kaynak yok.	There is nothing to gather there.
+{1} burada topluyor. Kazanırsan topladığını da alırsın.	{1} is gathering here. If you win, you also take what they gathered.
+{1} hazır · yük {2}	{1} ready · carries {2}
+Yetecek kadar seç	Pick just enough
+Göndereceğin askerleri seç. Çok yük taşıyan asker daha çok getirir.	Choose the troops to send. Troops that carry more bring back more.
+altın	gold
+Birlik damara yürüyor	The party is marching to the deposit
+Birlik topladığıyla eve dönüyor	The party is returning with what it gathered
+altıgen	hexes
+Topla	Gather
+Şu an toplayan birliğin yok.	You have no gathering parties right now.
+Toplanma Alanı 10. seviyeye gelince üçüncü birlik açılır.	A third party unlocks when your Rally Point reaches level 10.
+Açık haritada boş damar yok. Keşfettikçe yenilerini bulursun.	No free deposits on the open map. Explore to find more.
+Rakiplerin topladığı yerler	Where rivals are gathering
+Haritadan kaynak topla	Gather from the map
+Damara asker yolla, toplayıp eve getirsin. Rakipler birliğini basıp topladığını alabilir. Damarlar her üç günde bir dolar.	Send troops to a deposit to gather and bring it home. Rivals can raid your party and take what it gathered. Deposits refill every three days.
+Birliklerin	Your parties
+Yakındaki damarlar	Nearby deposits
+Damar doluydu, birlik geri döndü	The deposit was taken, your party turned back
+{1}: kaynak toplandı	{1}: resources gathered
+damar senin	the deposit is yours
+{1} toplayan birliğine saldırdı	{1} attacked your gathering party
+orada topluyor. Klan arkadaşına ya da koruma altındaki oyuncuya saldırılmaz.	is gathering there. You cannot attack clanmates or players under protection.
+Toplanan	Gathered
+Birlik bunu köye taşıyor.	The party is carrying this to your village.
+Tükendi, yeniden dolmasına	Exhausted, refills in

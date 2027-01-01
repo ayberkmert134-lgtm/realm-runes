@@ -79,7 +79,7 @@ function flows({ G, D, J }) {
     if (p.startsWith('reports/') && d.R && d.to === d.a && d.d && d.d !== 'npc' && d.d !== d.a) { const n = Math.round((d.R.loot || []).reduce((a, b) => a + b, 0)); if (n > 0) L.push({ a: d.d, b: d.a, n, k: 'y' }); } } return L.filter(x => /^[0-9a-f-]{36}$/.test(x.a) && /^[0-9a-f-]{36}$/.test(x.b));
 }
 export async function tick(GAME, q) { const n = (await q("select count(*)::int n from rr.docs where col = 'moves' and not del and (d->>'arr')::numeric <= extract(epoch from now()) * 1000", []))[0].n, r = n ? await play(GAME, q, null, '', {}) : {}, L = await due(q); L.wake = r.wake; return L; }
-const COLS = "('world','players','villages','moves','allies','boss','wars','offers')";
+const COLS = "('world','players','villages','moves','allies','boss','wars','offers','damar','kule','sezon')";
 /* q(sql, değerler) → satırlar; tek bir işlem (transaction) içinde çağrılır */
 export async function play(GAME, q, uid, acct, body) {
   await q('select pg_advisory_xact_lock(7411)', []); const none = !uid; if (none) uid = '-'; const cmds = Array.isArray(body.cmds) ? body.cmds.slice(0, 12) : [], chat = cmds.some(c => c && ['say', 'react', 'unsay'].includes(c.c)), dms = cmds.some(c => c && ['dm', 'dmDel', 'fr.no', 'fr.blk'].includes(c.c));
@@ -114,5 +114,5 @@ export async function play(GAME, q, uid, acct, body) {
 export async function erase(GAME, q, uid, acct) {
   const a = (await q("select id from rr.docs where col = 'allies' and not del and d->'m' ? $1", [uid]))[0]; if (a) await play(GAME, q, uid, acct, { cmds: [{ c: 'clan.leave', a: [a.id] }], since: 9e15 });
   await q('select pg_advisory_xact_lock(7411)', []); const v = (await q("select nextval('rr.ver')::text v", []))[0].v;
-  await q("update rr.docs set d = null, del = true, v = $2::text::bigint, at = now() where not del and ((col = 'players' and id = $1) or (col in ('villages','moves','offers') and d->>'o' = $1 and not coalesce(jsonb_array_length(d->'bl') > 0, false)) or (col = 'reports' and d->>'to' = $1) or (col in ('chat','achat') and d->>'u' = $1) or (col = 'dost' and position($1 in id) > 0) or (col = 'mesaj' and $1 in (d->>'u', d->>'o')))", [uid, String(v)]);
+  await q("update rr.docs set d = null, del = true, v = $2::text::bigint, at = now() where not del and ((col = 'players' and id = $1) or (col in ('villages','moves','offers','damar') and d->>'o' = $1 and not coalesce(jsonb_array_length(d->'bl') > 0, false)) or (col = 'reports' and d->>'to' = $1) or (col in ('chat','achat') and d->>'u' = $1) or (col = 'dost' and position($1 in id) > 0) or (col = 'mesaj' and $1 in (d->>'u', d->>'o')))", [uid, String(v)]);
 }

@@ -27,7 +27,7 @@ const fire = c => subs.filter(s => s.c === c).forEach(s => s.run());
 function apply(s, full) {
   const d = s.t - real(); if (first || Math.abs(d - off) > 1500) off = d; const T0 = !first && G.techs && G.P[G.uid] ? G.techs() : null, ch = new Set(), sea = []; if (full) { for (const c in D) ch.add(c); D = {}; }
   for (const [c, i, x] of s.d) { ch.add(c); D[c] = D[c] || {}; if (x) { if (c === 'reports' && x.k === 'sea' && !D[c][i] && !first && now() - x.t < 2e4) sea.push(x); D[c][i] = window.RR_T ? RR_T.doc(c, x) : x; } else delete D[c][i]; }
-  ver = Math.max(ver, s.v); const same = s.c === clan; clan = s.c; for (const c of ['world', 'players', 'villages', 'moves', 'allies', 'reports', 'boss', 'wars', 'dost', 'mesaj', 'chat', 'offers', 'achat']) if (ch.has(c)) fire(c);
+  ver = Math.max(ver, s.v); const same = s.c === clan; clan = s.c; for (const c of ['world', 'players', 'villages', 'moves', 'allies', 'reports', 'boss', 'wars', 'dost', 'mesaj', 'chat', 'damar', 'kule', 'sezon', 'offers', 'achat']) if (ch.has(c)) fire(c);
   sea.forEach(x => { const l = (x.s || []).map((n, i) => n - ((x.l || [])[i] || 0)); if (window.Sea && l.some(n => n > 0)) window.Sea.ret(l); });
   if (T0) { const T1 = G.techs(); T1.forEach((l, i) => { if (l > T0[i] && G.techDone) G.techDone(i, l); }); }
   return same;

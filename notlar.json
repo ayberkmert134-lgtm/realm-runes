@@ -1,5 +1,25 @@
 [
  {
+  "no": 16,
+  "t": "2027-01-01",
+  "ad": "Haritadan kaynak toplama",
+  "ad_en": "Gather from the map",
+  "y": [
+   "Haritada kaynak damarları çıktı: kütük, kil, demir, başak ve altın. Asker yolla, toplayıp eve getirsin",
+   "Rakibin topladığı damara saldırıp topladığını alabilirsin, o da seninkine",
+   "Keşif ekranına Kaynaklar bölümü eklendi: birliklerin, yakındaki damarlar ve kalan süreler burada",
+   "Üç boyutlu haritada toplayan birliğin kampı ve çalışan işçileri görünür"
+  ],
+  "y_en": [
+   "Resource deposits appeared on the map: logs, clay, iron, grain and gold. Send troops to gather and bring it home",
+   "You can attack a deposit a rival is gathering and take what they have, and they can do the same to you",
+   "The Explore screen has a new Resources tab with your parties, nearby deposits and timers",
+   "On the 3D map you can see the camp and the workers of gathering parties"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 15,
   "t": "2027-01-01",
   "ad": "Kahraman becerileri",

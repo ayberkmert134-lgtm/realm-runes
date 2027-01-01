@@ -104,3 +104,16 @@ Kahramanın seviyesi yetmiyor	Your hero's level is too low
 Kahraman dönünce değiştirebilirsin	You can change this when your hero returns
 Önce bu beceriyi öğren	Learn this skill first
 Önce bir önceki yeteneği 2. seviyeye getir	Raise the previous talent to level 2 first
+Ulu kütükler	Great Logs
+Kil havuzu	Clay Pool
+Demir damarı	Iron Vein
+Yaban başağı	Wild Grain
+Altın damarı	Gold Vein
+Orada toplanacak kaynak yok	There is nothing to gather there
+Gözcü, şef ve göçmen kaynak toplayamaz	Scouts, chiefs and settlers cannot gather
+Orada zaten bir birliğin var	You already have a party there
+Toplayan birliklerin hepsi görevde	All your gathering parties are busy
+Bu damar tükendi	This deposit is exhausted
+Burada klan arkadaşın topluyor	A clanmate is gathering here
+Bu birlik artık damarda değil	This party is no longer at the deposit
+Toplayan birlik yalnız geri çağrılabilir	A gathering party can only be called back
