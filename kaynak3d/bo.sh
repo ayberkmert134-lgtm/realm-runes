@@ -17,10 +17,11 @@ for d in ('','en/'):
     r("BT.close = function () { BT.on = false;","BT.close = function () { BT.on = false; if (s3) { s3 = 0; window.R3.savasCik(); }")
     r("BT.frame = function (ts) { if (!BT.on || !B) return;","BT.frame = function (ts) { if (!BT.on || !B || bek) return;")
     open('out/'+d+'savas3.js','w').write(q)
+assert t.count('manifest.webmanifest')==1; t=t.replace('manifest.webmanifest','manifest3d.webmanifest'); import json; m=json.load(open('/home/claude/on/out/manifest.webmanifest')); m.update(name='Realm & Runes 3D',short_name='Realm 3D',start_url='oyun3d.html',id='oyun3d.html'); json.dump(m,open('out/manifest3d.webmanifest','w'),ensure_ascii=False)
 t=t.replace(a,'"view","oyun3d","sound"').replace('<title>','<meta name="robots" content="noindex"><title>3D · ',1)
 open('out/oyun3d.html','w').write(t)
 P
 echo "oyun3d $V"
 
 Y=/home/claude/k3/yayin; mkdir -p $Y; rsync -a --delete /home/claude/on/out/ $Y/ 2>/dev/null || { rm -rf $Y; cp -r /home/claude/on/out $Y; }
-cp out/en/savas3.js $Y/en/ 2>/dev/null; cp out/savas3.js out/oyun3d.* out/*.ktx2 out/*.webp out/*.bin out/*.mp3 $Y/; cp -r out/efk out/jolt out/y out/basis $Y/; ls $Y | wc -l
+cp out/en/savas3.js $Y/en/ 2>/dev/null; cp out/manifest3d.webmanifest out/savas3.js out/oyun3d.* out/*.ktx2 out/*.webp out/*.bin out/*.mp3 $Y/; cp -r out/efk out/jolt out/y out/basis $Y/; ls $Y | wc -l

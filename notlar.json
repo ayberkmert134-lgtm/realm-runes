@@ -1,5 +1,23 @@
 [
  {
+  "no": 19,
+  "t": "2027-01-01",
+  "ad": "Tam ekran",
+  "ad_en": "Full screen",
+  "y": [
+   "Sohbet çubuğunun sağındaki düğmeyle oyun bütün ekranı kaplar, aynı düğmeyle çıkarsın",
+   "Açık bıraktığın tam ekran, oyuna dönünce ilk dokunuşta yeniden açılır",
+   "iPhone için oyunu ana ekrana ekleme yolu adım adım anlatılıyor"
+  ],
+  "y_en": [
+   "The button at the right of the chat bar makes the game fill the whole screen; tap it again to exit",
+   "If you leave full screen on, it comes back with your first tap when you return",
+   "Step by step guide for adding the game to the home screen on iPhone"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 18,
   "t": "2027-01-01",
   "ad": "Sezonluk büyük savaş: Rün Tahtı",

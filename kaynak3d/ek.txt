@@ -635,3 +635,25 @@ Taht el değiştirdi	The throne changed hands
 Taht dayandı	The throne held
 +{1} sezon puanı	+{1} season points
 Savunanlar öldürdükleri asker için puan aldı.	Defenders earned points for the troops they killed.
+Tam ekrandan çık	Exit full screen
+Tam ekran	Full screen
+Oyun ana ekranına ekleniyor	Adding the game to your home screen
+Tam ekran oyna	Play in full screen
+Oyun zaten tam ekran çalışıyor.	The game is already running in full screen.
+iPhone, internet sayfalarına tam ekran izni vermiyor. Oyunu ana ekrana ekleyince adres çubuğu olmadan, uygulama gibi açılır.	iPhone does not allow web pages to go full screen. Add the game to your home screen and it opens like an app, without the address bar.
+Ana ekrandan açınca adres çubuğu olmadan, uygulama gibi çalışır.	Opened from the home screen, it runs like an app without the address bar.
+Ana ekrana ekle	Add to home screen
+Paylaş düğmesine bas	Tap the Share button
+Safari’de ekranın altındaki ya da üstündeki kare ve ok simgesi	The square with an arrow at the bottom or top of Safari
+“Ana Ekrana Ekle” seçeneğine dokun	Tap “Add to Home Screen”
+Görünmüyorsa listeyi aşağı kaydır	Scroll down the list if you do not see it
+Oyunu ana ekrandan aç	Open the game from your home screen
+İlk açılışta bir kez giriş yapman gerekebilir, köyün aynen durur	You may need to sign in once the first time; your village stays the same
+Tarayıcının menüsünü aç	Open your browser's menu
+Genellikle sağ üstteki üç nokta	Usually the three dots at the top right
+“Ana ekrana ekle” seçeneğine dokun	Tap “Add to Home screen”
+Bazı telefonlarda adı “Uygulamayı yükle”	On some phones it is called “Install app”
+Köyün aynen durur	Your village stays the same
+Oyunu ana ekranına ekle	Add the game to your home screen
+Adres çubuğu gizlenir, oyun bütün ekranı kaplar.	Hides the address bar so the game fills the whole screen.
+Oyunu ana ekrana ekleyince tam ekran açılır.	The game opens in full screen once added to your home screen.
