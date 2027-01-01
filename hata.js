@@ -1,6 +1,6 @@
 /* Realm & Runes — oyunda çıkan hataları sunucuya bildirir. Oyuncu adı, mesaj ya da şifre gönderilmez */
 (function () {
-const V = window.RR_V = '342a2d1', C = window.RR_CFG || { url: 'https://lkfifjdlbwicdlhegupb.supabase.co', key: 'sb_publishable_QE7uLy_6vYBsv_lzylhITw_eZwiKrjc' }, S = new Set(); let L = [], t = 0, n = 0;
+const V = window.RR_V = 'b9d59bd', C = window.RR_CFG || { url: 'https://lkfifjdlbwicdlhegupb.supabase.co', key: 'sb_publishable_QE7uLy_6vYBsv_lzylhITw_eZwiKrjc' }, S = new Set(); let L = [], t = 0, n = 0;
 /* arama ve denetim robotları gerçek oyuncu değildir */ if (/bot\b|Claude-|Read-Aloud|HeadlessChrome|\(compatible;|; compatible;/i.test(navigator.userAgent)) { window.RR_hata = () => {}; return; }
 const skip = /süre doldu: |Failed to start the audio device|ResizeObserver loop|^Script error|Failed to fetch|Load failed|NetworkError|network connection|AbortError|aborted|The operation was|NotAllowedError|play\(\) request/i, ext = /(chrome|moz|safari-web)-extension:/;
 function send() { const l = L; L = []; if (!l.length) return; try { fetch(C.url + '/functions/v1/oyun', { method: 'POST', keepalive: true, headers: { apikey: C.key, 'content-type': 'application/json' }, body: JSON.stringify({ op: 'hata', v: V, ek: innerWidth + 'x' + innerHeight + '@' + (window.devicePixelRatio || 1), l }) }).catch(() => {}); } catch (e) {} }

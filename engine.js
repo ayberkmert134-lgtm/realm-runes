@@ -89,11 +89,13 @@ const zero = () => [0, 0, 0, 0, 0, 0, 0, 0, 0];
 const sum = a => a.reduce((x, y) => x + y, 0);
 const upkeep = v => { let s = 0; (v.u || []).forEach((n, i) => s += n * U[v.tr][i].up); Object.values(v.sup || {}).forEach(g => g.u.forEach((n, i) => s += n * U[g.tr][i].up)); return Math.round(s * 6 * tm(v, 'up')); };
 const OAS = [{ n: 'Tomruk Vahası', r: 0, art: 'm_logs' }, { n: 'Kil Tepeleri', r: 1, art: 'm_hl0' }, { n: 'Demir Kayalığı', r: 2, art: 'm_rock' }, { n: 'Bereket Vahası', r: 3, art: 'm_wheat' }, { n: 'Kutsal Taşlar', r: 4, art: 'm_mega' }];
+/* klan kulesinin seviyesine göre toprağındaki köylere üretim ve savunma yüzdesi */
+const KUR = [0, 5, 8, 12], KSA = [0, 5, 10, 15];
 function rates(v) {
   const r = [0, 0, 0, 0];
   for (const s in FIELDS) r[FIELDS[s]] += prod1(lv(v, s));
   const o = [0, 0, 0, 0]; for (const k in v.oz || {}) { const t = v.oz[k]; if (t === 4) o.forEach((_, i) => o[i] += .12); else o[t] += .25; }
-  const m = 1 + (v.tr === 1 ? .08 : 0) + (v.ab || 0) * .02 + (v.hb || 0) / 100;
+  const m = 1 + (v.tr === 1 ? .08 : 0) + (v.ab || 0) * .02 + KUR[v.kt || 0] / 100 + (v.hb || 0) / 100;
   const g = r.map((x, i) => Math.round(x * (m + o[i] + ((v.tx && v.tx['p' + i]) || 0) / 100)));
   g[3] -= upkeep(v); g.push(Math.round((2 + lv(v, 'treas') * 4) * tx(v, 'gd'))); return g;
 }
@@ -228,7 +230,7 @@ function defense(v, share) {
   let d = 0; const one = (tr, u, up) => u.forEach((n, k) => { const z = U[tr][k]; d += n * (z.di * share * tx(v, 'di') + z.dc * (1 - share) * tx(v, 'dc')) * upm(up, k); });
   one(v.tr, v.u, v.up); Object.values(v.sup || {}).forEach(g => one(g.tr, g.u, g.up));
   const oas = v.kind === 'oasis', wl = lv(v, 'wall'), tr = TRIBES[v.tr] || TRIBES[0];
-  const mul = (oas ? 1 : (1 + wl * tr.wallK + lv(v, 'tower') * .01) * (v.tr === 2 ? 1.08 : 1) * tx(v, 'wl')); return (d + (oas ? 5 : 15 + wl * 6)) * mul;
+  const mul = (oas ? 1 : (1 + wl * tr.wallK + lv(v, 'tower') * .01) * (v.tr === 2 ? 1.08 : 1) * tx(v, 'wl') * (1 + KSA[v.kt || 0] / 100)); return (d + (oas ? 5 : 15 + wl * 6)) * mul;
 }
 /* savaş: v (savunan) yerinde değişir */
 /* toplu saldırı gücü: katılan her arkadaş %3, en çok %15 */
@@ -296,6 +298,6 @@ const QUESTS = [
   { n: 'Yeni bir çağ', d: 'Bolluk, Savaş ya da Kale Çağını aç.', g: 'tech', r: [9000, 9000, 9000, 7000, 100], c: () => { const l = root.G && root.G.techs && root.G.techs(); return !!l && root.E.tech.T.some((t, i) => t.age && l[i] > 0); } }
 ];
 const allyLv = xp => Math.min(10, Math.floor(Math.sqrt((xp || 0) / 6000)));
-const E = { RES, H, TRIBES, U, UK, WHERE, B, FIELDS, OAS, RAD, QUESTS, QMAX, qmax, isF, fname, slotName, maxLv, cost, lv, btime, prod1, cap, caps, goldCap, hide, zero, sum, upkeep, rates, pop, advance, target, lane, reqs, can, pay, build, cancel, rush, goldFor, ttime, known, train, upCost, upTime, upgrade, rsCost, rsTime, research, id, xy, hash, smooth, dist, inW, tile, wild, newVillage, speed, travel, carry, merchants, mcap, mspeed, where, expSlots, ozSlots, power, defense, battle, birlik, scout, raidParty, allyLv };
+const E = { KUR, KSA, RES, H, TRIBES, U, UK, WHERE, B, FIELDS, OAS, RAD, QUESTS, QMAX, qmax, isF, fname, slotName, maxLv, cost, lv, btime, prod1, cap, caps, goldCap, hide, zero, sum, upkeep, rates, pop, advance, target, lane, reqs, can, pay, build, cancel, rush, goldFor, ttime, known, train, upCost, upTime, upgrade, rsCost, rsTime, research, id, xy, hash, smooth, dist, inW, tile, wild, newVillage, speed, travel, carry, merchants, mcap, mspeed, where, expSlots, ozSlots, power, defense, battle, birlik, scout, raidParty, allyLv };
 root.E = E; if (typeof module !== 'undefined') module.exports = E;
 })(typeof window !== 'undefined' ? window : globalThis);

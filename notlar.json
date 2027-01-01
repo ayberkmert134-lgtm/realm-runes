@@ -1,5 +1,27 @@
 [
  {
+  "no": 17,
+  "t": "2027-01-01",
+  "ad": "Klan toprağı ve kuleler",
+  "ad_en": "Clan territory and towers",
+  "y": [
+   "Klanın lideri ve subayları haritaya kule kurabilir; kulenin çevresi klan toprağı olur",
+   "Toprağındaki köyler daha çok üretir, daha iyi savunulur, damarlarda daha hızlı toplanır",
+   "Kule üç seviye büyür, her seviyede toprak genişler",
+   "Kulene muhafız yolla, rakip kulelere saldırıp yık: ganimet ve klan puanı kazan",
+   "Üç boyutlu haritada yıkılan kule parça parça çöker"
+  ],
+  "y_en": [
+   "The clan leader and officers can build towers on the map, and the land around them becomes clan territory",
+   "Villages on your territory produce more, defend better and gather faster from deposits",
+   "Towers have three levels and your territory grows with each one",
+   "Send guards to your towers, attack and raze rival ones for loot and clan points",
+   "On the 3D map a falling tower crumbles piece by piece"
+  ],
+  "d": [],
+  "d_en": []
+ },
+ {
   "no": 16,
   "t": "2027-01-01",
   "ad": "Haritadan kaynak toplama",

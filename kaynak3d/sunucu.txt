@@ -117,3 +117,29 @@ Bu damar tükendi	This deposit is exhausted
 Burada klan arkadaşın topluyor	A clanmate is gathering here
 Bu birlik artık damarda değil	This party is no longer at the deposit
 Toplayan birlik yalnız geri çağrılabilir	A gathering party can only be called back
+Orada bir klan kulesi var	There is a clan tower there
+İnşaat durdurulamaz	Construction cannot be stopped
+Bu birlik yalnız geri çağrılabilir	This party can only be called back
+Klan kulesi	Clan tower
+Kule için önce bir klana katıl	Join a clan first to build a tower
+Kuleyi yalnız lider ve subaylar kurar	Only the leader and officers can build towers
+Kule yalnız boş arazide kurulur	Towers can only be built on empty land
+Haritanın ortasına kule kurulamaz	Towers cannot be built in the middle of the map
+Klanın en çok	Your clan can have at most
+kulesi olabilir	towers
+Öteki kulene çok yakın	Too close to your other tower
+Başka bir klanın toprağına çok yakın	Too close to another clan's territory
+Kule klan köylerinin yakınına kurulur	Towers must be near clan villages
+Rakip bir köye çok yakın	Too close to a rival village
+Bu kule senin klanının değil	This tower does not belong to your clan
+Kuleyi yalnız lider ve subaylar yükseltir	Only the leader and officers can upgrade towers
+Kulede zaten inşaat var	This tower is already under construction
+Kule en üst seviyede	The tower is at its highest level
+Kuleyi yalnız lider yıkabilir	Only the leader can tear down a tower
+Orada kule yok	There is no tower there
+Kendi klanının kulesine saldıramazsın	You cannot attack your own clan's tower
+Gözcü, şef ve göçmen kuleye saldıramaz	Scouts, chiefs and settlers cannot attack towers
+Kule daha bitmedi	The tower is not finished yet
+Gözcü, şef ve göçmen muhafız olamaz	Scouts, chiefs and settlers cannot be guards
+Kulede yer kalmadı, en çok	No room in the tower, at most
+Bu kulede askerin yok	You have no troops in this tower
